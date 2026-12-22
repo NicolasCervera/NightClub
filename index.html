@@ -842,8 +842,9 @@
       <button class="btn-3d btn-violet btn-block" id="btnAuthSubmit" onclick="submitAuth()">Ingresar</button>
 
       <div class="mt-14" style="text-align:center">
-        <button class="btn-3d btn-ghost btn-sm" onclick="fillDemoClient()">⚡ Usar Cuenta Demo ($25.000 de prueba)</button>
+        <!-- <button class="btn-3d btn-ghost btn-sm" onclick="fillDemoClient()">⚡ Usar Cuenta Demo ($25.000 de prueba)</button> -->
       </div>
+
     </div>
   </div>
 
@@ -1377,12 +1378,12 @@
       document.getElementById('btnAuthSubmit').textContent = mode === 'register' ? 'Registrarme y Entrar' : 'Ingresar';
     }
 
-    function fillDemoClient() {
+    /*function fillDemoClient() {
       setAuthMode('login');
       document.getElementById('authEmail').value = 'cliente@obsidianclub.com';
       document.getElementById('authPass').value = 'Cliente2026!';
       showToast('Credenciales demo cargadas. Tocá Ingresar.', 'ok');
-    }
+    }*/
 
     async function submitAuth() {
       const btn = document.getElementById('btnAuthSubmit');
