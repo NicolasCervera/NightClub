@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06060A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>OBSIDIAN CLUB | NightClub OS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #06060A;
+      --bg-elev: #0D0E16;
+      --glass: rgba(18, 20, 34, 0.76);
+      --glass-strong: rgba(22, 24, 42, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(139, 92, 246, 0.45);
+      --violet: #8B5CF6;
+      --violet-deep: #5B21B6;
+      --magenta: #EC4899;
+      --magenta-deep: #9D174D;
+      --cyan: #06B6D4;
+      --cyan-deep: #0E7490;
+      --green: #10B981;
+      --green-deep: #047857;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --radius: 22px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* Fondo ambiental nocturno animado */
+    .ambient-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background: radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.22), transparent 45%),
+                  radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.18), transparent 42%),
+                  radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.14), transparent 50%),
+                  #06060A;
+    }
+    .ambient-orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 280px; height: 280px; background: var(--violet); top: -60px; left: -60px; }
+    .orb-2 { width: 260px; height: 260px; background: var(--magenta); top: 35%; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 240px; height: 240px; background: var(--cyan); bottom: 60px; left: 10%; animation-delay: -9s; }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(25px, -30px, 0) scale(1.12); }
+    }
+
+    /* Layout App */
+    .app-shell {
+      position: relative; z-index: 1;
+      max-width: 520px; margin: 0 auto;
+      padding: 14px 16px calc(105px + var(--safe-bottom));
+    }
+
+    /* Header sticky */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; margin: -14px -16px 16px;
+      background: rgba(6, 6, 10, 0.82);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.55), inset 0 1px 1px rgba(255,255,255,0.4);
+    }
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 16px; letter-spacing: 0.06em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px; color: var(--cyan); display: flex; align-items: center; gap: 5px;
+      font-weight: 600; letter-spacing: 0.04em;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .wallet-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 999px; padding: 7px 12px; cursor: pointer;
+      font-weight: 700; font-size: 13px; color: var(--text);
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .wallet-pill:active { transform: scale(0.95); }
+
+    /* Banner aviso configuración */
+    .config-warning {
+      background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FCA5A5; border-radius: 16px; padding: 12px 14px; font-size: 13px;
+      margin-bottom: 14px; display: none;
+    }
+
+    /* Cards 3D con Tilt y brillo holográfico */
+    .card-3d {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .card-3d::before {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.16), transparent 55%);
+      transition: opacity 0.25s ease;
+    }
+    .card-3d:hover::before, .card-3d.tilting::before { opacity: 1; }
+
+    .card-holo {
+      background: linear-gradient(135deg, rgba(24, 18, 48, 0.92), rgba(14, 14, 28, 0.92) 55%, rgba(45, 16, 48, 0.92));
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      box-shadow: 0 20px 44px rgba(139, 92, 246, 0.22), inset 0 1px 1px rgba(255,255,255,0.22);
+    }
+    .card-holo::after {
+      content: "";
+      position: absolute; inset: -100%; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(139,92,246,0.16) 45%, rgba(6,182,212,0.18) 50%, rgba(236,72,153,0.16) 55%, transparent 65%);
+      animation: holoSweep 5.5s linear infinite;
+    }
+    @keyframes holoSweep {
+      0% { transform: translateX(-35%) rotate(12deg); }
+      100% { transform: translateX(35%) rotate(12deg); }
+    }
+
+    /* Botones 3D táctiles con profundidad física */
+    .btn-3d {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 15px; padding: 13px 18px;
+      font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: 0.02em;
+      color: #fff; cursor: pointer; user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
+      transform: translateY(0);
+    }
+    .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
+    .btn-violet {
+      background: linear-gradient(180deg, #A78BFA 0%, var(--violet) 45%, #7C3AED 100%);
+      box-shadow: 0 5px 0 var(--violet-deep), 0 10px 24px rgba(139, 92, 246, 0.45);
+    }
+    .btn-violet:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--violet-deep), 0 4px 12px rgba(139, 92, 246, 0.35);
+    }
+    .btn-magenta {
+      background: linear-gradient(180deg, #F472B6 0%, var(--magenta) 45%, #DB2777 100%);
+      box-shadow: 0 5px 0 var(--magenta-deep), 0 10px 24px rgba(236, 72, 153, 0.45);
+    }
+    .btn-magenta:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--magenta-deep), 0 4px 12px rgba(236, 72, 153, 0.35);
+    }
+    .btn-cyan {
+      background: linear-gradient(180deg, #22D3EE 0%, var(--cyan) 50%, #0891B2 100%);
+      box-shadow: 0 5px 0 var(--cyan-deep), 0 10px 24px rgba(6, 182, 212, 0.4);
+      color: #03151B;
+    }
+    .btn-cyan:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--cyan-deep), 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+    .btn-green {
+      background: linear-gradient(180deg, #34D399 0%, var(--green) 50%, #059669 100%);
+      box-shadow: 0 5px 0 var(--green-deep), 0 10px 22px rgba(16, 185, 129, 0.4);
+      color: #021B12;
+    }
+    .btn-green:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--green-deep);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+      color: var(--text);
+    }
+    .btn-ghost:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.55); }
+    .btn-sm { padding: 9px 13px; font-size: 12.5px; border-radius: 12px; }
+    .btn-block { width: 100%; }
+
+    /* Secciones / Vistas */
+    .view { display: none; animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view.active { display: block; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .section-title {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 6px 2px 12px;
+    }
+    .section-title h2 {
+      margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .badge-green { background: rgba(16,185,129,0.18); color: #34D399; border: 1px solid rgba(16,185,129,0.4); }
+    .badge-amber { background: rgba(245,158,11,0.18); color: #FBBF24; border: 1px solid rgba(245,158,11,0.4); }
+    .badge-red { background: rgba(239,68,68,0.2); color: #F87171; border: 1px solid rgba(239,68,68,0.45); }
+    .badge-violet { background: rgba(139,92,246,0.22); color: #C4B5FD; border: 1px solid rgba(139,92,246,0.45); }
+    .badge-cyan { background: rgba(6,182,212,0.18); color: #67E8F9; border: 1px solid rgba(6,182,212,0.4); }
+    .badge-magenta { background: rgba(236,72,153,0.2); color: #F9A8D4; border: 1px solid rgba(236,72,153,0.45); }
+
+    /* Termómetro del boliche */
+    .live-alert {
+      background: linear-gradient(90deg, rgba(236,72,153,0.2), rgba(139,92,246,0.2));
+      border: 1px solid rgba(236,72,153,0.42);
+      border-radius: 16px; padding: 11px 14px; margin-bottom: 14px;
+      font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 24px rgba(236,72,153,0.14);
+    }
+    .gauge-wrap { display: flex; align-items: center; gap: 18px; }
+    .gauge-ring {
+      position: relative; width: 108px; height: 108px; flex-shrink: 0;
+      border-radius: 50%; display: grid; place-items: center;
+      background: conic-gradient(var(--gauge-color, var(--green)) calc(var(--pct, 35) * 1%), rgba(255,255,255,0.08) 0);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.28), inset 0 0 18px rgba(0,0,0,0.7);
+    }
+    .gauge-ring::after {
+      content: ""; position: absolute; inset: 11px; border-radius: 50%;
+      background: #0B0C14; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .gauge-val {
+      position: relative; z-index: 2; text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .gauge-val strong { display: block; font-size: 24px; line-height: 1; }
+    .gauge-val span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px;
+    }
+    .metric-box {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 15px; padding: 11px 12px;
+    }
+    .metric-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric-value { font-size: 17px; font-weight: 800; margin-top: 3px; font-family: 'Space Grotesk', sans-serif; }
+
+    /* Ecualizador DJ animado */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .eq-bars span {
+      width: 3.5px; border-radius: 3px;
+      background: linear-gradient(180deg, var(--cyan), var(--magenta));
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.45s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* Catálogo fotográfico de tragos */
+    .chips-row {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; border: 1px solid var(--border); background: rgba(255,255,255,0.05);
+      color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 12.5px;
+      font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, var(--magenta), var(--violet));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+    }
+
+    .drinks-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    .drink-card {
+      position: relative; background: var(--glass); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .drink-card:active { transform: scale(0.98); }
+    .drink-img-wrap {
+      position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden;
+      background: #121322;
+    }
+    .drink-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.45s ease;
+    }
+    .drink-card:hover .drink-img-wrap img { transform: scale(1.07); }
+    .drink-img-wrap::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(6,6,10,0.92) 100%);
+    }
+    .drink-price-tag {
+      position: absolute; bottom: 8px; left: 10px; z-index: 2;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 16px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+    .drink-body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .drink-name { font-weight: 800; font-size: 13.5px; line-height: 1.25; }
+    .drink-desc { font-size: 11.5px; color: var(--muted); line-height: 1.3; flex: 1; }
+    .drink-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
+
+    /* Barra flotante del carrito */
+    .cart-fab {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(82px + var(--safe-bottom)); z-index: 45;
+      width: calc(100% - 32px); max-width: 488px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(236,72,153,0.95), rgba(124,58,237,0.95));
+      box-shadow: 0 12px 34px rgba(236, 72, 153, 0.45), 0 4px 0 #701A75;
+      cursor: pointer; animation: popUp 0.25s ease;
+    }
+    @keyframes popUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+    /* Vaquitas progreso */
+    .progress-track {
+      height: 11px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      overflow: hidden; margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta));
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.7);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Listas de temas y movimientos */
+    .row-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .row-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* QR Dinámico - Modo Escáner de Alto Contraste */
+    .qr-stage {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 10px 0 4px;
+    }
+    .qr-white-box {
+      background: #FFFFFF; padding: 16px; border-radius: 20px;
+      box-shadow: 0 0 36px rgba(6, 182, 212, 0.4), 0 14px 32px rgba(0,0,0,0.65);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin: 12px 0;
+    }
+    .qr-timer-bar {
+      width: 220px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12);
+      overflow: hidden; margin: 6px auto 8px;
+    }
+    .qr-timer-fill {
+      height: 100%; background: linear-gradient(90deg, var(--green), var(--cyan));
+      transition: width 0.9s linear;
+    }
+
+    /* Inputs */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+    .input, select.input {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 13px;
+      color: var(--text); font-family: inherit; font-size: 14.5px;
+      padding: 12px 13px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.24);
+    }
+    select.input option { background: #0D0E16; color: #fff; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: 0; z-index: 50; width: 100%; max-width: 520px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px calc(10px + var(--safe-bottom));
+      background: rgba(9, 10, 18, 0.92);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-family: inherit; font-size: 10.5px; font-weight: 700;
+      padding: 6px 2px; cursor: pointer; position: relative; transition: color 0.2s;
+    }
+    .nav-btn svg { width: 22px; height: 22px; transition: transform 0.2s ease; }
+    .nav-btn.active { color: #fff; }
+    .nav-btn.active svg {
+      transform: translateY(-3px) scale(1.1);
+      filter: drop-shadow(0 0 10px var(--violet));
+      color: #C4B5FD;
+    }
+    .nav-btn.active::after {
+      content: ""; position: absolute; bottom: -2px; width: 18px; height: 3px;
+      border-radius: 99px; background: linear-gradient(90deg, var(--violet), var(--magenta));
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(3, 4, 10, 0.8); backdrop-filter: blur(10px);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto;
+      background: #0E101C; border: 1px solid rgba(139,92,246,0.4);
+      border-radius: 26px; padding: 20px 18px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+      animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+    .icon-close {
+      width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: #fff; font-size: 18px; cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      z-index: 120; max-width: 92vw;
+      background: rgba(15, 17, 30, 0.96); border: 1px solid var(--violet);
+      color: #fff; padding: 12px 18px; border-radius: 16px;
+      font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.7);
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.err { border-color: var(--red); color: #FCA5A5; }
+    .toast.ok { border-color: var(--green); color: #6EE7B7; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 12.5px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gap-8 { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mt-10 { margin-top: 10px; }
+    .mt-14 { margin-top: 14px; }
+    .skeleton {
+      height: 110px; border-radius: 20px; margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">O</div>
+        <div style="min-width:0">
+          <div class="brand-title" id="clubName">OBSIDIAN CLUB</div>
+          <div class="brand-sub"><span class="live-dot"></span> EN VIVO AHORA</div>
+        </div>
+      </div>
+      <button class="wallet-pill" id="topWalletBtn" onclick="openAuthOrWallet()">
+        <span>💳</span>
+        <span id="topWalletText">Ingresar</span>
+      </button>
+    </header>
+
+    <div class="config-warning" id="configWarning">
+      <strong>Falta conectar tu backend:</strong> editá <code>API_URL</code> al principio del <code>&lt;script&gt;</code> y pegá tu URL <code>/exec</code> de Apps Script.
+    </div>
+
+    <!-- ==================== VISTA 1: EN VIVO ==================== -->
+    <section id="view-live" class="view active">
+      <div id="liveAlertBox" class="live-alert" style="display:none">
+        <span>⚡</span>
+        <span id="liveAlertText"></span>
+      </div>
+
+      <!-- Termómetro 3D del boliche -->
+      <div class="card-3d card-holo tilt-card">
+        <div class="flex-between" style="margin-bottom:12px">
+          <div>
+            <div class="small muted" style="text-transform:uppercase;letter-spacing:0.08em;font-weight:700">Termómetro del boliche</div>
+            <div style="font-size:20px;font-weight:900;margin-top:2px" id="liveOccLabel">Cargando estado...</div>
+          </div>
+          <span class="badge badge-green" id="liveOccBadge">EN VIVO</span>
+        </div>
+
+        <div class="gauge-wrap">
+          <div class="gauge-ring" id="gaugeRing" style="--pct:0">
+            <div class="gauge-val">
+              <strong id="gaugePct">0%</strong>
+              <span>Aforo</span>
+            </div>
+          </div>
+          <div style="flex:1">
+            <div class="small muted">Personas adentro</div>
+            <div style="font-size:21px;font-weight:800;font-family:'Space Grotesk',sans-serif" id="liveAforoText">-- / --</div>
+            <div class="gap-8 mt-10">
+              <span class="badge badge-cyan" id="pistaMainBadge">Pista Principal: --</span>
+              <span class="badge badge-violet" id="pistaVipBadge">VIP: --</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Fila en puerta</div>
+            <div class="metric-value" id="liveQueueTime">-- min</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Cierre de lista</div>
+            <div class="metric-value" id="liveListClose">--:-- hs</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Entrada en puerta</div>
+            <div class="metric-value" id="liveDoorPrice">$--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Tarifa barra</div>
+            <div class="metric-value" id="livePriceMode">NORMAL</div>
+          </div>
+        </div>
+
+        <div class="gap-8 mt-14">
+          <button class="btn-3d btn-violet" style="flex:1" onclick="switchTab('tickets')">🎟️ Sacar Entrada</button>
+          <button class="btn-3d btn-magenta" style="flex:1" onclick="switchTab('bar')">🍸 Pedir Trago</button>
+        </div>
+      </div>
+
+      <!-- Mini Card DJ Sonando -->
+      <div class="card-3d tilt-card" onclick="switchTab('dj')" style="cursor:pointer">
+        <div class="flex-between">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+            <div>
+              <div class="small muted">SONANDO AHORA EN CABINA</div>
+              <div style="font-weight:800;font-size:16px" id="homeDjName">--</div>
+              <div class="small" style="color:var(--cyan)" id="homeSongName">--</div>
+            </div>
+          </div>
+          <span class="badge badge-magenta">VOTAR ›</span>
+        </div>
+      </div>
+
+      <!-- Accesos rápidos destacados -->
+      <div class="card-3d">
+        <div class="flex-between">
+          <div>
+            <div style="font-weight:800;font-size:15px">🥂 ¿Salís en grupo? Armá Vaquita</div>
+            <div class="small muted mt-10" style="margin-top:4px">Dividí botellas o mesas VIP con amigos. Cada uno pone su parte y sale un solo QR.</div>
+          </div>
+          <button class="btn-3d btn-cyan btn-sm" onclick="switchTab('vaquitas')">Armar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: ENTRADAS Y REVENTA ==================== -->
+    <section id="view-tickets" class="view">
+      <div class="section-title">
+        <h2>🎟️ Preventas y Lotes</h2>
+        <span class="badge badge-violet">QR DINÁMICO</span>
+      </div>
+
+      <div id="rrppBanner" class="live-alert" style="display:none;border-color:rgba(139,92,246,0.55)">
+        <span>🔥</span>
+        <span>Código RRPP aplicado automáticamente: <strong id="rrppBannerCode"></strong></span>
+      </div>
+
+      <div id="lotesList">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <div class="section-title mt-14">
+        <h2>♻️ Reventa Oficial Segura</h2>
+        <span class="badge badge-green">100% VERIFICADA</span>
+      </div>
+      <div class="card-3d">
+        <div class="small muted" style="margin-bottom:10px">
+          Al comprar acá, el QR del vendedor se anula criptográficamente y nace uno nuevo a tu nombre. Cero estafas.
+        </div>
+        <div id="resaleList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: BARRA EXPRESS ==================== -->
+    <section id="view-bar" class="view">
+      <div class="section-title">
+        <h2>🍸 Barra Sin Fila</h2>
+        <span class="badge badge-magenta">CLICK & COLLECT</span>
+      </div>
+
+      <div class="chips-row" id="barCategoryChips">
+        <button class="chip active" onclick="filterBarCategory('ALL', this)">Todos</button>
+        <button class="chip" onclick="filterBarCategory('TRAGOS', this)">Tragos</button>
+        <button class="chip" onclick="filterBarCategory('BOTELLAS', this)">Botellas</button>
+        <button class="chip" onclick="filterBarCategory('VIP', this)">Mesas VIP</button>
+        <button class="chip" onclick="filterBarCategory('SIN_ALCOHOL', this)">Sin Alcohol</button>
+      </div>
+
+      <div class="drinks-grid" id="drinksGrid"></div>
+    </section>
+
+    <!-- ==================== VISTA 4: VAQUITAS + MÚSICA DJ ==================== -->
+    <section id="view-vaquitas" class="view">
+      <div class="section-title">
+        <h2>🥂 Vaquitas y Mesas VIP</h2>
+        <button class="btn-3d btn-cyan btn-sm" onclick="openCreateVaquitaModal()">+ Nueva</button>
+      </div>
+
+      <div class="card-3d">
+        <div class="small muted">¿Te pasaron un código de vaquita? Pegalo acá para sumar tu parte:</div>
+        <div class="gap-8 mt-10" style="flex-wrap:nowrap">
+          <input class="input" id="searchVaquitaInput" placeholder="Ej: VAQ-8F2A1B9C" style="margin:0" />
+          <button class="btn-3d btn-violet btn-sm" onclick="lookupVaquitaByCode()">Abrir</button>
+        </div>
+      </div>
+
+      <div id="myVaquitasList"></div>
+    </section>
+
+    <section id="view-dj" class="view">
+      <div class="section-title">
+        <h2>🎧 Música en Vivo & DJ</h2>
+        <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="card-3d card-holo tilt-card">
+        <div class="badge badge-cyan" style="margin-bottom:8px" id="djGenreBadge">CABINA EN VIVO</div>
+        <div style="font-size:23px;font-weight:900" id="djHeroName">--</div>
+        <div style="font-size:15px;color:#E2E8F0;margin-top:4px" id="djHeroSong">--</div>
+      </div>
+
+      <div class="card-3d">
+        <div style="font-weight:800;font-size:15px;margin-bottom:10px">🔥 Pedí tu tema para la pista</div>
+        <div class="field">
+          <label>Nombre de la canción</label>
+          <input class="input" id="songTitleInput" placeholder="Ej: La Morocha" maxlength="80" />
+        </div>
+        <div class="field">
+          <label>Artista / Remix</label>
+          <input class="input" id="songArtistInput" placeholder="Ej: Luck Ra" maxlength="80" />
+        </div>
+        <div class="field">
+          <label>Propina opcional al DJ (sube primero en la cola)</label>
+          <select class="input" id="songTipSelect">
+            <option value="0">Sin propina ($0 - entra por votos)</option>
+            <option value="1500">Prioridad +$1.500 (desde billetera)</option>
+            <option value="3000">VIP Cabina +$3.000 (desde billetera)</option>
+            <option value="5000">Salta la cola +$5.000 (desde billetera)</option>
+          </select>
+        </div>
+        <button class="btn-3d btn-magenta btn-block" id="btnRequestSong" onclick="submitSongRequest()">🎵 Enviar Pedido al DJ</button>
+      </div>
+
+      <div class="card-3d">
+        <div class="flex-between" style="margin-bottom:8px">
+          <strong style="font-size:15px">🗳️ Cola de temas (votálos)</strong>
+          <span class="small muted">1 voto por min</span>
+        </div>
+        <div id="songQueueList"></div>
+      </div>
+
+      <div class="card-3d">
+        <strong style="font-size:15px;display:block;margin-bottom:8px">🕒 Lineup de la Noche</strong>
+        <div id="djLineupList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 5: MI PASE QR Y BILLETERA ==================== -->
+    <section id="view-pass" class="view">
+      <div id="passGuestBox" class="card-3d card-holo" style="text-align:center;padding:28px 18px">
+        <div style="font-size:42px;margin-bottom:8px">⚡</div>
+        <h2 style="margin:0 0 8px">Tu Pase Nocturno</h2>
+        <p class="small muted" style="margin:0 0 18px">Iniciá sesión para ver tus entradas con QR dinámico anti-captura, retirar tragos sin fila y usar tu billetera prepaga.</p>
+        <button class="btn-3d btn-violet btn-block" onclick="openModal('modalAuth')">Ingresar o Crear Cuenta</button>
+      </div>
+
+      <div id="passAuthBox" style="display:none">
+        <!-- Billetera Card 3D -->
+        <div class="card-3d card-holo tilt-card">
+          <div class="flex-between">
+            <div>
+              <div class="small muted" id="profileUserName">Usuario</div>
+              <div style="font-size:12px;color:var(--cyan)" id="profileUserEmail">--</div>
+            </div>
+            <button class="btn-3d btn-ghost btn-sm" onclick="logout()">Salir</button>
+          </div>
+          <div style="margin:18px 0 14px">
+            <div class="small muted">SALDO EN BILLETERA PREPAGA</div>
+            <div style="font-size:34px;font-weight:900;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em" id="profileWalletBalance">$0</div>
+          </div>
+          <div class="gap-8">
+            <button class="btn-3d btn-cyan" style="flex:1" onclick="openModal('modalTopup')">💳 Cargar con Mercado Pago</button>
+            <button class="btn-3d btn-ghost btn-sm" onclick="openModal('modalRefund')">Devolver saldo</button>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>🎫 Mis Entradas</h2>
+          <button class="btn-3d btn-ghost btn-sm" onclick="loadProfile(true)">↻ Actualizar</button>
+        </div>
+        <div id="myTicketsList"></div>
+
+        <div class="section-title mt-14">
+          <h2>🍸 Mis Pedidos de Barra</h2>
+        </div>
+        <div id="myBarOrdersList"></div>
+
+        <div class="section-title mt-14">
+          <h2>📜 Movimientos de Billetera</h2>
+        </div>
+        <div class="card-3d" id="myLedgerList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Carrito Flotante Barra -->
+  <div class="cart-fab" id="cartFab" onclick="openCartModal()">
+    <div>
+      <div style="font-weight:900;font-size:15px" id="cartFabCount">0 productos</div>
+      <div style="font-size:12px;opacity:0.9">Retirá por barra express con QR</div>
+    </div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:17px" id="cartFabTotal">$0 ›</div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="live" onclick="switchTab('live')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+      En Vivo
+    </button>
+    <button class="nav-btn" data-tab="tickets" onclick="switchTab('tickets')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+      Entradas
+    </button>
+    <button class="nav-btn" data-tab="bar" onclick="switchTab('bar')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 22h8M12 11v11M19 3H5l7 8Z"/></svg>
+      Barra
+    </button>
+    <button class="nav-btn" data-tab="dj" onclick="switchTab('dj')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      DJ
+    </button>
+    <button class="nav-btn" data-tab="pass" onclick="switchTab('pass')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>
+      Mi Pase
+    </button>
+  </nav>
+
+  <!-- ==================== MODALES ==================== -->
+
+  <!-- Modal Auth (Login / Registro) -->
+  <div class="modal-backdrop" id="modalAuth">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="authTitle">Ingresar a NightClub OS</h3>
+        <button class="icon-close" onclick="closeModal('modalAuth')">✕</button>
+      </div>
+      <div class="gap-8" style="margin-bottom:14px">
+        <button class="chip active" id="tabLoginBtn" onclick="setAuthMode('login')">Iniciar Sesión</button>
+        <button class="chip" id="tabRegBtn" onclick="setAuthMode('register')">Crear Cuenta</button>
+      </div>
+
+      <div id="authRegisterExtra" style="display:none">
+        <div class="field">
+          <label>Nombre y Apellido</label>
+          <input class="input" id="authName" placeholder="Ej: Sofía Gómez" />
+        </div>
+        <div class="field">
+          <label>Teléfono / WhatsApp</label>
+          <input class="input" id="authPhone" placeholder="Ej: 3875123456" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input class="input" id="authEmail" type="email" placeholder="tu@email.com" />
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input class="input" id="authPass" type="password" placeholder="Mínimo 6 caracteres" />
+      </div>
+
+      <button class="btn-3d btn-violet btn-block" id="btnAuthSubmit" onclick="submitAuth()">Ingresar</button>
+
+      <div class="mt-14" style="text-align:center">
+        <button class="btn-3d btn-ghost btn-sm" onclick="fillDemoClient()">⚡ Usar Cuenta Demo ($25.000 de prueba)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Compra de Entrada -->
+  <div class="modal-backdrop" id="modalBuyTicket">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Confirmar Entrada Nominal</h3>
+        <button class="icon-close" onclick="closeModal('modalBuyTicket')">✕</button>
+      </div>
+      <div class="card-3d" style="padding:13px;margin-bottom:14px">
+        <div style="font-weight:800" id="buyTicketTitle">--</div>
+        <div class="small muted" id="buyTicketPrice">--</div>
+      </div>
+      <div class="field">
+        <label>Nombre completo del titular</label>
+        <input class="input" id="ticketHolderName" placeholder="Como figura en el DNI" />
+      </div>
+      <div class="field">
+        <label>DNI</label>
+        <input class="input" id="ticketHolderDni" placeholder="Sin puntos. Ej: 41234567" />
+      </div>
+      <div class="field">
+        <label>Código RRPP (opcional)</label>
+        <input class="input" id="ticketRrppCode" placeholder="Ej: LUCAS10" style="text-transform:uppercase" />
+      </div>
+      <button class="btn-3d btn-violet btn-block" id="btnConfirmTicket" onclick="confirmBuyTicket()">Pagar con Billetera</button>
+    </div>
+  </div>
+
+  <!-- Modal Carrito Barra -->
+  <div class="modal-backdrop" id="modalCart">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Tu Pedido en Barra</h3>
+        <button class="icon-close" onclick="closeModal('modalCart')">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div class="flex-between mt-14" style="padding:12px 0;border-top:1px solid var(--border)">
+        <span class="muted">Total a pagar</span>
+        <strong style="font-size:22px;font-family:'Space Grotesk',sans-serif" id="cartModalTotal">$0</strong>
+      </div>
+      <button class="btn-3d btn-magenta btn-block" id="btnCheckoutBar" onclick="checkoutBarOrder()">⚡ Pagar y Generar QR Express</button>
+    </div>
+  </div>
+
+  <!-- Modal Crear Vaquita -->
+  <div class="modal-backdrop" id="modalCreateVaquita">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Armar Vaquita con Amigos</h3>
+        <button class="icon-close" onclick="closeModal('modalCreateVaquita')">✕</button>
+      </div>
+      <div class="field">
+        <label>Nombre de la vaquita</label>
+        <input class="input" id="vaqTitleInput" placeholder="Ej: Mesa Cumple de Nico" maxlength="80" />
+      </div>
+      <div class="field">
+        <label>Elegí botella o mesa VIP</label>
+        <select class="input" id="vaqProductSelect"></select>
+      </div>
+      <button class="btn-3d btn-cyan btn-block" id="btnCreateVaquita" onclick="submitCreateVaquita()">Crear Vaquita y Compartir Link</button>
+    </div>
+  </div>
+
+  <!-- Modal Ver / Aportar a Vaquita -->
+  <div class="modal-backdrop" id="modalVaquitaDetail">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="vaqDetailTitle">Vaquita</h3>
+        <button class="icon-close" onclick="closeModal('modalVaquitaDetail')">✕</button>
+      </div>
+      <div id="vaqDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Recarga Mercado Pago -->
+  <div class="modal-backdrop" id="modalTopup">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Cargar Billetera con Mercado Pago</h3>
+        <button class="icon-close" onclick="closeModal('modalTopup')">✕</button>
+      </div>
+      <div class="small muted" style="margin-bottom:12px">Elegí cuánto querés cargar. Al aprobarse el pago en Mercado Pago, el servidor verifica tu operación y acredita el saldo al instante.</div>
+      <div class="gap-8" style="margin-bottom:12px">
+        <button class="chip" onclick="setTopupAmount(10000)">$10.000</button>
+        <button class="chip" onclick="setTopupAmount(20000)">$20.000</button>
+        <button class="chip" onclick="setTopupAmount(35000)">$35.000</button>
+        <button class="chip" onclick="setTopupAmount(50000)">$50.000</button>
+      </div>
+      <div class="field">
+        <label>Monto en ARS ($1.000 a $500.000)</label>
+        <input class="input" id="topupAmountInput" type="number" min="1000" max="500000" value="20000" />
+      </div>
+      <button class="btn-3d btn-cyan btn-block" id="btnCreateMp" onclick="startMpTopup()">Ir a Pagar en Mercado Pago</button>
+    </div>
+  </div>
+
+  <!-- Modal Devolución de Saldo -->
+  <div class="modal-backdrop" id="modalRefund">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Devolución de Saldo Sobrante</h3>
+        <button class="icon-close" onclick="closeModal('modalRefund')">✕</button>
+      </div>
+      <div class="small muted" style="margin-bottom:12px">Retirá el total de tu saldo disponible a tu cuenta bancaria o billetera virtual.</div>
+      <div class="field">
+        <label>Tu Alias o CBU / CVU</label>
+        <input class="input" id="refundAliasInput" placeholder="Ej: juan.perez.mp" />
+      </div>
+      <button class="btn-3d btn-green btn-block" id="btnSubmitRefund" onclick="submitWalletRefund()">Solicitar Devolución Total</button>
+    </div>
+  </div>
+
+  <!-- Modal Visor de QR Dinámico (Alto Contraste + Anti-Captura) -->
+  <div class="modal-backdrop" id="modalQR">
+    <div class="modal-sheet card-holo" style="border-color:rgba(6,182,212,0.55)">
+      <div class="modal-head">
+        <h3 id="qrModalTitle">Pase QR Dinámico</h3>
+        <button class="icon-close" onclick="closeQrModal()">✕</button>
+      </div>
+      <div class="qr-stage">
+        <span class="badge badge-cyan" id="qrModalBadge">ROTACIÓN ANTI-CAPTURA ACTIVA</span>
+        <div class="qr-white-box">
+          <div id="qrCanvas"></div>
+        </div>
+        <div class="qr-timer-bar">
+          <div class="qr-timer-fill" id="qrTimerFill" style="width:100%"></div>
+        </div>
+        <div class="small" id="qrTimerText">Renueva en 30s</div>
+        <div class="small muted mt-10" id="qrModalSub">--</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN: PEGÁ ACÁ TU URL /exec DE GOOGLE APPS SCRIPT
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzNlJLSzLKHVpQerykdz6t18pPTXUeS2_7XtZze27n7p7cp9d7i9fXJHeEpK-F4QyhCAA/exec';
+
+    // Estado global de la app
+    const state = {
+      token: localStorage.getItem('nc_token') || '',
+      user: JSON.parse(localStorage.getItem('nc_user') || 'null'),
+      publicData: null,
+      profile: null,
+      barCategory: 'ALL',
+      cart: [], // [{ productoId, nombre, precioActual, qty, nota }]
+      selectedTicketLote: null,
+      selectedResaleId: null,
+      authMode: 'login',
+      rrppFromUrl: '',
+      qrInterval: null,
+      qrActiveMeta: null // { tipo, id, expiresIn, windowSec }
+    };
+
+    // =========================================================================
+    // UTILIDADES DE SEGURIDAD (ANTI-XSS) Y FORMATO
+    // =========================================================================
+    function esc(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url, fallback) {
+      const s = String(url || '').trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return fallback || '';
+    }
+
+    function fmtMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('es-AR');
+    }
+
+    function haptic(ms = 18) {
+      if (navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = '') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show ' + type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    // =========================================================================
+    // CLIENTE API (CORS-FRIENDLY PARA APPS SCRIPT)
+    // =========================================================================
+    async function apiCall(action, data = {}) {
+      if (!API_URL || API_URL.includes('PEGAR_AQUI')) {
+        document.getElementById('configWarning').style.display = 'block';
+        throw new Error('Configurá tu API_URL en index.html primero.');
+      }
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, token: state.token || '', data })
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (String(json.error || '').toLowerCase().includes('sesion')) {
+          clearSession();
+        }
+        throw new Error(json.error || 'Error de conexión con el servidor.');
+      }
+      return json.data;
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN Y PARÁMETROS URL (RRPP, VAQUITA, RETORNO MERCADO PAGO)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      initTiltEffect();
+      updateTopWalletUI();
+
+      if (!API_URL || API_URL.includes('PEGAR_AQUI')) {
+        document.getElementById('configWarning').style.display = 'block';
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+
+      // 1. Código RRPP en URL (?rrpp=LUCAS10)
+      const rrpp = params.get('rrpp');
+      if (rrpp) {
+        state.rrppFromUrl = rrpp.trim().toUpperCase().slice(0, 20);
+        document.getElementById('rrppBannerCode').textContent = state.rrppFromUrl;
+        document.getElementById('rrppBanner').style.display = 'flex';
+      }
+
+      // 2. Cargar datos públicos en vivo
+      await loadPublicData();
+
+      // 3. Cargar perfil si hay sesión
+      if (state.token) {
+        await loadProfile(false);
+      }
+
+      // 4. Verificar retorno de Mercado Pago (?mp_status=success&payment_id=...)
+      const mpStatus = params.get('mp_status');
+      const paymentId = params.get('payment_id') || params.get('collection_id');
+      if (mpStatus === 'success' && paymentId && state.token) {
+        try {
+          showToast('Verificando pago con Mercado Pago...', '');
+          const vRes = await apiCall('verify_mp_payment', { paymentId });
+          if (vRes.credited) {
+            showToast(`¡Acreditados ${fmtMoney(vRes.amount)} en tu billetera!`, 'ok');
+            await loadProfile(false);
+            switchTab('pass');
+          } else if (vRes.alreadyProcessed) {
+            showToast('Ese pago ya había sido acreditado.', 'ok');
+          }
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      }
+
+      // 5. Link compartido de Vaquita (?vaquita=VAQ-...)
+      const vaqId = params.get('vaquita');
+      if (vaqId) {
+        openVaquitaDetail(vaqId.trim());
+      }
+
+      // Auto-refresco del termómetro cada 45 segundos
+      setInterval(() => loadPublicData(true), 45000);
+    });
+
+    // Efecto 3D Tilt interactivo en tarjetas destacadas
+    function initTiltEffect() {
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.tilt-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -9;
+        const ry = ((x / rect.width) - 0.5) * 9;
+        card.style.setProperty('--mx', (x / rect.width * 100) + '%');
+        card.style.setProperty('--my', (y / rect.height * 100) + '%');
+        card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
+        card.classList.add('tilting');
+      });
+      document.addEventListener('pointerout', (e) => {
+        const card = e.target.closest('.tilt-card');
+        if (card) {
+          card.style.transform = '';
+          card.classList.remove('tilting');
+        }
+      });
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN Y MODALES
+    // =========================================================================
+    function switchTab(tab) {
+      haptic(12);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + tab);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+
+      if (tab === 'pass' && state.token) loadProfile(false);
+      if (tab === 'vaquitas' && state.token) loadProfile(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      haptic(14);
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openAuthOrWallet() {
+      if (state.token) switchTab('pass');
+      else openModal('modalAuth');
+    }
+
+    // =========================================================================
+    // CARGA DE DATOS PÚBLICOS Y RENDERIZADO
+    // =========================================================================
+    async function loadPublicData(silent = false) {
+      try {
+        const data = await apiCall('get_public_data');
+        state.publicData = data;
+        renderLiveState(data.estadoVivo);
+        renderTicketsAndResale(data.lotes, data.reventaOficial);
+        renderBarCatalog();
+        renderDjSection(data.estadoVivo, data.musica);
+      } catch (err) {
+        if (!silent) showToast(err.message, 'err');
+      }
+    }
+
+    function renderLiveState(live) {
+      if (!live) return;
+      document.getElementById('clubName').textContent = live.nombreBoliche || 'OBSIDIAN CLUB';
+
+      const alertBox = document.getElementById('liveAlertBox');
+      if (live.alertaEnVivo) {
+        document.getElementById('liveAlertText').textContent = live.alertaEnVivo;
+        alertBox.style.display = 'flex';
+      } else {
+        alertBox.style.display = 'none';
+      }
+
+      const pct = Math.min(100, Math.max(0, Number(live.ocupacionPorcentaje || 0)));
+      const level = String(live.ocupacionNivel || 'TRANQUI').toUpperCase();
+      let color = '#10B981', badgeCls = 'badge-green', txt = 'Tranqui — Ideal para entrar ya';
+      if (level === 'CARGADO') { color = '#06B6D4'; badgeCls = 'badge-cyan'; txt = 'Tomando ritmo — Buen ambiente'; }
+      if (level === 'AL_LIMITE') { color = '#F59E0B'; badgeCls = 'badge-amber'; txt = 'Al límite — Quedan pocos lugares'; }
+      if (level === 'LLENO') { color = '#EF4444'; badgeCls = 'badge-red'; txt = 'Capacidad completa — Solo con QR'; }
+
+      const ring = document.getElementById('gaugeRing');
+      ring.style.setProperty('--pct', pct);
+      ring.style.setProperty('--gauge-color', color);
+      document.getElementById('gaugePct').textContent = pct + '%';
+      document.getElementById('liveOccLabel').textContent = txt;
+      const badge = document.getElementById('liveOccBadge');
+      badge.className = 'badge ' + badgeCls;
+      badge.textContent = level.replace('_', ' ');
+
+      document.getElementById('liveAforoText').textContent = `${live.aforoActual} / ${live.aforoMaximo}`;
+      document.getElementById('pistaMainBadge').textContent = `Principal: ${live.pistaPrincipalEstado}`;
+      document.getElementById('pistaVipBadge').textContent = `VIP: ${live.pistaVipEstado}`;
+      document.getElementById('liveQueueTime').textContent = `${live.tiempoFilaMin} min`;
+      document.getElementById('liveListClose').textContent = `${live.cierreListaHora} hs`;
+      document.getElementById('liveDoorPrice').textContent = fmtMoney(live.precioPuertaActual);
+      document.getElementById('livePriceMode').textContent = live.modoPreciosDinamicos + (live.multiplicadorPrecio !== 1 ? ` (x${live.multiplicadorPrecio})` : '');
+
+      document.getElementById('homeDjName').textContent = live.djActual || 'Cabina Activa';
+      document.getElementById('homeSongName').textContent = live.cancionActual || live.generoActual || 'Set en vivo';
+    }
+
+    function renderTicketsAndResale(lotes = [], reventa = []) {
+      const container = document.getElementById('lotesList');
+      if (!lotes.length) {
+        container.innerHTML = '<div class="card-3d muted small">No hay lotes activos en este momento.</div>';
+      } else {
+        container.innerHTML = lotes.map(l => {
+          const soldOut = l.disponibles <= 0;
+          return `
+            <div class="card-3d ${l.esVIP ? 'card-holo' : ''} tilt-card">
+              <div class="flex-between">
+                <span class="badge ${l.esVIP ? 'badge-magenta' : 'badge-violet'}">${l.esVIP ? '👑 ACCESO VIP' : '🎟️ PREVENTA'}</span>
+                <span class="small muted">Cierra ${esc(l.cierreHora)} hs</span>
+              </div>
+              <div style="font-size:19px;font-weight:900;margin-top:8px">${esc(l.nombreLote)}</div>
+              <div class="small" style="color:var(--cyan);font-weight:600">${esc(l.eventoNombre)} · ${esc(l.fechaEvento)}</div>
+              <div class="small muted" style="margin-top:5px">${esc(l.descripcion)}</div>
+              <div class="flex-between mt-14">
+                <div>
+                  <div style="font-size:23px;font-weight:900;font-family:'Space Grotesk',sans-serif">${fmtMoney(l.precio)}</div>
+                  <div class="small ${l.disponibles < 20 ? 'badge-amber' : 'muted'}" style="${l.disponibles < 20 ? 'padding:2px 7px;border-radius:8px;display:inline-block;margin-top:2px' : ''}">
+                    ${soldOut ? 'AGOTADO' : `Quedan ${l.disponibles} lugares`}
+                  </div>
+                </div>
+                <button class="btn-3d ${l.esVIP ? 'btn-magenta' : 'btn-violet'}" ${soldOut ? 'disabled' : ''} onclick="openBuyTicketModal('${esc(l.loteId)}')">
+                  ${soldOut ? 'Agotado' : 'Comprar'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const rBox = document.getElementById('resaleList');
+      if (!reventa.length) {
+        rBox.innerHTML = '<div class="small muted">No hay entradas en reventa oficial ahora mismo.</div>';
+      } else {
+        rBox.innerHTML = reventa.map(r => `
+          <div class="row-item">
+            <div>
+              <div style="font-weight:800">${esc(r.eventoNombre)}</div>
+              <div class="small muted">Ticket verificado · ${esc(r.ticketId)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:900;color:var(--green)">${fmtMoney(r.precioReventa)}</div>
+              <button class="btn-3d btn-green btn-sm mt-10" style="margin-top:4px" onclick="openBuyResaleModal('${esc(r.ticketId)}', '${esc(r.eventoNombre)}', ${Number(r.precioReventa)})">Comprar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function filterBarCategory(cat, btn) {
+      haptic(10);
+      state.barCategory = cat;
+      document.querySelectorAll('#barCategoryChips .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBarCatalog();
+    }
+
+    function renderBarCatalog() {
+      const grid = document.getElementById('drinksGrid');
+      const prods = (state.publicData && state.publicData.productos) ? state.publicData.productos : [];
+      const filtered = state.barCategory === 'ALL'
+        ? prods
+        : prods.filter(p => String(p.categoria).toUpperCase() === state.barCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="card-3d muted small" style="grid-column:1/-1">Sin productos disponibles en esta categoría.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const img = safeUrl(p.imagenUrl, 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80');
+        const inCart = state.cart.find(c => c.productoId === p.productoId);
+        return `
+          <div class="drink-card">
+            <div class="drink-img-wrap">
+              <img src="${esc(img)}" alt="${esc(p.nombre)}" loading="lazy" />
+              ${p.destacado ? '<span class="badge badge-magenta" style="position:absolute;top:8px;left:8px;z-index:2;backdrop-filter:blur(6px)">TOP</span>' : ''}
+              <div class="drink-price-tag">${fmtMoney(p.precioActual)}</div>
+            </div>
+            <div class="drink-body">
+              <div class="drink-name">${esc(p.nombre)}</div>
+              <div class="drink-desc">${esc(p.descripcion)}</div>
+              <div class="drink-actions">
+                <span class="small muted">Stock: ${Number(p.stock)}</span>
+                <button class="btn-3d btn-magenta btn-sm" onclick="addToCart('${esc(p.productoId)}')">
+                  ${inCart ? `+1 (${inCart.qty})` : '+ Pedir'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDjSection(live, musica) {
+      document.getElementById('djHeroName').textContent = live.djActual || 'Cabina En Vivo';
+      document.getElementById('djHeroSong').textContent = live.cancionActual || 'Set en vivo';
+      document.getElementById('djGenreBadge').textContent = live.generoActual || 'CABINA EN VIVO';
+
+      const cola = (musica && musica.cola) ? musica.cola : [];
+      const qBox = document.getElementById('songQueueList');
+      if (!cola.length) {
+        qBox.innerHTML = '<div class="small muted">Todavía no hay temas pedidos. ¡Pedí el primero!</div>';
+      } else {
+        qBox.innerHTML = cola.map(s => `
+          <div class="row-item">
+            <div style="min-width:0">
+              <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.titulo)}</div>
+              <div class="small muted">${esc(s.artista)} ${s.propina > 0 ? `<span class="badge badge-amber" style="margin-left:4px">★ VIP ${fmtMoney(s.propina)}</span>` : ''}</div>
+            </div>
+            <button class="btn-3d btn-ghost btn-sm" onclick="voteSong('${esc(s.itemId)}')">
+              ▲ ${Number(s.votos)}
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const lineup = (musica && musica.lineup) ? musica.lineup : [];
+      const lBox = document.getElementById('djLineupList');
+      lBox.innerHTML = lineup.map(d => {
+        const plUrl = safeUrl(d.playlistUrl, '');
+        return `
+          <div class="row-item">
+            <div>
+              <div style="font-weight:800">${esc(d.dj)} ${d.estado === 'SONANDO' ? '<span class="badge badge-green" style="margin-left:6px">EN CABINA</span>' : ''}</div>
+              <div class="small muted">${esc(d.titulo)} · ${esc(d.horario)}</div>
+            </div>
+            ${plUrl ? `<a class="btn-3d btn-ghost btn-sm" style="text-decoration:none" href="${esc(plUrl)}" target="_blank" rel="noopener">Playlist ↗</a>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // AUTENTICACIÓN Y PERFIL
+    // =========================================================================
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
+      document.getElementById('authRegisterExtra').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authTitle').textContent = mode === 'register' ? 'Crear Cuenta Nocturna' : 'Ingresar a NightClub OS';
+      document.getElementById('btnAuthSubmit').textContent = mode === 'register' ? 'Registrarme y Entrar' : 'Ingresar';
+    }
+
+    function fillDemoClient() {
+      setAuthMode('login');
+      document.getElementById('authEmail').value = 'cliente@obsidianclub.com';
+      document.getElementById('authPass').value = 'Cliente2026!';
+      showToast('Credenciales demo cargadas. Tocá Ingresar.', 'ok');
+    }
+
+    async function submitAuth() {
+      const btn = document.getElementById('btnAuthSubmit');
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPass').value;
+
+      btn.disabled = true;
+      try {
+        let res;
+        if (state.authMode === 'register') {
+          const nombre = document.getElementById('authName').value.trim();
+          const telefono = document.getElementById('authPhone').value.trim();
+          res = await apiCall('register_client', { nombre, email, telefono, password });
+        } else {
+          res = await apiCall('login', { email, password });
+        }
+        state.token = res.token;
+        state.user = res.user;
+        localStorage.setItem('nc_token', res.token);
+        localStorage.setItem('nc_user', JSON.stringify(res.user));
+        updateTopWalletUI();
+        closeModal('modalAuth');
+        showToast(`¡Bienvenido, ${res.user.nombre}!`, 'ok');
+        await loadProfile(false);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function clearSession() {
+      state.token = '';
+      state.user = null;
+      state.profile = null;
+      localStorage.removeItem('nc_token');
+      localStorage.removeItem('nc_user');
+      updateTopWalletUI();
+      renderProfileUI();
+    }
+
+    function logout() {
+      clearSession();
+      showToast('Sesión cerrada.');
+      switchTab('live');
+    }
+
+    function updateTopWalletUI() {
+      const txt = document.getElementById('topWalletText');
+      if (state.user) {
+        txt.textContent = fmtMoney(state.user.saldo || 0);
+      } else {
+        txt.textContent = 'Ingresar';
+      }
+    }
+
+    async function loadProfile(showFeedback = false) {
+      if (!state.token) { renderProfileUI(); return; }
+      try {
+        const prof = await apiCall('get_my_profile');
+        state.profile = prof;
+        state.user = prof.user;
+        localStorage.setItem('nc_user', JSON.stringify(prof.user));
+        updateTopWalletUI();
+        renderProfileUI();
+        renderMyVaquitas(prof.vaquitas || []);
+        if (showFeedback) showToast('Pase y billetera actualizados.', 'ok');
+      } catch (err) {
+        if (showFeedback) showToast(err.message, 'err');
+      }
+    }
+
+    function renderProfileUI() {
+      const guest = document.getElementById('passGuestBox');
+      const auth = document.getElementById('passAuthBox');
+      if (!state.token || !state.profile) {
+        guest.style.display = 'block';
+        auth.style.display = 'none';
+        return;
+      }
+      guest.style.display = 'none';
+      auth.style.display = 'block';
+
+      const u = state.profile.user;
+      document.getElementById('profileUserName').textContent = u.nombre;
+      document.getElementById('profileUserEmail').textContent = u.email;
+      document.getElementById('profileWalletBalance').textContent = fmtMoney(u.saldo);
+
+      // Mis Entradas
+      const tBox = document.getElementById('myTicketsList');
+      const entradas = state.profile.entradas || [];
+      if (!entradas.length) {
+        tBox.innerHTML = '<div class="card-3d small muted">Todavía no sacaste entradas. Mirá los lotes disponibles.</div>';
+      } else {
+        tBox.innerHTML = entradas.map(t => {
+          const isActive = t.estado === 'ACTIVO';
+          const isResale = t.estado === 'EN_REVENTA';
+          return `
+            <div class="card-3d ${isActive ? 'card-holo' : ''}">
+              <div class="flex-between">
+                <span class="badge ${isActive ? 'badge-green' : (isResale ? 'badge-amber' : 'badge-violet')}">${esc(t.estado)}</span>
+                <span class="small muted">${esc(t.ticketId)}</span>
+              </div>
+              <div style="font-size:17px;font-weight:900;margin-top:8px">${esc(t.eventoNombre)}</div>
+              <div class="small muted">Titular: ${esc(t.titularNombre)} · DNI ${esc(t.dni)}</div>
+              <div class="gap-8 mt-14">
+                ${isActive ? `<button class="btn-3d btn-cyan" style="flex:1" onclick="openDynamicQR('TKT','${esc(t.ticketId)}','Entrada ${esc(t.eventoNombre)}','DNI ${esc(t.dni)}')">📱 Mostrar QR Dinámico</button>` : ''}
+                ${isActive ? `<button class="btn-3d btn-ghost btn-sm" onclick="publishResale('${esc(t.ticketId)}', ${Number(t.precioPagado)})">Revender</button>` : ''}
+                ${isResale ? `<button class="btn-3d btn-ghost btn-sm btn-block" onclick="cancelResale('${esc(t.ticketId)}')">Cancelar Reventa (${fmtMoney(t.precioReventa)})</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Mis Pedidos Barra
+      const bBox = document.getElementById('myBarOrdersList');
+      const orders = state.profile.pedidosBarra || [];
+      if (!orders.length) {
+        bBox.innerHTML = '<div class="card-3d small muted">No tenés pedidos de barra todavía.</div>';
+      } else {
+        bBox.innerHTML = orders.map(p => {
+          const canWithdraw = ['PAGADO', 'PREPARANDO', 'LISTO'].includes(p.estado);
+          const summary = (p.items || []).map(i => `${i.qty}x ${i.nombre}`).join(', ');
+          const badgeCls = p.estado === 'LISTO' ? 'badge-green' : (p.estado === 'ENTREGADO' ? 'badge-violet' : 'badge-amber');
+          return `
+            <div class="card-3d">
+              <div class="flex-between">
+                <span class="badge ${badgeCls}">${esc(p.estado)}</span>
+                <strong style="font-family:'Space Grotesk',sans-serif">${fmtMoney(p.totalPagado)}</strong>
+              </div>
+              <div style="font-weight:700;margin-top:7px">${esc(summary)}</div>
+              <div class="small muted" style="margin-top:3px">Orden ${esc(p.pedidoId)}</div>
+              ${canWithdraw ? `<button class="btn-3d btn-magenta btn-sm btn-block mt-10" onclick="openDynamicQR('BAR','${esc(p.pedidoId)}','Retiro Barra Express','${esc(summary)}')">🍸 Abrir QR de Retiro</button>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Movimientos Libro Mayor
+      const mBox = document.getElementById('myLedgerList');
+      const movs = state.profile.movimientos || [];
+      if (!movs.length) {
+        mBox.innerHTML = '<div class="small muted">Sin movimientos registrados.</div>';
+      } else {
+        mBox.innerHTML = movs.map(m => {
+          const monto = Number(m.Monto || 0);
+          const pos = monto >= 0;
+          return `
+            <div class="row-item">
+              <div>
+                <div style="font-weight:700;font-size:13.5px">${esc(m.Referencia || m.Tipo)}</div>
+                <div class="small muted">${esc(String(m.CreadoEn || '').slice(0, 16).replace('T', ' '))}</div>
+              </div>
+              <div style="text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:800;color:${pos ? 'var(--green)' : '#F87171'}">
+                ${pos ? '+' : ''}${fmtMoney(monto)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // COMPRA DE ENTRADAS Y REVENTA OFICIAL
+    // =========================================================================
+    function openBuyTicketModal(loteId) {
+      if (!state.token) { openModal('modalAuth'); return; }
+      const lote = (state.publicData.lotes || []).find(l => l.loteId === loteId);
+      if (!lote) return;
+      state.selectedTicketLote = lote;
+      state.selectedResaleId = null;
+
+      document.getElementById('buyTicketTitle').textContent = `${lote.nombreLote} — ${lote.eventoNombre}`;
+      document.getElementById('buyTicketPrice').textContent = `Precio: ${fmtMoney(lote.precio)} (se descuenta de tu billetera)`;
+      document.getElementById('ticketHolderName').value = state.user ? state.user.nombre : '';
+      document.getElementById('ticketRrppCode').value = state.rrppFromUrl || '';
+      document.getElementById('ticketRrppCode').parentElement.style.display = 'block';
+      openModal('modalBuyTicket');
+    }
+
+    function openBuyResaleModal(ticketId, eventoNombre, precio) {
+      if (!state.token) { openModal('modalAuth'); return; }
+      state.selectedTicketLote = null;
+      state.selectedResaleId = ticketId;
+
+      document.getElementById('buyTicketTitle').textContent = `Reventa Oficial — ${eventoNombre}`;
+      document.getElementById('buyTicketPrice').textContent = `Precio verificado: ${fmtMoney(precio)} · Nuevo QR criptográfico a tu DNI`;
+      document.getElementById('ticketHolderName').value = state.user ? state.user.nombre : '';
+      document.getElementById('ticketRrppCode').parentElement.style.display = 'none';
+      openModal('modalBuyTicket');
+    }
+
+    async function confirmBuyTicket() {
+      const btn = document.getElementById('btnConfirmTicket');
+      const titularNombre = document.getElementById('ticketHolderName').value.trim();
+      const dni = document.getElementById('ticketHolderDni').value.trim();
+      const codigoRRPP = document.getElementById('ticketRrppCode').value.trim().toUpperCase();
+
+      if (!dni || dni.length < 6) { showToast('Ingresá un DNI válido.', 'err'); return; }
+      btn.disabled = true;
+      try {
+        if (state.selectedResaleId) {
+          await apiCall('buy_resale_wallet', { ticketId: state.selectedResaleId, titularNombre, dni });
+          showToast('¡Entrada transferida a tu nombre con nuevo QR!', 'ok');
+        } else if (state.selectedTicketLote) {
+          await apiCall('buy_ticket_wallet', { loteId: state.selectedTicketLote.loteId, titularNombre, dni, codigoRRPP });
+          showToast('¡Entrada emitida! Ya está en Mi Pase.', 'ok');
+        }
+        haptic(35);
+        closeModal('modalBuyTicket');
+        await Promise.all([loadPublicData(true), loadProfile(false)]);
+        switchTab('pass');
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function publishResale(ticketId, precioPagado) {
+      const val = prompt(`Publicar en Reventa Oficial.\nPrecio máximo permitido (anti-sobreprecio): $${precioPagado}`, precioPagado);
+      if (val === null) return;
+      try {
+        await apiCall('publish_resale', { ticketId, precioReventa: Number(val) });
+        showToast('Entrada publicada en Reventa Oficial.', 'ok');
+        await Promise.all([loadPublicData(true), loadProfile(false)]);
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    }
+
+    async function cancelResale(ticketId) {
+      try {
+        await apiCall('cancel_resale', { ticketId });
+        showToast('Reventa cancelada. Tu entrada volvió a estar activa.', 'ok');
+        await Promise.all([loadPublicData(true), loadProfile(false)]);
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    }
+
+    // =========================================================================
+    // BARRA EXPRESS (CARRITO Y CHECKOUT)
+    // =========================================================================
+    function addToCart(productoId) {
+      haptic(15);
+      const prod = (state.publicData.productos || []).find(p => p.productoId === productoId);
+      if (!prod) return;
+      const existing = state.cart.find(c => c.productoId === productoId);
+      if (existing) {
+        if (existing.qty >= 20) return;
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productoId: prod.productoId, nombre: prod.nombre, precioActual: prod.precioActual, qty: 1, nota: '' });
+      }
+      renderBarCatalog();
+      updateCartFab();
+    }
+
+    function changeCartQty(productoId, delta) {
+      haptic(10);
+      const idx = state.cart.findIndex(c => c.productoId === productoId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderBarCatalog();
+      updateCartFab();
+      renderCartModal();
+      if (!state.cart.length) closeModal('modalCart');
+    }
+
+    function updateCartNote(productoId, note) {
+      const item = state.cart.find(c => c.productoId === productoId);
+      if (item) item.nota = note.slice(0, 60);
+    }
+
+    function updateCartFab() {
+      const fab = document.getElementById('cartFab');
+      const count = state.cart.reduce((a, c) => a + c.qty, 0);
+      const total = state.cart.reduce((a, c) => a + c.qty * c.precioActual, 0);
+      if (count > 0) {
+        fab.style.display = 'flex';
+        document.getElementById('cartFabCount').textContent = `${count} ${count === 1 ? 'producto' : 'productos'}`;
+        document.getElementById('cartFabTotal').textContent = `${fmtMoney(total)} ›`;
+      } else {
+        fab.style.display = 'none';
+      }
+    }
+
+    function openCartModal() {
+      if (!state.token) { openModal('modalAuth'); return; }
+      renderCartModal();
+      openModal('modalCart');
+    }
+
+    function renderCartModal() {
+      const box = document.getElementById('cartItemsContainer');
+      const total = state.cart.reduce((a, c) => a + c.qty * c.precioActual, 0);
+      document.getElementById('cartModalTotal').textContent = fmtMoney(total);
+      box.innerHTML = state.cart.map(c => `
+        <div class="card-3d" style="padding:12px;margin-bottom:10px">
+          <div class="flex-between">
+            <div>
+              <div style="font-weight:800">${esc(c.nombre)}</div>
+              <div class="small muted">${fmtMoney(c.precioActual)} c/u</div>
+            </div>
+            <div class="gap-8" style="align-items:center">
+              <button class="btn-3d btn-ghost btn-sm" onclick="changeCartQty('${esc(c.productoId)}', -1)">−</button>
+              <strong>${c.qty}</strong>
+              <button class="btn-3d btn-magenta btn-sm" onclick="changeCartQty('${esc(c.productoId)}', 1)">+</button>
+            </div>
+          </div>
+          <input class="input mt-10" style="padding:8px 10px;font-size:12.5px" placeholder="Nota al barman (ej: poco hielo, limón...)" value="${esc(c.nota)}" oninput="updateCartNote('${esc(c.productoId)}', this.value)" />
+        </div>
+      `).join('');
+    }
+
+    async function checkoutBarOrder() {
+      if (!state.cart.length) return;
+      const btn = document.getElementById('btnCheckoutBar');
+      btn.disabled = true;
+      try {
+        // Zero Trust: enviamos solo productoId, qty y nota (precios los calcula Code.gs)
+        const items = state.cart.map(c => ({ productoId: c.productoId, qty: c.qty, nota: c.nota }));
+        const res = await apiCall('create_bar_order_wallet', { items });
+        state.cart = [];
+        updateCartFab();
+        renderBarCatalog();
+        closeModal('modalCart');
+        haptic(40);
+        showToast('¡Pedido pagado! Mostrá este QR en barra express.', 'ok');
+        await loadProfile(false);
+        openDynamicQR('BAR', res.pedidoId, 'Retiro Barra Express', `Total pagado: ${fmtMoney(res.totalPagado)}`);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // VAQUITAS Y PAGOS DIVIDIDOS
+    // =========================================================================
+    function openCreateVaquitaModal() {
+      if (!state.token) { openModal('modalAuth'); return; }
+      const sel = document.getElementById('vaqProductSelect');
+      const prods = (state.publicData && state.publicData.productos) ? state.publicData.productos : [];
+      const vipAndBottles = prods.filter(p => ['BOTELLAS', 'VIP'].includes(String(p.categoria).toUpperCase()));
+      const list = vipAndBottles.length ? vipAndBottles : prods;
+
+      sel.innerHTML = list.map(p => `<option value="${esc(p.productoId)}">${esc(p.nombre)} — ${fmtMoney(p.precioActual)}</option>`).join('');
+      openModal('modalCreateVaquita');
+    }
+
+    async function submitCreateVaquita() {
+      const btn = document.getElementById('btnCreateVaquita');
+      const titulo = document.getElementById('vaqTitleInput').value.trim();
+      const productoId = document.getElementById('vaqProductSelect').value;
+      btn.disabled = true;
+      try {
+        const res = await apiCall('create_vaquita', { titulo, productoId });
+        closeModal('modalCreateVaquita');
+        showToast('¡Vaquita creada! Compartí el link con tu grupo.', 'ok');
+        await loadProfile(false);
+        openVaquitaDetail(res.vaquitaId);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderMyVaquitas(vaquitas = []) {
+      const box = document.getElementById('myVaquitasList');
+      if (!state.token) {
+        box.innerHTML = '<div class="card-3d small muted">Iniciá sesión para crear o ver tus vaquitas.</div>';
+        return;
+      }
+      if (!vaquitas.length) {
+        box.innerHTML = '<div class="card-3d small muted">Todavía no participás en ninguna vaquita. ¡Armá una para tu mesa o botella!</div>';
+        return;
+      }
+      box.innerHTML = vaquitas.map(v => {
+        const pct = Math.min(100, Math.round((v.montoRecaudado / Math.max(1, v.montoObjetivo)) * 100));
+        return `
+          <div class="card-3d ${v.estado === 'COMPLETA' ? 'card-holo' : ''}" onclick="openVaquitaDetail('${esc(v.vaquitaId)}')" style="cursor:pointer">
+            <div class="flex-between">
+              <span class="badge ${v.estado === 'COMPLETA' ? 'badge-green' : (v.estado === 'ABIERTA' ? 'badge-cyan' : 'badge-violet')}">${esc(v.estado)}</span>
+              <span class="small muted">${esc(v.vaquitaId)}</span>
+            </div>
+            <div style="font-size:17px;font-weight:900;margin-top:8px">${esc(v.titulo)}</div>
+            <div class="small muted">${esc(v.productoNombre)}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex-between small">
+              <strong>${fmtMoney(v.montoRecaudado)} / ${fmtMoney(v.montoObjetivo)}</strong>
+              <span style="color:var(--cyan)">${pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function lookupVaquitaByCode() {
+      const code = document.getElementById('searchVaquitaInput').value.trim().toUpperCase();
+      if (!code) return;
+      openVaquitaDetail(code);
+    }
+
+    async function openVaquitaDetail(vaquitaId) {
+      try {
+        const v = await apiCall('get_vaquita', { vaquitaId });
+        const pct = Math.min(100, Math.round((v.montoRecaudado / Math.max(1, v.montoObjetivo)) * 100));
+        const shareUrl = `${window.location.origin}${window.location.pathname}?vaquita=${encodeURIComponent(v.vaquitaId)}`;
+        const waText = encodeURIComponent(`🥂 ¡Sumate a la vaquita "${v.titulo}" (${v.productoNombre})! Faltan ${fmtMoney(v.faltante)}. Aportá acá: ${shareUrl}`);
+
+        // Verificar si el usuario actual es el creador para habilitar el QR
+        const myVaq = state.profile && (state.profile.vaquitas || []).find(x => x.vaquitaId === v.vaquitaId);
+        const canQr = myVaq && myVaq.esCreador && v.estado === 'COMPLETA';
+
+        document.getElementById('vaqDetailTitle').textContent = v.titulo;
+        document.getElementById('vaqDetailBody').innerHTML = `
+          <div class="flex-between" style="margin-bottom:8px">
+            <span class="badge ${v.estado === 'COMPLETA' ? 'badge-green' : 'badge-cyan'}">${esc(v.estado)}</span>
+            <span class="small muted">${esc(v.vaquitaId)}</span>
+          </div>
+          <div style="font-weight:800;font-size:16px">${esc(v.productoNombre)}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="flex-between small" style="margin-bottom:14px">
+            <strong>Recaudado: ${fmtMoney(v.montoRecaudado)}</strong>
+            <span>Falta: ${fmtMoney(v.faltante)}</span>
+          </div>
+
+          ${v.estado === 'ABIERTA' ? `
+            <div class="field">
+              <label>¿Cuánto querés aportar desde tu billetera?</label>
+              <input class="input" id="vaqContributeInput" type="number" min="500" max="${v.faltante}" value="${Math.min(v.faltante, Math.ceil(v.faltante / 2))}" />
+            </div>
+            <button class="btn-3d btn-violet btn-block" id="btnContributeVaq" onclick="contributeVaquita('${esc(v.vaquitaId)}')">💸 Aportar Ahora</button>
+          ` : ''}
+
+          ${canQr ? `
+            <button class="btn-3d btn-green btn-block mt-10" onclick="closeModal('modalVaquitaDetail');openDynamicQR('VAQ','${esc(v.vaquitaId)}','Canje Vaquita VIP','${esc(v.productoNombre)}')">👑 Mostrar QR de Canje VIP</button>
+          ` : ''}
+
+          <div class="gap-8 mt-10">
+            <a class="btn-3d btn-ghost btn-sm" style="flex:1;text-decoration:none" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a>
+            <button class="btn-3d btn-ghost btn-sm" onclick="copyText('${esc(shareUrl)}')">Copiar Link</button>
+          </div>
+
+          <div style="margin-top:16px">
+            <strong class="small muted">APORTES DEL GRUPO (${(v.participantes || []).length})</strong>
+            <div style="margin-top:6px">
+              ${(v.participantes || []).length
+                ? v.participantes.map(p => `<div class="row-item"><span>${esc(p.nombre)}</span><strong>${fmtMoney(p.monto)}</strong></div>`).join('')
+                : '<div class="small muted">Todavía nadie aportó.</div>'}
+            </div>
+          </div>
+        `;
+        openModal('modalVaquitaDetail');
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    }
+
+    async function contributeVaquita(vaquitaId) {
+      if (!state.token) { closeModal('modalVaquitaDetail'); openModal('modalAuth'); return; }
+      const btn = document.getElementById('btnContributeVaq');
+      const monto = Number(document.getElementById('vaqContributeInput').value || 0);
+      btn.disabled = true;
+      try {
+        const res = await apiCall('contribute_vaquita_wallet', { vaquitaId, monto });
+        haptic(35);
+        showToast(`¡Aportaste ${fmtMoney(res.aporteReal)}!`, 'ok');
+        await loadProfile(false);
+        openVaquitaDetail(vaquitaId);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      showToast('Link copiado al portapapeles.', 'ok');
+    }
+
+    // =========================================================================
+    // MÚSICA / DJ (PEDIDOS Y VOTOS)
+    // =========================================================================
+    async function submitSongRequest() {
+      if (!state.token) { openModal('modalAuth'); return; }
+      const btn = document.getElementById('btnRequestSong');
+      const titulo = document.getElementById('songTitleInput').value.trim();
+      const artista = document.getElementById('songArtistInput').value.trim();
+      const propina = Number(document.getElementById('songTipSelect').value || 0);
+
+      if (!titulo) { showToast('Escribí el nombre del tema.', 'err'); return; }
+      btn.disabled = true;
+      try {
+        await apiCall('request_song', { titulo, artista, propina });
+        document.getElementById('songTitleInput').value = '';
+        document.getElementById('songArtistInput').value = '';
+        haptic(25);
+        showToast('¡Tema enviado a la cabina del DJ!', 'ok');
+        await Promise.all([loadPublicData(true), loadProfile(false)]);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function voteSong(itemId) {
+      if (!state.token) { openModal('modalAuth'); return; }
+      try {
+        await apiCall('vote_song', { itemId });
+        haptic(18);
+        showToast('¡Voto sumado!', 'ok');
+        await loadPublicData(true);
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    }
+
+    // =========================================================================
+    // BILLETERA: MERCADO PAGO Y DEVOLUCIÓN
+    // =========================================================================
+    function setTopupAmount(val) {
+      document.getElementById('topupAmountInput').value = val;
+    }
+
+    async function startMpTopup() {
+      const btn = document.getElementById('btnCreateMp');
+      const monto = Number(document.getElementById('topupAmountInput').value || 0);
+      btn.disabled = true;
+      try {
+        const res = await apiCall('create_mp_preference', { tipo: 'WALLET_TOPUP', monto });
+        window.location.href = res.initPoint;
+      } catch (err) {
+        showToast(err.message, 'err');
+        btn.disabled = false;
+      }
+    }
+
+    async function submitWalletRefund() {
+      const btn = document.getElementById('btnSubmitRefund');
+      const aliasCbu = document.getElementById('refundAliasInput').value.trim();
+      btn.disabled = true;
+      try {
+        const res = await apiCall('request_wallet_refund', { aliasCbu });
+        closeModal('modalRefund');
+        showToast(`Devolución de ${fmtMoney(res.montoSolicitado)} registrada.`, 'ok');
+        await loadProfile(false);
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // VISOR DE QR DINÁMICO TOTP (ROTA AUTOMÁTICAMENTE CADA 30 SEGUNDOS)
+    // =========================================================================
+    async function openDynamicQR(tipo, id, title, subtitle) {
+      document.getElementById('qrModalTitle').textContent = title;
+      document.getElementById('qrModalSub').textContent = subtitle;
+      document.getElementById('qrCanvas').innerHTML = '<div style="width:210px;height:210px;display:grid;place-items:center;color:#111;font-weight:700">Generando QR...</div>';
+      openModal('modalQR');
+      await fetchAndRenderQR(tipo, id);
+    }
+
+    async function fetchAndRenderQR(tipo, id) {
+      clearInterval(state.qrInterval);
+      try {
+        const qrData = await apiCall('refresh_qr', { tipo, id });
+        const box = document.getElementById('qrCanvas');
+        box.innerHTML = '';
+        new QRCode(box, {
+          text: qrData.qrPayload,
+          width: 210,
+          height: 210,
+          colorDark: '#000000',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+
+        let remaining = Number(qrData.expiresInSec || 30);
+        const totalWin = Number(qrData.windowSec || 30);
+
+        const updateTimer = () => {
+          document.getElementById('qrTimerText').textContent = `Código seguro · Renueva en ${remaining}s`;
+          document.getElementById('qrTimerFill').style.width = Math.max(0, (remaining / totalWin) * 100) + '%';
+        };
+        updateTimer();
+
+        state.qrInterval = setInterval(async () => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            clearInterval(state.qrInterval);
+            if (document.getElementById('modalQR').classList.contains('open')) {
+              await fetchAndRenderQR(tipo, id);
+            }
+          } else {
+            updateTimer();
+          }
+        }, 1000);
+      } catch (err) {
+        showToast(err.message, 'err');
+        closeQrModal();
+      }
+    }
+
+    function closeQrModal() {
+      clearInterval(state.qrInterval);
+      closeModal('modalQR');
+    }
+  </script>
+</body>
+</html>
