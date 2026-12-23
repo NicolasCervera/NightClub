@@ -1873,28 +1873,27 @@
       openModal('modalCart');
     }
 
-    function renderCartModal() {
+ function renderCartModal() {
       const box = document.getElementById('cartItemsContainer');
       const total = state.cart.reduce((a, c) => a + c.qty * c.precioActual, 0);
       document.getElementById('cartModalTotal').textContent = fmtMoney(total);
       box.innerHTML = state.cart.map(c => `
         <div class="card-3d" style="padding:12px 12px 14px;margin-bottom:10px">
-          <div class="flex-between">
-            <div>
-              <div style="font-weight:800">${esc(c.nombre)}</div>
+          <div class="flex-between" style="align-items:center">
+            <div style="min-width:0;flex:1">
+              <div style="font-weight:800;line-height:1.25">${esc(c.nombre)}</div>
               <div class="small muted">${fmtMoney(c.precioActual)} c/u</div>
             </div>
-            <div class="gap-8" style="align-items:center">
-              <button class="btn-3d btn-ghost btn-sm" onclick="changeCartQty('${esc(c.productoId)}', -1)">−</button>
-              <strong>${c.qty}</strong>
-              <button class="btn-3d btn-magenta btn-sm" onclick="changeCartQty('${esc(c.productoId)}', 1)">+</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex-shrink:0">
+              <button class="btn-3d btn-ghost btn-sm" style="width:36px;height:36px;padding:0;font-size:18px" onclick="changeCartQty('${esc(c.productoId)}', -1)">−</button>
+              <strong style="min-width:20px;text-align:center">${c.qty}</strong>
+              <button class="btn-3d btn-magenta btn-sm" style="width:36px;height:36px;padding:0;font-size:18px" onclick="changeCartQty('${esc(c.productoId)}', 1)">+</button>
             </div>
           </div>
           <input class="input mt-10" style="padding:8px 10px;font-size:12.5px" placeholder="Nota al barman (ej: poco hielo, limón...)" value="${esc(c.nota)}" oninput="updateCartNote('${esc(c.productoId)}', this.value)" />
         </div>
       `).join('');
     }
-
     async function checkoutBarOrder() {
       if (!state.cart.length) return;
       const btn = document.getElementById('btnCheckoutBar');
