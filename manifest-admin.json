@@ -1,0 +1,25 @@
+{
+  "name": "NEXO CLUB · Staff Operativo",
+  "short_name": "NEXO Staff",
+  "description": "Panel multi-rol de NEXO CLUB: Escáner QR, Puerta Offline, Barra, Caja y RRPP.",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030208",
+  "theme_color": "#030208",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

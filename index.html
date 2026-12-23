@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#030208" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEXO CLUB" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>NEXO CLUB | General Güemes</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,36 +53,35 @@
       min-height: 100dvh;
     }
 
-    /* Fondo cósmico NEXO con nebulosa y destellos */
+    /* Fondo cósmico NEXO */
     .ambient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
-        radial-gradient(circle at 18% 12%, rgba(240, 50, 230, 0.24), transparent 44%),
-        radial-gradient(circle at 86% 22%, rgba(59, 130, 246, 0.22), transparent 44%),
-        radial-gradient(circle at 50% 82%, rgba(139, 61, 255, 0.20), transparent 52%),
+        radial-gradient(circle at 18% 12%, rgba(240, 50, 230, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(59, 130, 246, 0.20), transparent 44%),
+        radial-gradient(circle at 50% 82%, rgba(139, 61, 255, 0.18), transparent 52%),
         #030208;
     }
     .ambient-bg::after {
       content: "";
-      position: absolute; inset: 0; opacity: 0.42;
+      position: absolute; inset: 0; opacity: 0.38;
       background-image:
         radial-gradient(1.5px 1.5px at 14% 24%, rgba(255,255,255,0.65), transparent),
         radial-gradient(1.2px 1.2px at 78% 18%, rgba(240,50,230,0.75), transparent),
         radial-gradient(1.5px 1.5px at 32% 68%, rgba(96,239,255,0.6), transparent),
         radial-gradient(1.2px 1.2px at 88% 62%, rgba(255,255,255,0.55), transparent),
-        radial-gradient(1.4px 1.4px at 56% 42%, rgba(139,61,255,0.7), transparent),
-        radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,0.5), transparent);
+        radial-gradient(1.4px 1.4px at 56% 42%, rgba(139,61,255,0.7), transparent);
     }
     .ambient-orb {
-      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.38;
+      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.34;
       animation: floatOrb 14s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 290px; height: 290px; background: var(--fuchsia); top: -70px; left: -70px; }
-    .orb-2 { width: 280px; height: 280px; background: var(--cobalt); top: 30%; right: -90px; animation-delay: -5s; }
-    .orb-3 { width: 260px; height: 260px; background: var(--violet); bottom: 50px; left: 8%; animation-delay: -9s; }
+    .orb-1 { width: 280px; height: 280px; background: var(--fuchsia); top: -70px; left: -70px; }
+    .orb-2 { width: 260px; height: 260px; background: var(--cobalt); top: 30%; right: -90px; animation-delay: -5s; }
+    .orb-3 { width: 250px; height: 250px; background: var(--violet); bottom: 50px; left: 8%; animation-delay: -9s; }
     @keyframes floatOrb {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(26px, -28px, 0) scale(1.14); }
+      100% { transform: translate3d(26px, -28px, 0) scale(1.12); }
     }
 
     /* Layout App */
@@ -88,43 +91,50 @@
       padding: 14px 16px calc(108px + var(--safe-bottom));
     }
 
-    /* Header sticky NEXO */
+    /* Header sticky NEXO — 1 solo logo centrado + Saldo a la derecha */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 11px 14px; margin: -14px -16px 16px;
-      background: rgba(5, 3, 14, 0.86);
+      background: rgba(5, 3, 14, 0.88);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(139, 61, 255, 0.28);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
+    /* Contenedor centrado ópticamente para el logo de NEXO */
     .nexo-logo-badge {
-      position: relative; width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      position: relative; width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
       padding: 2px;
       background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
-      box-shadow: 0 0 18px rgba(240, 50, 230, 0.48), 0 0 24px rgba(59, 130, 246, 0.30);
+      box-shadow: 0 0 18px rgba(240, 50, 230, 0.44), 0 0 22px rgba(59, 130, 246, 0.28);
       display: grid; place-items: center;
     }
     .nexo-logo-inner {
-      width: 100%; height: 100%; border-radius: 11px; overflow: hidden;
-      background: #030208; display: grid; place-items: center;
+      width: 100%; height: 100%; border-radius: 12px; overflow: hidden;
+      background: #020107;
+      display: flex; align-items: center; justify-content: center;
+      /* Compensa el encuadre superior/izquierdo del JPG original */
+      padding: 4px 2px 2px 4px;
     }
     .nexo-logo-inner img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
     }
     .nexo-svg-fallback { width: 76%; height: 76%; display: none; }
 
     .brand-title {
       font-family: 'Orbitron', sans-serif;
-      font-weight: 800; font-size: 15px; letter-spacing: 0.14em;
+      font-weight: 800; font-size: 15.5px; letter-spacing: 0.14em;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       text-shadow: 0 0 14px rgba(240, 50, 230, 0.45);
     }
     .brand-sub {
       font-size: 10.5px; color: var(--ice); display: flex; align-items: center; gap: 5px;
-      font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
+      font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; margin-top: 2px;
     }
     .live-dot {
       width: 7px; height: 7px; border-radius: 50%; background: var(--green);
@@ -137,60 +147,24 @@
     }
 
     .wallet-pill {
-      display: flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, rgba(240, 50, 230, 0.18), rgba(59, 130, 246, 0.20));
-      border: 1px solid rgba(240, 50, 230, 0.48);
-      border-radius: 999px; padding: 7px 13px; cursor: pointer;
-      font-weight: 800; font-size: 13px; color: var(--text);
-      box-shadow: 0 4px 18px rgba(139, 61, 255, 0.30);
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(240, 50, 230, 0.18), rgba(59, 130, 246, 0.22));
+      border: 1px solid rgba(240, 50, 230, 0.52);
+      border-radius: 999px; padding: 8px 13px; cursor: pointer;
+      font-weight: 800; font-size: 13.5px; color: var(--text);
+      box-shadow: 0 4px 16px rgba(139, 61, 255, 0.30);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
     .wallet-pill:active { transform: scale(0.95); }
 
-    /* Hero Strip Identidad NEXO CLUB */
-    .nexo-hero-strip {
-      position: relative;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 13px 15px; margin-bottom: 14px; border-radius: 20px;
-      background: linear-gradient(135deg, rgba(28, 10, 54, 0.90), rgba(8, 5, 22, 0.92) 55%, rgba(12, 24, 62, 0.88));
-      border: 1px solid rgba(240, 50, 230, 0.38);
-      box-shadow: 0 14px 34px rgba(139, 61, 255, 0.22), inset 0 1px 0 rgba(255,255,255,0.14);
-      overflow: hidden;
+    /* Banner PWA discreto (en el flujo, nunca encima del header) */
+    .pwa-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; margin-bottom: 14px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 61, 255, 0.22));
+      border: 1px solid rgba(96, 239, 255, 0.38);
+      font-size: 12.5px;
     }
-    .nexo-hero-strip::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(circle at 12% 50%, rgba(240,50,230,0.22), transparent 55%),
-                  radial-gradient(circle at 92% 50%, rgba(59,130,246,0.22), transparent 55%);
-    }
-    .nexo-hero-left { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .nexo-hero-logo {
-      width: 58px; height: 58px; border-radius: 16px; padding: 2px; flex-shrink: 0;
-      background: conic-gradient(from 40deg, var(--fuchsia), var(--violet), var(--cobalt), #ffffff, var(--fuchsia));
-      box-shadow: 0 0 22px rgba(240, 50, 230, 0.55), 0 0 26px rgba(59, 130, 246, 0.35);
-    }
-    .nexo-hero-logo .nexo-logo-inner { border-radius: 14px; }
-    .nexo-wordmark {
-      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 22px;
-      letter-spacing: 0.24em; line-height: 1.05;
-      background: linear-gradient(90deg, #FFFFFF 0%, #F7C6FF 55%, #B8DCFF 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 12px rgba(240, 50, 230, 0.45));
-    }
-    .nexo-submark {
-      font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700;
-      letter-spacing: 0.34em; color: var(--ice); margin-top: 4px;
-    }
-    .ig-pill {
-      position: relative; z-index: 1; flex-shrink: 0;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 12px; border-radius: 999px; text-decoration: none;
-      font-size: 11.5px; font-weight: 800; color: #fff;
-      background: linear-gradient(135deg, rgba(240, 50, 230, 0.28), rgba(139, 61, 255, 0.28));
-      border: 1px solid rgba(240, 50, 230, 0.55);
-      box-shadow: 0 0 16px rgba(240, 50, 230, 0.28);
-      transition: transform 0.15s ease;
-    }
-    .ig-pill:active { transform: scale(0.95); }
 
     /* Banner aviso configuración */
     .config-warning {
@@ -199,13 +173,13 @@
       margin-bottom: 14px; display: none;
     }
 
-    /* Cards 3D con Tilt y brillo holográfico NEXO */
+    /* Cards 3D con padding extra abajo para no cortar sombras de botones */
     .card-3d {
       position: relative;
       background: var(--glass);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 18px 18px 22px;
       margin-bottom: 16px;
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.09);
@@ -216,7 +190,7 @@
     .card-3d::before {
       content: "";
       position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(240, 50, 230, 0.18), transparent 56%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(240, 50, 230, 0.16), transparent 56%);
       transition: opacity 0.25s ease;
     }
     .card-3d:hover::before, .card-3d.tilting::before { opacity: 1; }
@@ -229,7 +203,7 @@
     .card-holo::after {
       content: "";
       position: absolute; inset: -100%; pointer-events: none;
-      background: linear-gradient(115deg, transparent 36%, rgba(240,50,230,0.16) 46%, rgba(139,61,255,0.20) 50%, rgba(59,130,246,0.18) 54%, transparent 64%);
+      background: linear-gradient(115deg, transparent 36%, rgba(240,50,230,0.14) 46%, rgba(139,61,255,0.18) 50%, rgba(59,130,246,0.16) 54%, transparent 64%);
       animation: holoSweep 5.5s linear infinite;
     }
     @keyframes holoSweep {
@@ -237,10 +211,10 @@
       100% { transform: translateX(35%) rotate(12deg); }
     }
 
-    /* Botones 3D táctiles (Paleta NEXO) */
+    /* Botones 3D táctiles (sombras calibradas para nunca cortarse) */
     .btn-3d {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      border: none; border-radius: 15px; padding: 13px 18px;
+      border: none; border-radius: 15px; padding: 13px 16px;
       font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: 0.02em;
       color: #fff; cursor: pointer; user-select: none;
       transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
@@ -249,54 +223,54 @@
     .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
     .btn-violet {
       background: linear-gradient(135deg, var(--fuchsia) 0%, var(--violet) 52%, var(--cobalt) 100%);
-      box-shadow: 0 5px 0 var(--violet-deep), 0 10px 26px rgba(139, 61, 255, 0.50);
+      box-shadow: 0 4px 0 var(--violet-deep), 0 8px 18px rgba(139, 61, 255, 0.45);
     }
     .btn-violet:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--violet-deep), 0 4px 12px rgba(139, 61, 255, 0.35);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--violet-deep), 0 4px 10px rgba(139, 61, 255, 0.35);
     }
     .btn-magenta {
       background: linear-gradient(180deg, #FF66F4 0%, var(--fuchsia) 48%, #BD18B4 100%);
-      box-shadow: 0 5px 0 var(--fuchsia-deep), 0 10px 24px rgba(240, 50, 230, 0.48);
+      box-shadow: 0 4px 0 var(--fuchsia-deep), 0 8px 18px rgba(240, 50, 230, 0.42);
     }
     .btn-magenta:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--fuchsia-deep), 0 4px 12px rgba(240, 50, 230, 0.35);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--fuchsia-deep), 0 4px 10px rgba(240, 50, 230, 0.32);
     }
     .btn-cyan {
       background: linear-gradient(180deg, #60A5FA 0%, var(--cobalt) 50%, #2563EB 100%);
-      box-shadow: 0 5px 0 var(--cobalt-deep), 0 10px 24px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 4px 0 var(--cobalt-deep), 0 8px 18px rgba(59, 130, 246, 0.40);
       color: #FFFFFF;
     }
     .btn-cyan:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--cobalt-deep), 0 4px 12px rgba(59, 130, 246, 0.30);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--cobalt-deep), 0 4px 10px rgba(59, 130, 246, 0.28);
     }
     .btn-green {
       background: linear-gradient(180deg, #43FFB8 0%, var(--green) 50%, #059669 100%);
-      box-shadow: 0 5px 0 var(--green-deep), 0 10px 22px rgba(16, 245, 160, 0.38);
+      box-shadow: 0 4px 0 var(--green-deep), 0 8px 16px rgba(16, 245, 160, 0.34);
       color: #021B12;
     }
     .btn-green:active:not(:disabled) {
-      transform: translateY(4px);
+      transform: translateY(3px);
       box-shadow: 0 1px 0 var(--green-deep);
     }
     .btn-ghost {
       background: rgba(139, 61, 255, 0.11);
       border: 1px solid rgba(176, 132, 255, 0.25);
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
       color: var(--text);
     }
-    .btn-ghost:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.6); }
+    .btn-ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.55); }
     .btn-sm { padding: 9px 13px; font-size: 12.5px; border-radius: 12px; }
     .btn-block { width: 100%; }
 
     /* Secciones / Vistas */
-    .view { display: none; animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view { display: none; animation: viewIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     .view.active { display: block; }
     @keyframes viewIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .section-title {
@@ -325,14 +299,14 @@
       border: 1px solid rgba(240,50,230,0.48);
       border-radius: 16px; padding: 11px 14px; margin-bottom: 14px;
       font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 8px 24px rgba(240,50,230,0.18);
+      box-shadow: 0 8px 24px rgba(240,50,230,0.16);
     }
     .gauge-wrap { display: flex; align-items: center; gap: 18px; }
     .gauge-ring {
       position: relative; width: 108px; height: 108px; flex-shrink: 0;
       border-radius: 50%; display: grid; place-items: center;
       background: conic-gradient(var(--gauge-color, var(--fuchsia)) calc(var(--pct, 35) * 1%), rgba(255,255,255,0.08) 0);
-      box-shadow: 0 0 30px rgba(240, 50, 230, 0.32), inset 0 0 18px rgba(0,0,0,0.75);
+      box-shadow: 0 0 28px rgba(240, 50, 230, 0.30), inset 0 0 18px rgba(0,0,0,0.75);
     }
     .gauge-ring::after {
       content: ""; position: absolute; inset: 11px; border-radius: 50%;
@@ -355,6 +329,17 @@
     .metric-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .metric-value { font-size: 17px; font-weight: 800; margin-top: 3px; font-family: 'Space Grotesk', sans-serif; }
 
+    /* Pie discreto con Instagram */
+    .ig-footer-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-radius: 16px; text-decoration: none; color: var(--text);
+      background: rgba(139, 61, 255, 0.08);
+      border: 1px solid rgba(240, 50, 230, 0.28);
+      font-size: 13px; font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .ig-footer-link:active { transform: scale(0.98); }
+
     /* Ecualizador DJ animado */
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
     .eq-bars span {
@@ -370,21 +355,24 @@
       100% { height: 18px; }
     }
 
-    /* Catálogo fotográfico de tragos */
+    /* Catálogo fotográfico de tragos — FIX SOMBRAS CORTADAS EN CHIPS */
     .chips-row {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+      display: flex; gap: 9px; overflow-x: auto;
+      /* Sangrado completo + padding vertical generoso para que el glow nunca se corte */
+      padding: 14px 16px 18px;
+      margin: -10px -16px 2px;
       scrollbar-width: none;
     }
     .chips-row::-webkit-scrollbar { display: none; }
     .chip {
       flex-shrink: 0; border: 1px solid var(--border); background: rgba(139,61,255,0.08);
-      color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 12.5px;
+      color: var(--muted); padding: 9px 15px; border-radius: 999px; font-size: 12.5px;
       font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
     .chip.active {
       background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
       color: #fff; border-color: transparent;
-      box-shadow: 0 4px 18px rgba(240, 50, 230, 0.42);
+      box-shadow: 0 4px 14px rgba(240, 50, 230, 0.45);
     }
 
     .drinks-grid {
@@ -393,7 +381,7 @@
     .drink-card {
       position: relative; background: var(--glass); border: 1px solid var(--border);
       border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.52);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.52);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .drink-card:active { transform: scale(0.98); }
@@ -410,15 +398,26 @@
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, transparent 38%, rgba(5,3,14,0.95) 100%);
     }
+    .drink-top-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 2;
+      background: rgba(7, 4, 18, 0.84);
+      color: #F9A8F6;
+      border: 1px solid rgba(240, 50, 230, 0.72);
+      backdrop-filter: blur(6px);
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 10px; font-weight: 900; letter-spacing: 0.06em;
+    }
     .drink-price-tag {
       position: absolute; bottom: 8px; left: 10px; z-index: 2;
       font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 16px;
       text-shadow: 0 2px 10px rgba(0,0,0,0.95);
     }
-    .drink-body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    /* Padding inferior extra para que el botón 3D "+ Pedir" no corte su sombra */
+    .drink-body { padding: 10px 11px 18px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
     .drink-name { font-weight: 800; font-size: 13.5px; line-height: 1.25; }
     .drink-desc { font-size: 11.5px; color: var(--muted); line-height: 1.3; flex: 1; }
-    .drink-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
+    .drink-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+    .drink-actions .btn-3d { box-shadow: 0 3px 0 var(--fuchsia-deep), 0 6px 12px rgba(240, 50, 230, 0.36); }
 
     /* Barra flotante del carrito */
     .cart-fab {
@@ -428,8 +427,8 @@
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 16px; border-radius: 18px;
       background: linear-gradient(135deg, rgba(240,50,230,0.96), rgba(139,61,255,0.96), rgba(59,130,246,0.96));
-      box-shadow: 0 12px 34px rgba(240, 50, 230, 0.45), 0 4px 0 #5E1278;
-      cursor: pointer; animation: popUp 0.25s ease;
+      box-shadow: 0 12px 30px rgba(240, 50, 230, 0.42), 0 4px 0 #5E1278;
+      cursor: pointer; animation: popUp 0.22s ease;
     }
     @keyframes popUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
@@ -441,7 +440,7 @@
     .progress-fill {
       height: 100%; border-radius: 999px;
       background: linear-gradient(90deg, var(--fuchsia), var(--violet), var(--cobalt));
-      box-shadow: 0 0 16px rgba(240, 50, 230, 0.72);
+      box-shadow: 0 0 14px rgba(240, 50, 230, 0.70);
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -459,9 +458,9 @@
     }
     .qr-white-box {
       background: #FFFFFF; padding: 16px; border-radius: 20px;
-      box-shadow: 0 0 38px rgba(240, 50, 230, 0.42), 0 0 28px rgba(59, 130, 246, 0.32), 0 14px 32px rgba(0,0,0,0.7);
+      box-shadow: 0 0 36px rgba(240, 50, 230, 0.40), 0 0 26px rgba(59, 130, 246, 0.30), 0 14px 30px rgba(0,0,0,0.7);
       display: inline-flex; align-items: center; justify-content: center;
-      margin: 12px 0;
+      margin: 12px 0; min-width: 242px; min-height: 242px;
     }
     .qr-timer-bar {
       width: 220px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12);
@@ -527,11 +526,11 @@
     .modal-sheet {
       width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto;
       background: #0B071C; border: 1px solid rgba(240, 50, 230, 0.44);
-      border-radius: 26px; padding: 20px 18px 22px;
+      border-radius: 26px; padding: 20px 18px 26px;
       box-shadow: 0 24px 64px rgba(0,0,0,0.9), 0 0 36px rgba(139, 61, 255, 0.24);
-      animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes sheetUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes sheetUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
     }
@@ -543,7 +542,7 @@
 
     /* Toast */
     .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
       z-index: 120; max-width: 92vw;
       background: rgba(12, 8, 28, 0.96); border: 1px solid var(--fuchsia);
       color: #fff; padding: 12px 18px; border-radius: 16px;
@@ -579,7 +578,7 @@
   <div class="toast" id="toast"></div>
 
   <div class="app-shell">
-    <!-- Topbar -->
+    <!-- Topbar limpio: 1 solo logo centrado + Saldo arriba a la derecha -->
     <header class="topbar">
       <div class="brand">
         <div class="nexo-logo-badge">
@@ -608,40 +607,24 @@
       </button>
     </header>
 
+    <!-- Banner PWA discreto (solo aparece cuando se puede instalar) -->
+    <div class="pwa-banner" id="pwaInstallBanner">
+      <div>
+        <strong style="display:block">📲 Instalá la App de NEXO CLUB</strong>
+        <span class="muted" style="font-size:11.5px">Abrí tu QR y pedí tragos al toque desde tu pantalla</span>
+      </div>
+      <div class="gap-8" style="flex-wrap:nowrap">
+        <button class="btn-3d btn-violet btn-sm" id="btnPwaInstall" onclick="triggerPwaInstall()">Instalar</button>
+        <button class="icon-close" style="width:30px;height:30px;font-size:14px" onclick="dismissPwaBanner()">✕</button>
+      </div>
+    </div>
+
     <div class="config-warning" id="configWarning">
       <strong>Falta conectar tu backend:</strong> editá <code>API_URL</code> al principio del <code>&lt;script&gt;</code> y pegá tu URL <code>/exec</code> de Apps Script.
     </div>
 
     <!-- ==================== VISTA 1: EN VIVO ==================== -->
     <section id="view-live" class="view active">
-      <!-- Identidad oficial NEXO CLUB -->
-      <div class="nexo-hero-strip">
-        <div class="nexo-hero-left">
-          <div class="nexo-hero-logo">
-            <div class="nexo-logo-inner">
-              <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-              <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="nexoHeroGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FF5CF4"/>
-                    <stop offset="50%" stop-color="#8B3DFF"/>
-                    <stop offset="100%" stop-color="#3B82F6"/>
-                  </linearGradient>
-                </defs>
-                <path d="M26 82V18L74 68V18" stroke="url(#nexoHeroGrad)" stroke-width="11" stroke-linecap="square"/>
-              </svg>
-            </div>
-          </div>
-          <div style="min-width:0">
-            <div class="nexo-wordmark">NΞXO</div>
-            <div class="nexo-submark">CLUB · GÜEMES</div>
-          </div>
-        </div>
-        <a class="ig-pill" href="https://www.instagram.com/nexoclub_guemes/" target="_blank" rel="noopener">
-          <span>📸</span> @nexoclub
-        </a>
-      </div>
-
       <div id="liveAlertBox" class="live-alert" style="display:none">
         <span>⚡</span>
         <span id="liveAlertText"></span>
@@ -700,7 +683,7 @@
       </div>
 
       <!-- Mini Card DJ Sonando -->
-      <div class="card-3d tilt-card" onclick="switchTab('dj')" style="cursor:pointer">
+      <div class="card-3d tilt-card" onclick="switchTab('dj')" style="cursor:pointer;padding-bottom:18px">
         <div class="flex-between">
           <div style="display:flex;align-items:center;gap:12px">
             <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
@@ -714,16 +697,22 @@
         </div>
       </div>
 
-      <!-- Accesos rápidos destacados -->
-      <div class="card-3d">
+      <!-- Acceso rápido Vaquitas -->
+      <div class="card-3d" style="padding-bottom:18px">
         <div class="flex-between">
           <div>
             <div style="font-weight:800;font-size:15px">🥂 ¿Salís en grupo? Armá Vaquita</div>
-            <div class="small muted mt-10" style="margin-top:4px">Dividí botellas o mesas VIP con amigos. Cada uno pone su parte y sale un solo QR.</div>
+            <div class="small muted" style="margin-top:4px">Dividí botellas o mesas VIP con amigos. Cada uno pone su parte y sale un solo QR.</div>
           </div>
           <button class="btn-3d btn-cyan btn-sm" onclick="switchTab('vaquitas')">Armar</button>
         </div>
       </div>
+
+      <!-- Enlace discreto a Instagram -->
+      <a class="ig-footer-link" href="https://www.instagram.com/nexoclub_guemes/" target="_blank" rel="noopener">
+        <span>📸 Seguinos en Instagram · <strong style="color:#F9A8F6">@nexoclub_guemes</strong></span>
+        <span class="muted">↗</span>
+      </a>
     </section>
 
     <!-- ==================== VISTA 2: ENTRADAS Y REVENTA ==================== -->
@@ -841,9 +830,9 @@
 
     <!-- ==================== VISTA 5: MI PASE QR Y BILLETERA ==================== -->
     <section id="view-pass" class="view">
-      <div id="passGuestBox" class="card-3d card-holo" style="text-align:center;padding:28px 18px">
-        <div class="nexo-hero-logo" style="width:74px;height:74px;margin:0 auto 14px">
-          <div class="nexo-logo-inner">
+      <div id="passGuestBox" class="card-3d card-holo" style="text-align:center;padding:28px 18px 26px">
+        <div class="nexo-logo-badge" style="width:76px;height:76px;border-radius:20px;margin:0 auto 14px">
+          <div class="nexo-logo-inner" style="border-radius:18px;padding:6px 4px 4px 6px">
             <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
             <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M26 82V18L74 68V18" stroke="#F032E6" stroke-width="11" stroke-linecap="square"/>
@@ -958,7 +947,7 @@
       </div>
       <div class="field">
         <label>Contraseña</label>
-        <input class="input" id="authPass" type="password" placeholder="Mínimo 6 caracteres" />
+        <input class="input" id="authPass" type="password" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')submitAuth()" />
       </div>
 
       <button class="btn-3d btn-violet btn-block" id="btnAuthSubmit" onclick="submitAuth()">Ingresar</button>
@@ -1076,7 +1065,7 @@
     </div>
   </div>
 
-  <!-- Modal Visor de QR Dinámico (Alto Contraste + Anti-Captura) -->
+  <!-- Modal Visor de QR Dinámico (Alto Contraste + 0ms con caché) -->
   <div class="modal-backdrop" id="modalQR">
     <div class="modal-sheet card-holo" style="border-color:rgba(240,50,230,0.55)">
       <div class="modal-head">
@@ -1101,13 +1090,14 @@
     // =========================================================================
     // CONFIGURACIÓN: URL /exec DE GOOGLE APPS SCRIPT
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwjseDWAGc6zCNS03et20VOOuFxdqH8o5HSqBRBxeiK5hEor7Zj1qxmiFl4Yfce0M5GxA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxd1v2m1KQg0gTa5Ruysbhe5Ot2ZfVlTysXeIGhZwAFG68OO3FHylyrW6o5PdCn7e4Hpg/exec';
 
     const state = {
       token: localStorage.getItem('nc_token') || '',
       user: JSON.parse(localStorage.getItem('nc_user') || 'null'),
-      publicData: null,
-      profile: null,
+      publicData: JSON.parse(localStorage.getItem('nc_cache_public') || 'null'),
+      profile: JSON.parse(localStorage.getItem('nc_cache_profile') || 'null'),
+      qrMemory: {}, // Caché local de QRs frescos para apertura en 0ms
       barCategory: 'ALL',
       cart: [],
       selectedTicketLote: null,
@@ -1115,8 +1105,46 @@
       authMode: 'login',
       rrppFromUrl: '',
       qrInterval: null,
-      qrActiveMeta: null
+      deferredPwaPrompt: null
     };
+
+    // =========================================================================
+    // PWA: REGISTRO DE SERVICE WORKER + INSTALACIÓN SIN TAPAR EL HEADER
+    // =========================================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPwaPrompt = e;
+      if (!localStorage.getItem('nc_pwa_dismissed')) {
+        document.getElementById('pwaInstallBanner').style.display = 'flex';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('pwaInstallBanner').style.display = 'none';
+      state.deferredPwaPrompt = null;
+      showToast('¡App NEXO CLUB instalada en tu celular!', 'ok');
+    });
+
+    async function triggerPwaInstall() {
+      if (!state.deferredPwaPrompt) return;
+      state.deferredPwaPrompt.prompt();
+      const { outcome } = await state.deferredPwaPrompt.userChoice;
+      state.deferredPwaPrompt = null;
+      if (outcome === 'accepted') {
+        document.getElementById('pwaInstallBanner').style.display = 'none';
+      }
+    }
+
+    function dismissPwaBanner() {
+      document.getElementById('pwaInstallBanner').style.display = 'none';
+      localStorage.setItem('nc_pwa_dismissed', '1');
+    }
 
     // =========================================================================
     // UTILIDADES DE SEGURIDAD (ANTI-XSS) Y FORMATO
@@ -1153,6 +1181,31 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
     }
 
+    function storeQrInMemory(tipo, id, qrObj) {
+      if (!qrObj || !qrObj.qrPayload) return;
+      state.qrMemory[tipo + ':' + id] = {
+        qrPayload: qrObj.qrPayload,
+        expiresInSec: Number(qrObj.expiresInSec || 30),
+        windowSec: Number(qrObj.windowSec || 30),
+        savedAt: Date.now()
+      };
+    }
+
+    function getFreshQrFromMemory(tipo, id) {
+      const item = state.qrMemory[tipo + ':' + id];
+      if (!item) return null;
+      const elapsedSec = Math.floor((Date.now() - item.savedAt) / 1000);
+      const remaining = item.expiresInSec - elapsedSec;
+      if (remaining > 3) {
+        return {
+          qrPayload: item.qrPayload,
+          expiresInSec: remaining,
+          windowSec: item.windowSec
+        };
+      }
+      return null;
+    }
+
     // =========================================================================
     // CLIENTE API (CORS-FRIENDLY PARA APPS SCRIPT)
     // =========================================================================
@@ -1177,11 +1230,21 @@
     }
 
     // =========================================================================
-    // INICIALIZACIÓN Y PARÁMETROS URL (RRPP, VAQUITA, RETORNO MERCADO PAGO)
+    // ARRANQUE INSTANTÁNEO (STALE-WHILE-REVALIDATE + PARALELISMO)
     // =========================================================================
     document.addEventListener('DOMContentLoaded', async () => {
       initTiltEffect();
       updateTopWalletUI();
+
+      // 1. Pintar caché local al instante (0 ms de pantalla vacía)
+      if (state.publicData) {
+        renderAllPublic(state.publicData);
+      }
+      if (state.token && state.profile) {
+        indexProfileQrs(state.profile);
+        renderProfileUI();
+        renderMyVaquitas(state.profile.vaquitas || []);
+      }
 
       if (!API_URL || API_URL.includes('PEGAR_AQUI')) {
         document.getElementById('configWarning').style.display = 'block';
@@ -1197,12 +1260,12 @@
         document.getElementById('rrppBanner').style.display = 'flex';
       }
 
-      await loadPublicData();
+      // 2. Traer datos frescos en PARALELO
+      const jobs = [loadPublicData(!!state.publicData)];
+      if (state.token) jobs.push(loadProfile(false));
+      await Promise.all(jobs);
 
-      if (state.token) {
-        await loadProfile(false);
-      }
-
+      // 3. Verificar retorno de Mercado Pago
       const mpStatus = params.get('mp_status');
       const paymentId = params.get('payment_id') || params.get('collection_id');
       if (mpStatus === 'success' && paymentId && state.token) {
@@ -1222,6 +1285,7 @@
         }
       }
 
+      // 4. Link compartido de Vaquita
       const vaqId = params.get('vaquita');
       if (vaqId) {
         openVaquitaDetail(vaqId.trim());
@@ -1232,13 +1296,14 @@
 
     function initTiltEffect() {
       document.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
         const card = e.target.closest('.tilt-card');
         if (!card) return;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const rx = ((y / rect.height) - 0.5) * -9;
-        const ry = ((x / rect.width) - 0.5) * 9;
+        const rx = ((y / rect.height) - 0.5) * -8;
+        const ry = ((x / rect.width) - 0.5) * 8;
         card.style.setProperty('--mx', (x / rect.width * 100) + '%');
         card.style.setProperty('--my', (y / rect.height * 100) + '%');
         card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
@@ -1266,8 +1331,9 @@
         b.classList.toggle('active', b.dataset.tab === tab);
       });
 
-      if (tab === 'pass' && state.token) loadProfile(false);
-      if (tab === 'vaquitas' && state.token) loadProfile(false);
+      if ((tab === 'pass' || tab === 'vaquitas') && state.token) {
+        loadProfile(false); // refresca en background sin bloquear la vista
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1287,14 +1353,19 @@
     // =========================================================================
     // CARGA DE DATOS PÚBLICOS Y RENDERIZADO
     // =========================================================================
+    function renderAllPublic(data) {
+      renderLiveState(data.estadoVivo);
+      renderTicketsAndResale(data.lotes, data.reventaOficial);
+      renderBarCatalog();
+      renderDjSection(data.estadoVivo, data.musica);
+    }
+
     async function loadPublicData(silent = false) {
       try {
         const data = await apiCall('get_public_data');
         state.publicData = data;
-        renderLiveState(data.estadoVivo);
-        renderTicketsAndResale(data.lotes, data.reventaOficial);
-        renderBarCatalog();
-        renderDjSection(data.estadoVivo, data.musica);
+        try { localStorage.setItem('nc_cache_public', JSON.stringify(data)); } catch (e) {}
+        renderAllPublic(data);
       } catch (err) {
         if (!silent) showToast(err.message, 'err');
       }
@@ -1418,7 +1489,7 @@
           <div class="drink-card">
             <div class="drink-img-wrap">
               <img src="${esc(img)}" alt="${esc(p.nombre)}" loading="lazy" />
-              ${p.destacado ? '<span class="badge badge-magenta" style="position:absolute;top:8px;left:8px;z-index:2;backdrop-filter:blur(6px)">TOP</span>' : ''}
+              ${p.destacado ? '<span class="drink-top-badge">TOP</span>' : ''}
               <div class="drink-price-tag">${fmtMoney(p.precioActual)}</div>
             </div>
             <div class="drink-body">
@@ -1437,6 +1508,7 @@
     }
 
     function renderDjSection(live, musica) {
+      if (!live) return;
       document.getElementById('djHeroName').textContent = live.djActual || 'Cabina En Vivo';
       document.getElementById('djHeroSong').textContent = live.cancionActual || 'Set en vivo';
       document.getElementById('djGenreBadge').textContent = live.generoActual || 'CABINA EN VIVO';
@@ -1493,6 +1565,7 @@
       const password = document.getElementById('authPass').value;
 
       btn.disabled = true;
+      btn.textContent = 'Ingresando...';
       try {
         let res;
         if (state.authMode === 'register') {
@@ -1514,6 +1587,7 @@
         showToast(err.message, 'err');
       } finally {
         btn.disabled = false;
+        btn.textContent = state.authMode === 'register' ? 'Registrarme y Entrar' : 'Ingresar';
       }
     }
 
@@ -1521,8 +1595,10 @@
       state.token = '';
       state.user = null;
       state.profile = null;
+      state.qrMemory = {};
       localStorage.removeItem('nc_token');
       localStorage.removeItem('nc_user');
+      localStorage.removeItem('nc_cache_profile');
       updateTopWalletUI();
       renderProfileUI();
     }
@@ -1542,6 +1618,13 @@
       }
     }
 
+    function indexProfileQrs(prof) {
+      if (!prof) return;
+      (prof.entradas || []).forEach(t => { if (t.qr) storeQrInMemory('TKT', t.ticketId, t.qr); });
+      (prof.pedidosBarra || []).forEach(p => { if (p.qr) storeQrInMemory('BAR', p.pedidoId, p.qr); });
+      (prof.vaquitas || []).forEach(v => { if (v.qr) storeQrInMemory('VAQ', v.vaquitaId, v.qr); });
+    }
+
     async function loadProfile(showFeedback = false) {
       if (!state.token) { renderProfileUI(); return; }
       try {
@@ -1549,6 +1632,8 @@
         state.profile = prof;
         state.user = prof.user;
         localStorage.setItem('nc_user', JSON.stringify(prof.user));
+        try { localStorage.setItem('nc_cache_profile', JSON.stringify(prof)); } catch (e) {}
+        indexProfileQrs(prof);
         updateTopWalletUI();
         renderProfileUI();
         renderMyVaquitas(prof.vaquitas || []);
@@ -1684,22 +1769,31 @@
 
       if (!dni || dni.length < 6) { showToast('Ingresá un DNI válido.', 'err'); return; }
       btn.disabled = true;
+      btn.textContent = 'Emitiendo entrada...';
       try {
+        let res;
         if (state.selectedResaleId) {
-          await apiCall('buy_resale_wallet', { ticketId: state.selectedResaleId, titularNombre, dni });
+          res = await apiCall('buy_resale_wallet', { ticketId: state.selectedResaleId, titularNombre, dni });
+          if (res.qr) storeQrInMemory('TKT', res.ticketId, res.qr);
           showToast('¡Entrada transferida a tu nombre con nuevo QR!', 'ok');
         } else if (state.selectedTicketLote) {
-          await apiCall('buy_ticket_wallet', { loteId: state.selectedTicketLote.loteId, titularNombre, dni, codigoRRPP });
+          res = await apiCall('buy_ticket_wallet', { loteId: state.selectedTicketLote.loteId, titularNombre, dni, codigoRRPP });
+          if (res.ticket && res.ticket.qr) storeQrInMemory('TKT', res.ticket.ticketId, res.ticket.qr);
           showToast('¡Entrada emitida! Ya está en Mi Pase.', 'ok');
+        }
+        if (res && typeof res.nuevoSaldo === 'number' && state.user) {
+          state.user.saldo = res.nuevoSaldo;
+          updateTopWalletUI();
         }
         haptic(35);
         closeModal('modalBuyTicket');
-        await Promise.all([loadPublicData(true), loadProfile(false)]);
         switchTab('pass');
+        Promise.all([loadPublicData(true), loadProfile(false)]);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
         btn.disabled = false;
+        btn.textContent = 'Pagar con Billetera';
       }
     }
 
@@ -1726,7 +1820,7 @@
     }
 
     // =========================================================================
-    // BARRA EXPRESS (CARRITO Y CHECKOUT)
+    // BARRA EXPRESS (CARRITO Y CHECKOUT EN 1 SOLO VIAJE)
     // =========================================================================
     function addToCart(productoId) {
       haptic(15);
@@ -1784,7 +1878,7 @@
       const total = state.cart.reduce((a, c) => a + c.qty * c.precioActual, 0);
       document.getElementById('cartModalTotal').textContent = fmtMoney(total);
       box.innerHTML = state.cart.map(c => `
-        <div class="card-3d" style="padding:12px;margin-bottom:10px">
+        <div class="card-3d" style="padding:12px 12px 14px;margin-bottom:10px">
           <div class="flex-between">
             <div>
               <div style="font-weight:800">${esc(c.nombre)}</div>
@@ -1805,21 +1899,34 @@
       if (!state.cart.length) return;
       const btn = document.getElementById('btnCheckoutBar');
       btn.disabled = true;
+      btn.textContent = 'Procesando pedido...';
       try {
         const items = state.cart.map(c => ({ productoId: c.productoId, qty: c.qty, nota: c.nota }));
         const res = await apiCall('create_bar_order_wallet', { items });
+
+        // Actualización inmediata en memoria + QR en 0ms sin esperar recarga extra
+        if (res.qr) storeQrInMemory('BAR', res.pedidoId, res.qr);
+        if (typeof res.nuevoSaldo === 'number' && state.user) {
+          state.user.saldo = res.nuevoSaldo;
+          localStorage.setItem('nc_user', JSON.stringify(state.user));
+          updateTopWalletUI();
+        }
         state.cart = [];
         updateCartFab();
         renderBarCatalog();
         closeModal('modalCart');
         haptic(40);
         showToast('¡Pedido pagado! Mostrá este QR en barra express.', 'ok');
-        await loadProfile(false);
-        openDynamicQR('BAR', res.pedidoId, 'Retiro Barra Express', `Total pagado: ${fmtMoney(res.totalPagado)}`);
+
+        // Abre QR al instante usando res.qr y refresca perfil en segundo plano
+        openDynamicQR('BAR', res.pedidoId, 'Retiro Barra Express', `Total pagado: ${fmtMoney(res.totalPagado)}`, res.qr);
+        loadProfile(false);
+        loadPublicData(true);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
         btn.disabled = false;
+        btn.textContent = '⚡ Pagar y Generar QR Express';
       }
     }
 
@@ -1846,7 +1953,7 @@
         const res = await apiCall('create_vaquita', { titulo, productoId });
         closeModal('modalCreateVaquita');
         showToast('¡Vaquita creada! Compartí el link con tu grupo.', 'ok');
-        await loadProfile(false);
+        loadProfile(false);
         openVaquitaDetail(res.vaquitaId);
       } catch (err) {
         showToast(err.message, 'err');
@@ -1987,7 +2094,7 @@
         document.getElementById('songArtistInput').value = '';
         haptic(25);
         showToast('¡Tema enviado a la cabina del DJ!', 'ok');
-        await Promise.all([loadPublicData(true), loadProfile(false)]);
+        Promise.all([loadPublicData(true), loadProfile(false)]);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
@@ -2001,7 +2108,7 @@
         await apiCall('vote_song', { itemId });
         haptic(18);
         showToast('¡Voto sumado!', 'ok');
-        await loadPublicData(true);
+        loadPublicData(true);
       } catch (err) {
         showToast(err.message, 'err');
       }
@@ -2018,12 +2125,14 @@
       const btn = document.getElementById('btnCreateMp');
       const monto = Number(document.getElementById('topupAmountInput').value || 0);
       btn.disabled = true;
+      btn.textContent = 'Abriendo Mercado Pago...';
       try {
         const res = await apiCall('create_mp_preference', { tipo: 'WALLET_TOPUP', monto });
         window.location.href = res.initPoint;
       } catch (err) {
         showToast(err.message, 'err');
         btn.disabled = false;
+        btn.textContent = 'Ir a Pagar en Mercado Pago';
       }
     }
 
@@ -2035,7 +2144,7 @@
         const res = await apiCall('request_wallet_refund', { aliasCbu });
         closeModal('modalRefund');
         showToast(`Devolución de ${fmtMoney(res.montoSolicitado)} registrada.`, 'ok');
-        await loadProfile(false);
+        loadProfile(false);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
@@ -2044,13 +2153,57 @@
     }
 
     // =========================================================================
-    // VISOR DE QR DINÁMICO TOTP (ROTA AUTOMÁTICAMENTE CADA 30 SEGUNDOS)
+    // VISOR DE QR DINÁMICO TOTP (APERTURA EN 0ms + RENOVACIÓN AUTOMÁTICA 30s)
     // =========================================================================
-    async function openDynamicQR(tipo, id, title, subtitle) {
+    function renderQrCanvasAndTimer(tipo, id, qrData) {
+      clearInterval(state.qrInterval);
+      const box = document.getElementById('qrCanvas');
+      box.innerHTML = '';
+      new QRCode(box, {
+        text: qrData.qrPayload,
+        width: 210,
+        height: 210,
+        colorDark: '#000000',
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      let remaining = Number(qrData.expiresInSec || 30);
+      const totalWin = Number(qrData.windowSec || 30);
+
+      const updateTimer = () => {
+        document.getElementById('qrTimerText').textContent = `Código seguro · Renueva en ${remaining}s`;
+        document.getElementById('qrTimerFill').style.width = Math.max(0, (remaining / totalWin) * 100) + '%';
+      };
+      updateTimer();
+
+      state.qrInterval = setInterval(async () => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(state.qrInterval);
+          if (document.getElementById('modalQR').classList.contains('open')) {
+            await fetchAndRenderQR(tipo, id);
+          }
+        } else {
+          updateTimer();
+        }
+      }, 1000);
+    }
+
+    async function openDynamicQR(tipo, id, title, subtitle, directQrObj = null) {
       document.getElementById('qrModalTitle').textContent = title;
       document.getElementById('qrModalSub').textContent = subtitle;
-      document.getElementById('qrCanvas').innerHTML = '<div style="width:210px;height:210px;display:grid;place-items:center;color:#111;font-weight:700">Generando QR...</div>';
       openModal('modalQR');
+
+      // 1. Si tenemos un QR recién generado o fresco en memoria (>3s), mostrar en 0ms
+      const instantQr = directQrObj || getFreshQrFromMemory(tipo, id);
+      if (instantQr && instantQr.qrPayload) {
+        renderQrCanvasAndTimer(tipo, id, instantQr);
+        return;
+      }
+
+      // 2. Si venció el caché local, pedir renovación rápida (CacheService en Code.gs)
+      document.getElementById('qrCanvas').innerHTML = '<div style="width:210px;height:210px;display:grid;place-items:center;color:#111;font-weight:700">Generando QR...</div>';
       await fetchAndRenderQR(tipo, id);
     }
 
@@ -2058,37 +2211,8 @@
       clearInterval(state.qrInterval);
       try {
         const qrData = await apiCall('refresh_qr', { tipo, id });
-        const box = document.getElementById('qrCanvas');
-        box.innerHTML = '';
-        new QRCode(box, {
-          text: qrData.qrPayload,
-          width: 210,
-          height: 210,
-          colorDark: '#000000',
-          colorLight: '#FFFFFF',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-
-        let remaining = Number(qrData.expiresInSec || 30);
-        const totalWin = Number(qrData.windowSec || 30);
-
-        const updateTimer = () => {
-          document.getElementById('qrTimerText').textContent = `Código seguro · Renueva en ${remaining}s`;
-          document.getElementById('qrTimerFill').style.width = Math.max(0, (remaining / totalWin) * 100) + '%';
-        };
-        updateTimer();
-
-        state.qrInterval = setInterval(async () => {
-          remaining -= 1;
-          if (remaining <= 0) {
-            clearInterval(state.qrInterval);
-            if (document.getElementById('modalQR').classList.contains('open')) {
-              await fetchAndRenderQR(tipo, id);
-            }
-          } else {
-            updateTimer();
-          }
-        }, 1000);
+        storeQrInMemory(tipo, id, qrData);
+        renderQrCanvasAndTimer(tipo, id, qrData);
       } catch (err) {
         showToast(err.message, 'err');
         closeQrModal();

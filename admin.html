@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#030208" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NEXO Staff" />
+  <link rel="manifest" href="./manifest-admin.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>ADMIN OPERATIVO | NEXO CLUB</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,14 +53,14 @@
     .ambient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(circle at 12% 10%, rgba(240, 50, 230, 0.22), transparent 44%),
-        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.22), transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(139, 61, 255, 0.18), transparent 50%),
+        radial-gradient(circle at 12% 10%, rgba(240, 50, 230, 0.20), transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.20), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(139, 61, 255, 0.16), transparent 50%),
         #030208;
     }
     .ambient-bg::after {
       content: "";
-      position: absolute; inset: 0; opacity: 0.35;
+      position: absolute; inset: 0; opacity: 0.34;
       background-image:
         radial-gradient(1.5px 1.5px at 14% 24%, rgba(255,255,255,0.6), transparent),
         radial-gradient(1.2px 1.2px at 78% 18%, rgba(240,50,230,0.7), transparent),
@@ -68,7 +72,7 @@
     .shell {
       position: relative; z-index: 1;
       max-width: 780px; margin: 0 auto;
-      padding: 14px 16px calc(98px + var(--safe-bottom));
+      padding: 14px 16px calc(102px + var(--safe-bottom));
     }
 
     /* Topbar NEXO */
@@ -81,48 +85,72 @@
       border-bottom: 1px solid rgba(139, 61, 255, 0.28);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.58);
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
+    /* Contenedor centrado ópticamente para el logo NEXO */
     .nexo-logo-badge {
-      position: relative; width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      position: relative; width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
       padding: 2px;
       background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
-      box-shadow: 0 0 18px rgba(240, 50, 230, 0.48), 0 0 24px rgba(59, 130, 246, 0.30);
+      box-shadow: 0 0 18px rgba(240, 50, 230, 0.44), 0 0 22px rgba(59, 130, 246, 0.28);
       display: grid; place-items: center;
     }
     .nexo-logo-hero {
-      width: 82px; height: 82px; border-radius: 22px; padding: 2.5px; margin: 0 auto;
+      width: 84px; height: 84px; border-radius: 22px; padding: 2.5px; margin: 0 auto;
       background: conic-gradient(from 40deg, var(--fuchsia), var(--violet), var(--cobalt), #ffffff, var(--fuchsia));
-      box-shadow: 0 0 28px rgba(240, 50, 230, 0.55), 0 0 32px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 0 26px rgba(240, 50, 230, 0.50), 0 0 30px rgba(59, 130, 246, 0.32);
       display: grid; place-items: center;
     }
     .nexo-logo-inner {
-      width: 100%; height: 100%; border-radius: 11px; overflow: hidden;
-      background: #030208; display: grid; place-items: center;
+      width: 100%; height: 100%; border-radius: 12px; overflow: hidden;
+      background: #020107;
+      display: flex; align-items: center; justify-content: center;
+      padding: 4px 2px 2px 4px;
     }
-    .nexo-logo-hero .nexo-logo-inner { border-radius: 19px; }
-    .nexo-logo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nexo-logo-hero .nexo-logo-inner {
+      border-radius: 19px;
+      padding: 7px 4px 4px 7px;
+    }
+    .nexo-logo-inner img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+    }
     .nexo-svg-fallback { width: 76%; height: 76%; display: none; }
 
     .brand-title {
-      font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.12em;
+      font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 13.5px; letter-spacing: 0.12em;
       text-shadow: 0 0 14px rgba(240, 50, 230, 0.45);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .net-pill {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800;
-      padding: 3px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
       background: rgba(16,245,160,0.14); color: #34FFA9; border: 1px solid rgba(16,245,160,0.42);
     }
     .net-pill.offline {
       background: rgba(255,176,32,0.20); color: #FCD34D; border-color: rgba(255,176,32,0.50);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 
-    /* Cards 3D */
+    /* Banner PWA discreto (dentro del flujo, nunca tapa el header) */
+    .pwa-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; margin-bottom: 14px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 61, 255, 0.22));
+      border: 1px solid rgba(96, 239, 255, 0.38);
+      font-size: 12.5px;
+    }
+    .icon-close {
+      width: 30px; height: 30px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(139,61,255,0.12); color: #fff; font-size: 14px; cursor: pointer;
+    }
+
+    /* Cards 3D con padding inferior extra para no cortar sombras de botones */
     .card {
       position: relative; background: var(--glass); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+      border-radius: var(--radius); padding: 16px 16px 22px; margin-bottom: 14px;
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 14px 36px rgba(0,0,0,0.60), inset 0 1px 0 rgba(255,255,255,0.08);
     }
@@ -132,34 +160,34 @@
       box-shadow: 0 18px 44px rgba(139, 61, 255, 0.24), 0 0 26px rgba(240, 50, 230, 0.12), inset 0 1px 1px rgba(255,255,255,0.18);
     }
 
-    /* Botones 3D táctiles (Paleta NEXO) */
+    /* Botones 3D táctiles (sombras calibradas para no cortarse) */
     .btn-3d {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      border: none; border-radius: 14px; padding: 12px 16px;
+      border: none; border-radius: 14px; padding: 12px 15px;
       font-family: inherit; font-weight: 800; font-size: 13.5px; color: #fff;
       cursor: pointer; user-select: none; transition: transform 0.09s ease, box-shadow 0.09s ease;
     }
     .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-violet {
       background: linear-gradient(135deg, var(--fuchsia) 0%, var(--violet) 52%, var(--cobalt) 100%);
-      box-shadow: 0 4px 0 var(--violet-deep), 0 8px 22px rgba(139,61,255,0.45);
+      box-shadow: 0 4px 0 var(--violet-deep), 0 8px 18px rgba(139,61,255,0.42);
     }
     .btn-violet:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--violet-deep); }
     .btn-cyan {
       background: linear-gradient(180deg, #60A5FA, var(--cobalt) 50%, #2563EB);
       color: #FFFFFF;
-      box-shadow: 0 4px 0 var(--cobalt-deep), 0 8px 20px rgba(59,130,246,0.40);
+      box-shadow: 0 4px 0 var(--cobalt-deep), 0 8px 16px rgba(59,130,246,0.36);
     }
     .btn-cyan:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--cobalt-deep); }
     .btn-magenta {
       background: linear-gradient(180deg, #FF66F4, var(--fuchsia) 50%, #BD18B4);
-      box-shadow: 0 4px 0 var(--fuchsia-deep), 0 8px 20px rgba(240,50,230,0.42);
+      box-shadow: 0 4px 0 var(--fuchsia-deep), 0 8px 16px rgba(240,50,230,0.38);
     }
     .btn-magenta:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--fuchsia-deep); }
     .btn-green {
       background: linear-gradient(180deg, #43FFB8, var(--green) 50%, #059669);
       color: #021B12;
-      box-shadow: 0 4px 0 var(--green-deep), 0 8px 20px rgba(16,245,160,0.34);
+      box-shadow: 0 4px 0 var(--green-deep), 0 8px 16px rgba(16,245,160,0.30);
     }
     .btn-green:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-deep); }
     .btn-amber {
@@ -184,7 +212,7 @@
     /* Badges */
     .badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      padding: 3.5px 9px; border-radius: 999px; font-size: 10px; font-weight: 800;
       text-transform: uppercase; letter-spacing: 0.05em;
     }
     .b-green { background: rgba(16,245,160,0.16); color: #34FFA9; border: 1px solid rgba(16,245,160,0.45); }
@@ -220,17 +248,34 @@
     .scanner-frame {
       position: relative; width: 100%; min-height: 260px; border-radius: 18px; overflow: hidden;
       background: #04020A; border: 2px solid rgba(240, 50, 230, 0.55);
-      box-shadow: 0 0 32px rgba(139, 61, 255, 0.28);
+      box-shadow: 0 0 30px rgba(139, 61, 255, 0.26);
     }
     #qr-reader { width: 100%; border: none !important; }
     #qr-reader video { border-radius: 16px; object-fit: cover; }
+
+    /* Indicador inmediato de validación sobre el escáner */
+    .scan-busy-pill {
+      position: absolute; inset: 0; z-index: 15;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(5, 3, 16, 0.82); backdrop-filter: blur(6px);
+      font-weight: 800; font-size: 16px; color: var(--ice);
+    }
+    .scan-busy-pill.show { display: flex; }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 4px solid rgba(240, 50, 230, 0.22);
+      border-top-color: var(--fuchsia);
+      border-right-color: var(--cobalt);
+      animation: spin 0.65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Overlay Pantalla Completa de Resultado de Escaneo (VERDE / ROJO) */
     .scan-overlay {
       position: fixed; inset: 0; z-index: 200;
       display: none; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 28px;
-      animation: flashIn 0.18s ease-out;
+      animation: flashIn 0.16s ease-out;
     }
     .scan-overlay.show { display: flex; }
     .scan-overlay.green {
@@ -245,7 +290,7 @@
       background: radial-gradient(circle, rgba(255, 176, 32, 0.97), rgba(180, 83, 9, 0.98));
       color: #1C1102;
     }
-    @keyframes flashIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes flashIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
     .scan-icon { font-size: 74px; line-height: 1; margin-bottom: 12px; }
     .scan-title { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 8px; }
     .scan-msg { font-size: 17px; font-weight: 700; opacity: 0.95; max-width: 380px; }
@@ -256,7 +301,7 @@
     }
 
     /* Vistas y Bottom Nav */
-    .view { display: none; animation: fadeUp 0.22s ease; }
+    .view { display: none; animation: fadeUp 0.2s ease; }
     .view.active { display: block; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -299,7 +344,7 @@
 
     /* Toast */
     .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
       z-index: 250; max-width: 92vw;
       background: rgba(12, 8, 28, 0.96); border: 1px solid var(--fuchsia);
       color: #fff; padding: 11px 16px; border-radius: 15px;
@@ -360,17 +405,29 @@
         </div>
         <div style="min-width:0">
           <div class="brand-title" id="topClubName">NEXO CLUB · STAFF</div>
-          <div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap">
             <span class="badge b-violet" id="topRoleBadge">SIN SESIÓN</span>
             <span class="net-pill" id="netPill"><span class="dot"></span> ONLINE</span>
           </div>
         </div>
       </div>
-      <div class="gap-8" id="topAuthActions" style="display:none">
-        <button class="btn-3d btn-ghost btn-sm" onclick="refreshDashboard(true)">↻</button>
+      <div class="gap-8" id="topAuthActions" style="display:none;flex-wrap:nowrap">
+        <button class="btn-3d btn-ghost btn-sm" onclick="refreshDashboard(true)" title="Actualizar">↻</button>
         <button class="btn-3d btn-red btn-sm" onclick="logout()">Salir</button>
       </div>
     </header>
+
+    <!-- Banner PWA discreto para instalar el panel operativo -->
+    <div class="pwa-banner" id="pwaInstallBanner">
+      <div>
+        <strong style="display:block">📲 Instalar NEXO Staff en este celu</strong>
+        <span class="muted" style="font-size:11.5px">Acceso directo para Puerta, Barra y Caja</span>
+      </div>
+      <div class="gap-8" style="flex-wrap:nowrap">
+        <button class="btn-3d btn-violet btn-sm" onclick="triggerPwaInstall()">Instalar</button>
+        <button class="icon-close" onclick="dismissPwaBanner()">✕</button>
+      </div>
+    </div>
 
     <div class="config-warning" id="configWarning">
       <strong>Falta conectar el backend:</strong> pegá tu URL <code>/exec</code> de Apps Script en la constante <code>API_URL</code> de este archivo.
@@ -378,7 +435,7 @@
 
     <!-- ==================== LOGIN STAFF ==================== -->
     <section id="loginScreen">
-      <div class="card card-holo" style="max-width:440px;margin:24px auto">
+      <div class="card card-holo" style="max-width:440px;margin:20px auto;padding:24px 20px 26px">
         <div style="text-align:center;margin-bottom:20px">
           <div class="nexo-logo-hero">
             <div class="nexo-logo-inner">
@@ -418,7 +475,7 @@
       <!-- VISTA 1: ESCÁNER QR (PUERTA / BARMAN / DUEÑO) -->
       <section id="view-scanner" class="view">
         <div class="card card-holo">
-          <div class="flex-between" style="margin-bottom:10px">
+          <div class="flex-between" style="margin-bottom:12px">
             <div>
               <strong style="font-size:17px">📷 Escáner QR Dinámico</strong>
               <div class="small muted" id="scannerRoleHint">Validación criptográfica TOTP (30s)</div>
@@ -430,6 +487,10 @@
           </div>
 
           <div class="scanner-frame">
+            <div class="scan-busy-pill" id="scanBusyPill">
+              <div class="spinner"></div>
+              <span>Validando código QR...</span>
+            </div>
             <div id="qr-reader"></div>
             <div id="scannerPlaceholder" style="padding:72px 20px;text-align:center">
               <div style="font-size:34px;margin-bottom:8px">🎯</div>
@@ -731,15 +792,54 @@
     const state = {
       token: localStorage.getItem('nc_admin_token') || '',
       user: JSON.parse(localStorage.getItem('nc_admin_user') || 'null'),
-      dashboard: null,
+      dashboard: JSON.parse(localStorage.getItem('nc_admin_cache_dash') || 'null'),
       offlineSnapshot: JSON.parse(localStorage.getItem('nc_offline_snapshot') || '[]'),
       offlineQueue: JSON.parse(localStorage.getItem('nc_offline_queue') || '[]'),
       localHistory: [],
       qrScanner: null,
       scannerRunning: false,
       scanLocked: false,
-      refreshTimer: null
+      refreshTimer: null,
+      deferredPwaPrompt: null
     };
+
+    // =========================================================================
+    // PWA: REGISTRO DE SERVICE WORKER + INSTALACIÓN SIN TAPAR EL HEADER
+    // =========================================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPwaPrompt = e;
+      if (!localStorage.getItem('nc_admin_pwa_dismissed')) {
+        document.getElementById('pwaInstallBanner').style.display = 'flex';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('pwaInstallBanner').style.display = 'none';
+      state.deferredPwaPrompt = null;
+      showToast('¡NEXO Staff instalado en este dispositivo!', 'ok');
+    });
+
+    async function triggerPwaInstall() {
+      if (!state.deferredPwaPrompt) return;
+      state.deferredPwaPrompt.prompt();
+      const { outcome } = await state.deferredPwaPrompt.userChoice;
+      state.deferredPwaPrompt = null;
+      if (outcome === 'accepted') {
+        document.getElementById('pwaInstallBanner').style.display = 'none';
+      }
+    }
+
+    function dismissPwaBanner() {
+      document.getElementById('pwaInstallBanner').style.display = 'none';
+      localStorage.setItem('nc_admin_pwa_dismissed', '1');
+    }
 
     // =========================================================================
     // UTILIDADES DE SEGURIDAD, FORMATO Y SONIDO DE ESCÁNER
@@ -827,7 +927,7 @@
     }
 
     // =========================================================================
-    // ARRANQUE Y AUTENTICACIÓN MULTI-ROL
+    // ARRANQUE INSTANTÁNEO Y AUTENTICACIÓN MULTI-ROL
     // =========================================================================
     document.addEventListener('DOMContentLoaded', async () => {
       updateNetUI();
@@ -836,6 +936,8 @@
       }
       if (state.token && state.user) {
         enterStaffApp();
+        // Pintar caché local al instante (0 ms)
+        if (state.dashboard) renderDashboard(state.dashboard);
         await refreshDashboard(false);
       }
     });
@@ -845,6 +947,7 @@
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPass').value;
       btn.disabled = true;
+      btn.textContent = 'Verificando...';
       try {
         const res = await apiCall('login', { email, password });
         if (!['DUENO', 'PUERTA', 'BARMAN', 'RRPP'].includes(res.user.rol)) {
@@ -861,6 +964,7 @@
         showToast(err.message, 'err');
       } finally {
         btn.disabled = false;
+        btn.textContent = 'Ingresar al Turno';
       }
     }
 
@@ -898,7 +1002,7 @@
 
       clearInterval(state.refreshTimer);
       state.refreshTimer = setInterval(() => {
-        if (navigator.onLine && state.token) refreshDashboard(false);
+        if (navigator.onLine && state.token && !state.scanLocked) refreshDashboard(false);
       }, 25000);
     }
 
@@ -910,6 +1014,7 @@
       state.dashboard = null;
       localStorage.removeItem('nc_admin_token');
       localStorage.removeItem('nc_admin_user');
+      localStorage.removeItem('nc_admin_cache_dash');
       document.getElementById('staffApp').style.display = 'none';
       document.getElementById('bottomNav').style.display = 'none';
       document.getElementById('topAuthActions').style.display = 'none';
@@ -931,38 +1036,40 @@
     // =========================================================================
     // CARGA Y RENDERIZADO DEL DASHBOARD MULTI-ROL
     // =========================================================================
+    function renderDashboard(dash) {
+      if (!dash) return;
+      if (dash.estadoVivo) {
+        document.getElementById('topClubName').textContent = `${dash.estadoVivo.nombreBoliche || 'NEXO CLUB'} · STAFF`;
+        populateLiveForm(dash.estadoVivo);
+      }
+      if (dash.puerta) {
+        state.offlineSnapshot = dash.puerta.offlineSnapshot || [];
+        try { localStorage.setItem('nc_offline_snapshot', JSON.stringify(state.offlineSnapshot)); } catch (e) {}
+        document.getElementById('offlineSnapBadge').textContent = `Snapshot: ${state.offlineSnapshot.length} activos`;
+        if (dash.estadoVivo) {
+          document.getElementById('doorAforoVal').textContent = `${dash.estadoVivo.aforoActual} / ${dash.estadoVivo.aforoMaximo}`;
+        }
+        document.getElementById('doorTicketsVal').textContent = `${dash.puerta.totalIngresadas} / ${dash.puerta.totalVendidas}`;
+      }
+      if (dash.barra) {
+        renderBarOrders(dash.barra.pedidosActivos || []);
+        renderBarVaquitas(dash.barra.vaquitasListas || []);
+      }
+      if (dash.dueno) {
+        renderOwnerPanel(dash.dueno);
+      }
+      if (dash.rrpp) {
+        renderRrppPanel(dash.rrpp);
+      }
+      renderOfflineQueueUI();
+    }
+
     async function refreshDashboard(manual = false) {
       try {
         const dash = await apiCall('admin_get_dashboard');
         state.dashboard = dash;
-
-        if (dash.estadoVivo) {
-          document.getElementById('topClubName').textContent = `${dash.estadoVivo.nombreBoliche || 'NEXO CLUB'} · STAFF`;
-          populateLiveForm(dash.estadoVivo);
-        }
-
-        if (dash.puerta) {
-          state.offlineSnapshot = dash.puerta.offlineSnapshot || [];
-          localStorage.setItem('nc_offline_snapshot', JSON.stringify(state.offlineSnapshot));
-          document.getElementById('offlineSnapBadge').textContent = `Snapshot: ${state.offlineSnapshot.length} activos`;
-          document.getElementById('doorAforoVal').textContent = `${dash.estadoVivo.aforoActual} / ${dash.estadoVivo.aforoMaximo}`;
-          document.getElementById('doorTicketsVal').textContent = `${dash.puerta.totalIngresadas} / ${dash.puerta.totalVendidas}`;
-        }
-
-        if (dash.barra) {
-          renderBarOrders(dash.barra.pedidosActivos || []);
-          renderBarVaquitas(dash.barra.vaquitasListas || []);
-        }
-
-        if (dash.dueno) {
-          renderOwnerPanel(dash.dueno);
-        }
-
-        if (dash.rrpp) {
-          renderRrppPanel(dash.rrpp);
-        }
-
-        renderOfflineQueueUI();
+        try { localStorage.setItem('nc_admin_cache_dash', JSON.stringify(dash)); } catch (e) {}
+        renderDashboard(dash);
         if (manual) showToast('Panel actualizado.', 'ok');
       } catch (err) {
         if (manual) showToast(err.message, 'err');
@@ -970,7 +1077,7 @@
     }
 
     // =========================================================================
-    // ESCÁNER QR POR CÁMARA + MODO OFFLINE PARA PUERTA
+    // ESCÁNER QR TURBO POR HARDWARE + MODO OFFLINE PARA PUERTA
     // =========================================================================
     async function startCameraScanner() {
       if (state.scannerRunning) return;
@@ -982,11 +1089,13 @@
       document.getElementById('btnStartCam').style.display = 'none';
       document.getElementById('btnStopCam').style.display = 'inline-flex';
 
-      state.qrScanner = new Html5Qrcode('qr-reader');
+      state.qrScanner = new Html5Qrcode('qr-reader', {
+        experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+      });
       try {
         await state.qrScanner.start(
           { facingMode: 'environment' },
-          { fps: 12, qrbox: { width: 230, height: 230 } },
+          { fps: 15, qrbox: { width: 240, height: 240 }, aspectRatio: 1.0 },
           (decodedText) => {
             if (state.scanLocked) return;
             processScannedPayload(decodedText);
@@ -1010,26 +1119,54 @@
       document.getElementById('scannerPlaceholder').style.display = 'block';
     }
 
+    function applyLocalOptimisticScan(qrPayload) {
+      if (!state.dashboard) return;
+      const parts = qrPayload.split('|');
+      const tipo = parts[0];
+      const entityId = parts[1];
+
+      if (tipo === 'TKT' && state.dashboard.puerta && state.dashboard.estadoVivo) {
+        state.dashboard.estadoVivo.aforoActual = Number(state.dashboard.estadoVivo.aforoActual || 0) + 1;
+        state.dashboard.puerta.totalIngresadas = Number(state.dashboard.puerta.totalIngresadas || 0) + 1;
+        state.dashboard.puerta.offlineSnapshot = (state.dashboard.puerta.offlineSnapshot || []).filter(t => t.ticketId !== entityId);
+        renderDashboard(state.dashboard);
+      } else if (tipo === 'BAR' && state.dashboard.barra) {
+        state.dashboard.barra.pedidosActivos = (state.dashboard.barra.pedidosActivos || []).filter(p => p.pedidoId !== entityId);
+        renderBarOrders(state.dashboard.barra.pedidosActivos);
+      } else if (tipo === 'VAQ' && state.dashboard.barra) {
+        state.dashboard.barra.vaquitasListas = (state.dashboard.barra.vaquitasListas || []).filter(v => v.vaquitaId !== entityId);
+        renderBarVaquitas(state.dashboard.barra.vaquitasListas);
+      }
+    }
+
     async function processScannedPayload(rawText) {
       const qrPayload = String(rawText || '').trim();
-      if (!qrPayload) return;
+      if (!qrPayload || state.scanLocked) return;
 
       state.scanLocked = true;
       document.getElementById('manualQrInput').value = '';
+      if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
 
       if (!navigator.onLine && ['PUERTA', 'DUENO'].includes(state.user.rol)) {
         handleOfflineDoorValidation(qrPayload);
         return;
       }
 
+      const busy = document.getElementById('scanBusyPill');
+      busy.classList.add('show');
+
       try {
         const res = await apiCall('staff_scan_qr', { qrPayload });
+        busy.classList.remove('show');
         const ok = !!res.valid;
         playBeep(ok);
         showScanOverlay(ok ? 'green' : 'red', res.title, res.message, res.detail || null);
         pushLocalScanHistory(ok ? 'OK' : 'RECHAZADO', res.title, qrPayload.split('|')[1] || qrPayload);
+        if (ok) applyLocalOptimisticScan(qrPayload);
+        // Sincroniza en segundo plano sin frenar el próximo escaneo
         refreshDashboard(false);
       } catch (err) {
+        busy.classList.remove('show');
         if (['PUERTA', 'DUENO'].includes(state.user.rol) && qrPayload.startsWith('TKT|')) {
           handleOfflineDoorValidation(qrPayload);
         } else {
@@ -1132,7 +1269,7 @@
 
     function dismissScanOverlay() {
       document.getElementById('scanOverlay').classList.remove('show');
-      setTimeout(() => { state.scanLocked = false; }, 650);
+      setTimeout(() => { state.scanLocked = false; }, 450);
     }
 
     function pushLocalScanHistory(status, label, code) {
@@ -1169,15 +1306,15 @@
         ).join('');
         const bCls = o.estado === 'LISTO' ? 'b-green' : (o.estado === 'PREPARANDO' ? 'b-cyan' : 'b-amber');
         return `
-          <div class="card" style="background:rgba(139,61,255,0.06);margin-bottom:10px">
+          <div class="card" style="background:rgba(139,61,255,0.06);margin-bottom:10px;padding:14px 14px 18px">
             <div class="flex-between" style="margin-bottom:8px">
               <span class="badge ${bCls}">${esc(o.estado)}</span>
               <span class="small muted">${esc(o.pedidoId)} · ${fmtMoney(o.totalPagado)}</span>
             </div>
             <div style="font-size:15px;line-height:1.45">${itemsHtml}</div>
             <div class="gap-8 mt-10">
-              ${o.estado === 'PAGADO' ? `<button class="btn-3d btn-cyan btn-sm" onclick="updateBarOrder('${esc(o.pedidoId)}','PREPARANDO')">🧊 Preparando</button>` : ''}
-              ${o.estado !== 'LISTO' ? `<button class="btn-3d btn-green btn-sm" onclick="updateBarOrder('${esc(o.pedidoId)}','LISTO')">✅ Marcar LISTO</button>` : ''}
+              ${o.estado === 'PAGADO' ? `<button class="btn-3d btn-cyan btn-sm" onclick="updateBarOrder('${esc(o.pedidoId)}','PREPARANDO', this)">🧊 Preparando</button>` : ''}
+              ${o.estado !== 'LISTO' ? `<button class="btn-3d btn-green btn-sm" onclick="updateBarOrder('${esc(o.pedidoId)}','LISTO', this)">✅ Marcar LISTO</button>` : ''}
               <button class="btn-3d btn-ghost btn-sm" onclick="switchTab('scanner')">📷 Escanear QR Retiro</button>
             </div>
           </div>
@@ -1185,13 +1322,23 @@
       }).join('');
     }
 
-    async function updateBarOrder(pedidoId, estado) {
+    async function updateBarOrder(pedidoId, estado, btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      // Actualización optimista inmediata en pantalla
+      if (state.dashboard && state.dashboard.barra) {
+        const found = (state.dashboard.barra.pedidosActivos || []).find(p => p.pedidoId === pedidoId);
+        if (found) {
+          found.estado = estado;
+          renderBarOrders(state.dashboard.barra.pedidosActivos);
+        }
+      }
       try {
         await apiCall('barman_update_order_status', { pedidoId, estado });
         showToast(`Pedido ${pedidoId} → ${estado}`, 'ok');
-        await refreshDashboard(false);
+        refreshDashboard(false);
       } catch (err) {
         showToast(err.message, 'err');
+        refreshDashboard(false);
       }
     }
 
@@ -1218,15 +1365,17 @@
       const monto = Number(document.getElementById('cashTopupAmount').value || 0);
       if (!userId || monto < 500) { showToast('Ingresá un UserId y monto válido.', 'err'); return; }
       btn.disabled = true;
+      btn.textContent = 'Acreditando...';
       try {
         const res = await apiCall('owner_cash_topup', { userId, monto });
         document.getElementById('cashTopupAmount').value = '';
         showToast(`Acreditados ${fmtMoney(res.monto)} a ${res.userId}. Nuevo saldo: ${fmtMoney(res.nuevoSaldo)}`, 'ok');
-        await refreshDashboard(false);
+        refreshDashboard(false);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
         btn.disabled = false;
+        btn.textContent = 'Acreditar Saldo en Billetera';
       }
     }
 
@@ -1260,6 +1409,7 @@
     async function saveLiveConfig() {
       const btn = document.getElementById('btnSaveLiveCfg');
       btn.disabled = true;
+      btn.textContent = 'Publicando...';
       try {
         const payload = {
           OCUPACION_NIVEL: document.getElementById('cfgOcupacionNivel').value,
@@ -1281,11 +1431,12 @@
         }
         await apiCall('staff_update_live_status', payload);
         showToast('Estado en vivo publicado a todos los clientes.', 'ok');
-        await refreshDashboard(false);
+        refreshDashboard(false);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
         btn.disabled = false;
+        btn.textContent = '💾 Guardar y Publicar en Vivo';
       }
     }
 
@@ -1365,7 +1516,7 @@
       try {
         const res = await apiCall('owner_liquidate_rrpp', { codigoRRPP });
         showToast(`Liquidado ${codigoRRPP}: ${fmtMoney(res.totalLiquidado)} (${res.ventasLiquidadas} ventas).`, 'ok');
-        await refreshDashboard(false);
+        refreshDashboard(false);
       } catch (err) {
         showToast(err.message, 'err');
       }
@@ -1375,7 +1526,7 @@
       try {
         await apiCall('owner_manage_dj', { itemId, estado });
         showToast(`Tema actualizado a ${estado}.`, 'ok');
-        await refreshDashboard(false);
+        refreshDashboard(false);
       } catch (err) {
         showToast(err.message, 'err');
       }
