@@ -3,35 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#06060A" />
+  <meta name="theme-color" content="#030208" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ADMIN OPERATIVO | NightClub OS</title>
+  <title>ADMIN OPERATIVO | NEXO CLUB</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 
   <style>
     :root {
-      --bg: #06060A;
-      --glass: rgba(18, 20, 34, 0.82);
-      --border: rgba(255, 255, 255, 0.1);
-      --violet: #8B5CF6;
-      --violet-deep: #5B21B6;
-      --magenta: #EC4899;
-      --magenta-deep: #9D174D;
-      --cyan: #06B6D4;
-      --cyan-deep: #0E7490;
-      --green: #10B981;
+      --bg: #030208;
+      --glass: rgba(13, 8, 28, 0.84);
+      --border: rgba(176, 132, 255, 0.18);
+      /* Paleta oficial NEXO CLUB */
+      --fuchsia: #F032E6;
+      --fuchsia-deep: #96148F;
+      --violet: #8B3DFF;
+      --violet-deep: #4E16B5;
+      --cobalt: #3B82F6;
+      --cobalt-deep: #1D4ED8;
+      --ice: #60EFFF;
+      --green: #10F5A0;
       --green-deep: #047857;
-      --amber: #F59E0B;
+      --amber: #FFB020;
       --amber-deep: #B45309;
-      --red: #EF4444;
+      --red: #FF3B5C;
       --red-deep: #991B1B;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
+      --text: #F8F7FF;
+      --muted: #A49CC2;
       --radius: 20px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -43,12 +45,24 @@
       min-height: 100dvh; overflow-x: hidden;
     }
 
+    /* Fondo cósmico NEXO */
     .ambient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.2), transparent 45%),
-                  radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.16), transparent 40%),
-                  radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.14), transparent 48%),
-                  #06060A;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(240, 50, 230, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(139, 61, 255, 0.18), transparent 50%),
+        #030208;
+    }
+    .ambient-bg::after {
+      content: "";
+      position: absolute; inset: 0; opacity: 0.35;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 24%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.2px 1.2px at 78% 18%, rgba(240,50,230,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 32% 68%, rgba(96,239,255,0.55), transparent),
+        radial-gradient(1.2px 1.2px at 88% 62%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.4px 1.4px at 56% 42%, rgba(139,61,255,0.65), transparent);
     }
 
     .shell {
@@ -57,30 +71,51 @@
       padding: 14px 16px calc(98px + var(--safe-bottom));
     }
 
-    /* Topbar */
+    /* Topbar NEXO */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; margin: -14px -16px 16px;
-      background: rgba(6, 6, 10, 0.88);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      padding: 11px 14px; margin: -14px -16px 16px;
+      background: rgba(5, 3, 14, 0.88);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(139, 61, 255, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.58);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      display: grid; place-items: center; font-weight: 900; font-size: 16px;
-      box-shadow: 0 0 20px rgba(6, 182, 212, 0.45);
+
+    .nexo-logo-badge {
+      position: relative; width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
+      box-shadow: 0 0 18px rgba(240, 50, 230, 0.48), 0 0 24px rgba(59, 130, 246, 0.30);
+      display: grid; place-items: center;
     }
-    .brand-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.05em; }
+    .nexo-logo-hero {
+      width: 82px; height: 82px; border-radius: 22px; padding: 2.5px; margin: 0 auto;
+      background: conic-gradient(from 40deg, var(--fuchsia), var(--violet), var(--cobalt), #ffffff, var(--fuchsia));
+      box-shadow: 0 0 28px rgba(240, 50, 230, 0.55), 0 0 32px rgba(59, 130, 246, 0.35);
+      display: grid; place-items: center;
+    }
+    .nexo-logo-inner {
+      width: 100%; height: 100%; border-radius: 11px; overflow: hidden;
+      background: #030208; display: grid; place-items: center;
+    }
+    .nexo-logo-hero .nexo-logo-inner { border-radius: 19px; }
+    .nexo-logo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nexo-svg-fallback { width: 76%; height: 76%; display: none; }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.12em;
+      text-shadow: 0 0 14px rgba(240, 50, 230, 0.45);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .net-pill {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800;
-      padding: 4px 9px; border-radius: 999px;
-      background: rgba(16,185,129,0.16); color: #34D399; border: 1px solid rgba(16,185,129,0.4);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(16,245,160,0.14); color: #34FFA9; border: 1px solid rgba(16,245,160,0.42);
     }
     .net-pill.offline {
-      background: rgba(245,158,11,0.2); color: #FBBF24; border-color: rgba(245,158,11,0.5);
+      background: rgba(255,176,32,0.20); color: #FCD34D; border-color: rgba(255,176,32,0.50);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 
@@ -88,15 +123,16 @@
     .card {
       position: relative; background: var(--glass); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.60), inset 0 1px 0 rgba(255,255,255,0.08);
     }
     .card-holo {
-      background: linear-gradient(135deg, rgba(20, 22, 46, 0.92), rgba(12, 14, 26, 0.92) 55%, rgba(16, 36, 48, 0.92));
-      border-color: rgba(6, 182, 212, 0.45);
+      background: linear-gradient(135deg, rgba(32, 11, 62, 0.92), rgba(9, 6, 24, 0.94) 52%, rgba(14, 24, 68, 0.92));
+      border-color: rgba(240, 50, 230, 0.45);
+      box-shadow: 0 18px 44px rgba(139, 61, 255, 0.24), 0 0 26px rgba(240, 50, 230, 0.12), inset 0 1px 1px rgba(255,255,255,0.18);
     }
 
-    /* Botones 3D táctiles */
+    /* Botones 3D táctiles (Paleta NEXO) */
     .btn-3d {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       border: none; border-radius: 14px; padding: 12px 16px;
@@ -104,62 +140,87 @@
       cursor: pointer; user-select: none; transition: transform 0.09s ease, box-shadow 0.09s ease;
     }
     .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-violet { background: linear-gradient(180deg, #A78BFA, var(--violet) 50%, #7C3AED); box-shadow: 0 4px 0 var(--violet-deep), 0 8px 20px rgba(139,92,246,0.35); }
+    .btn-violet {
+      background: linear-gradient(135deg, var(--fuchsia) 0%, var(--violet) 52%, var(--cobalt) 100%);
+      box-shadow: 0 4px 0 var(--violet-deep), 0 8px 22px rgba(139,61,255,0.45);
+    }
     .btn-violet:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--violet-deep); }
-    .btn-cyan { background: linear-gradient(180deg, #22D3EE, var(--cyan) 50%, #0891B2); color: #03151B; box-shadow: 0 4px 0 var(--cyan-deep), 0 8px 20px rgba(6,182,212,0.35); }
-    .btn-cyan:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--cyan-deep); }
-    .btn-magenta { background: linear-gradient(180deg, #F472B6, var(--magenta) 50%, #DB2777); box-shadow: 0 4px 0 var(--magenta-deep), 0 8px 20px rgba(236,72,153,0.35); }
-    .btn-magenta:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--magenta-deep); }
-    .btn-green { background: linear-gradient(180deg, #34D399, var(--green) 50%, #059669); color: #021B12; box-shadow: 0 4px 0 var(--green-deep), 0 8px 20px rgba(16,185,129,0.35); }
+    .btn-cyan {
+      background: linear-gradient(180deg, #60A5FA, var(--cobalt) 50%, #2563EB);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--cobalt-deep), 0 8px 20px rgba(59,130,246,0.40);
+    }
+    .btn-cyan:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--cobalt-deep); }
+    .btn-magenta {
+      background: linear-gradient(180deg, #FF66F4, var(--fuchsia) 50%, #BD18B4);
+      box-shadow: 0 4px 0 var(--fuchsia-deep), 0 8px 20px rgba(240,50,230,0.42);
+    }
+    .btn-magenta:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--fuchsia-deep); }
+    .btn-green {
+      background: linear-gradient(180deg, #43FFB8, var(--green) 50%, #059669);
+      color: #021B12;
+      box-shadow: 0 4px 0 var(--green-deep), 0 8px 20px rgba(16,245,160,0.34);
+    }
     .btn-green:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-deep); }
-    .btn-amber { background: linear-gradient(180deg, #FBBF24, var(--amber) 50%, #D97706); color: #1C1102; box-shadow: 0 4px 0 var(--amber-deep); }
+    .btn-amber {
+      background: linear-gradient(180deg, #FCD34D, var(--amber) 50%, #D97706);
+      color: #1C1102;
+      box-shadow: 0 4px 0 var(--amber-deep);
+    }
     .btn-amber:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--amber-deep); }
-    .btn-red { background: linear-gradient(180deg, #F87171, var(--red) 50%, #DC2626); box-shadow: 0 4px 0 var(--red-deep); }
+    .btn-red {
+      background: linear-gradient(180deg, #FF7A91, var(--red) 50%, #DC2626);
+      box-shadow: 0 4px 0 var(--red-deep);
+    }
     .btn-red:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-deep); }
-    .btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 3px 0 rgba(0,0,0,0.5); }
-    .btn-ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.5); }
+    .btn-ghost {
+      background: rgba(139,61,255,0.11); border: 1px solid rgba(176,132,255,0.25);
+      box-shadow: 0 3px 0 rgba(0,0,0,0.58);
+    }
+    .btn-ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.58); }
     .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 11px; }
     .btn-block { width: 100%; }
 
     /* Badges */
     .badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .b-green { background: rgba(16,185,129,0.18); color: #34D399; border: 1px solid rgba(16,185,129,0.45); }
-    .b-amber { background: rgba(245,158,11,0.2); color: #FBBF24; border: 1px solid rgba(245,158,11,0.45); }
-    .b-red { background: rgba(239,68,68,0.2); color: #F87171; border: 1px solid rgba(239,68,68,0.45); }
-    .b-violet { background: rgba(139,92,246,0.22); color: #C4B5FD; border: 1px solid rgba(139,92,246,0.45); }
-    .b-cyan { background: rgba(6,182,212,0.18); color: #67E8F9; border: 1px solid rgba(6,182,212,0.45); }
-    .b-magenta { background: rgba(236,72,153,0.2); color: #F9A8D4; border: 1px solid rgba(236,72,153,0.45); }
+    .b-green { background: rgba(16,245,160,0.16); color: #34FFA9; border: 1px solid rgba(16,245,160,0.45); }
+    .b-amber { background: rgba(255,176,32,0.20); color: #FCD34D; border: 1px solid rgba(255,176,32,0.45); }
+    .b-red { background: rgba(255,59,92,0.20); color: #FF7A91; border: 1px solid rgba(255,59,92,0.50); }
+    .b-violet { background: rgba(139,61,255,0.22); color: #D8B4FE; border: 1px solid rgba(139,61,255,0.50); }
+    .b-cyan { background: rgba(59,130,246,0.20); color: #93C5FD; border: 1px solid rgba(59,130,246,0.50); }
+    .b-magenta { background: rgba(240,50,230,0.22); color: #F9A8F6; border: 1px solid rgba(240,50,230,0.52); }
 
     /* Inputs */
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
     .input, select.input {
-      width: 100%; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.15); border-radius: 13px;
+      width: 100%; background: rgba(139,61,255,0.08);
+      border: 1px solid rgba(176,132,255,0.24); border-radius: 13px;
       color: var(--text); font-family: inherit; font-size: 14.5px;
-      padding: 11px 13px; outline: none;
+      padding: 11px 13px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6,182,212,0.2); }
-    select.input option { background: #0E101C; color: #fff; }
+    .input:focus { border-color: var(--fuchsia); box-shadow: 0 0 0 3px rgba(240,50,230,0.22); }
+    select.input option { background: #0B071C; color: #fff; }
 
     /* Grid KPIs */
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 620px) { .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
     .kpi {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      background: rgba(139,61,255,0.07); border: 1px solid rgba(176,132,255,0.16);
       border-radius: 16px; padding: 13px;
     }
-    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    .kpi-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
     .kpi-val { font-size: 21px; font-weight: 900; font-family: 'Space Grotesk', sans-serif; margin-top: 4px; }
 
     /* Scanner cámara */
     .scanner-frame {
       position: relative; width: 100%; min-height: 260px; border-radius: 18px; overflow: hidden;
-      background: #040407; border: 2px solid rgba(6, 182, 212, 0.5);
-      box-shadow: 0 0 30px rgba(6, 182, 212, 0.22);
+      background: #04020A; border: 2px solid rgba(240, 50, 230, 0.55);
+      box-shadow: 0 0 32px rgba(139, 61, 255, 0.28);
     }
     #qr-reader { width: 100%; border: none !important; }
     #qr-reader video { border-radius: 16px; object-fit: cover; }
@@ -173,15 +234,15 @@
     }
     .scan-overlay.show { display: flex; }
     .scan-overlay.green {
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.97), rgba(4, 120, 87, 0.98));
+      background: radial-gradient(circle, rgba(16, 245, 160, 0.97), rgba(4, 120, 87, 0.98));
       color: #021B12;
     }
     .scan-overlay.red {
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.97), rgba(153, 27, 27, 0.98));
+      background: radial-gradient(circle, rgba(255, 59, 92, 0.97), rgba(153, 27, 27, 0.98));
       color: #FFFFFF;
     }
     .scan-overlay.amber {
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.97), rgba(180, 83, 9, 0.98));
+      background: radial-gradient(circle, rgba(255, 176, 32, 0.97), rgba(180, 83, 9, 0.98));
       color: #1C1102;
     }
     @keyframes flashIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
@@ -204,23 +265,29 @@
       bottom: 0; z-index: 50; width: 100%; max-width: 780px;
       display: none; justify-content: space-around;
       padding: 8px 8px calc(10px + var(--safe-bottom));
-      background: rgba(9, 10, 18, 0.95);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border);
+      background: rgba(6, 4, 16, 0.95);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(139, 61, 255, 0.30);
     }
     .nav-btn {
       flex: 1; background: none; border: none; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 4px; cursor: pointer;
+      font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 4px;
+      cursor: pointer; position: relative; transition: color 0.2s;
     }
     .nav-btn.active { color: #fff; }
-    .nav-btn.active span.ico { transform: scale(1.18); filter: drop-shadow(0 0 10px var(--cyan)); }
+    .nav-btn.active span.ico { transform: scale(1.18); filter: drop-shadow(0 0 10px var(--fuchsia)); }
+    .nav-btn.active::after {
+      content: ""; position: absolute; bottom: -2px; width: 22px; height: 3px;
+      border-radius: 99px; background: linear-gradient(90deg, var(--fuchsia), var(--cobalt));
+      box-shadow: 0 0 10px var(--fuchsia);
+    }
     .nav-btn span.ico { font-size: 19px; transition: transform 0.15s; }
 
     /* Filas / Tablas compactas */
     .row-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 11px 0; border-bottom: 1px solid rgba(176,132,255,0.12);
     }
     .row-item:last-child { border-bottom: none; padding-bottom: 0; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -234,17 +301,26 @@
     .toast {
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
       z-index: 250; max-width: 92vw;
-      background: rgba(15, 17, 30, 0.96); border: 1px solid var(--cyan);
+      background: rgba(12, 8, 28, 0.96); border: 1px solid var(--fuchsia);
       color: #fff; padding: 11px 16px; border-radius: 15px;
       font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.75), 0 0 18px rgba(240,50,230,0.28);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.ok { border-color: var(--green); color: #6EE7B7; }
     .toast.err { border-color: var(--red); color: #FCA5A5; }
 
     .config-warning {
-      background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.5);
+      background: rgba(255,59,92,0.18); border: 1px solid rgba(255,59,92,0.50);
       color: #FCA5A5; border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 14px; display: none;
+    }
+
+    .nexo-login-title {
+      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 22px;
+      letter-spacing: 0.22em; margin: 12px 0 3px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #F7C6FF 55%, #B8DCFF 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(240, 50, 230, 0.45));
     }
   </style>
 </head>
@@ -267,10 +343,24 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">⚡</div>
-        <div>
-          <div class="brand-title" id="topClubName">NIGHTCLUB OS · STAFF</div>
-          <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
+        <div class="nexo-logo-badge">
+          <div class="nexo-logo-inner">
+            <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="nexoAdmGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF5CF4"/>
+                  <stop offset="50%" stop-color="#8B3DFF"/>
+                  <stop offset="100%" stop-color="#3B82F6"/>
+                </linearGradient>
+              </defs>
+              <path d="M26 82V18L74 68V18" stroke="url(#nexoAdmGrad)" stroke-width="11" stroke-linecap="square"/>
+            </svg>
+          </div>
+        </div>
+        <div style="min-width:0">
+          <div class="brand-title" id="topClubName">NEXO CLUB · STAFF</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap">
             <span class="badge b-violet" id="topRoleBadge">SIN SESIÓN</span>
             <span class="net-pill" id="netPill"><span class="dot"></span> ONLINE</span>
           </div>
@@ -289,21 +379,36 @@
     <!-- ==================== LOGIN STAFF ==================== -->
     <section id="loginScreen">
       <div class="card card-holo" style="max-width:440px;margin:24px auto">
-        <div style="text-align:center;margin-bottom:18px">
-          <div style="font-size:38px">🛡️</div>
-          <h2 style="margin:6px 0 4px;font-weight:900">Panel Operativo Multi-Rol</h2>
+        <div style="text-align:center;margin-bottom:20px">
+          <div class="nexo-logo-hero">
+            <div class="nexo-logo-inner">
+              <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="nexoLoginGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF5CF4"/>
+                    <stop offset="50%" stop-color="#8B3DFF"/>
+                    <stop offset="100%" stop-color="#3B82F6"/>
+                  </linearGradient>
+                </defs>
+                <path d="M26 82V18L74 68V18" stroke="url(#nexoLoginGrad)" stroke-width="11" stroke-linecap="square"/>
+              </svg>
+            </div>
+          </div>
+          <div class="nexo-login-title">NΞXO CLUB</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:0.28em;color:var(--ice);font-weight:700;text-transform:uppercase;margin-bottom:10px">PANEL OPERATIVO · GÜEMES</div>
           <div class="small muted">La interfaz se adapta automáticamente a tu rol: Dueño, Puerta, Barman o RRPP.</div>
         </div>
 
         <div class="field">
           <label>Email de Staff</label>
-          <input class="input" id="loginEmail" type="email" placeholder="staff@obsidianclub.com" />
+          <input class="input" id="loginEmail" type="email" placeholder="staff@nexoclub.com" />
         </div>
         <div class="field">
           <label>Contraseña</label>
           <input class="input" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitStaffLogin()" />
         </div>
-        <button class="btn-3d btn-cyan btn-block" id="btnLogin" onclick="submitStaffLogin()">Ingresar al Turno</button>
+        <button class="btn-3d btn-violet btn-block" id="btnLogin" onclick="submitStaffLogin()">Ingresar al Turno</button>
       </div>
     </section>
 
@@ -319,7 +424,7 @@
               <div class="small muted" id="scannerRoleHint">Validación criptográfica TOTP (30s)</div>
             </div>
             <div class="gap-8">
-              <button class="btn-3d btn-cyan btn-sm" id="btnStartCam" onclick="startCameraScanner()">Iniciar Cámara</button>
+              <button class="btn-3d btn-violet btn-sm" id="btnStartCam" onclick="startCameraScanner()">Iniciar Cámara</button>
               <button class="btn-3d btn-ghost btn-sm" id="btnStopCam" style="display:none" onclick="stopCameraScanner()">Detener</button>
             </div>
           </div>
@@ -357,10 +462,10 @@
             </div>
           </div>
 
-          <div id="offlineQueueBox" class="mt-10" style="display:none;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);border-radius:14px;padding:12px">
+          <div id="offlineQueueBox" class="mt-10" style="display:none;background:rgba(255,176,32,0.14);border:1px solid rgba(255,176,32,0.45);border-radius:14px;padding:12px">
             <div class="flex-between">
               <div>
-                <strong style="color:#FBBF24">⚠️ Escaneos pendientes offline: <span id="offlineQueueCount">0</span></strong>
+                <strong style="color:#FCD34D">⚠️ Escaneos pendientes offline: <span id="offlineQueueCount">0</span></strong>
                 <div class="small muted">Se sincronizan al volver internet sin permitir dobles ingresos.</div>
               </div>
               <button class="btn-3d btn-amber btn-sm" onclick="syncOfflineQueue()">Sincronizar</button>
@@ -482,8 +587,8 @@
           </div>
 
           <!-- Bloque exclusivo DUEÑO: precios dinámicos -->
-          <div id="ownerPricingBlock" style="display:none;padding:12px;border-radius:14px;background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.4);margin-bottom:12px">
-            <strong class="small" style="color:#C4B5FD">⚡ PRECIOS DINÁMICOS DE BARRA (SOLO DUEÑO)</strong>
+          <div id="ownerPricingBlock" style="display:none;padding:12px;border-radius:14px;background:rgba(240,50,230,0.12);border:1px solid rgba(240,50,230,0.42);margin-bottom:12px">
+            <strong class="small" style="color:#F9A8F6">⚡ PRECIOS DINÁMICOS DE BARRA (SOLO DUEÑO)</strong>
             <div class="kpi-grid mt-10">
               <div class="field" style="margin:0">
                 <label>Modo Tarifa</label>
@@ -539,7 +644,7 @@
           </div>
           <div class="kpi mt-10">
             <div class="kpi-label">Saldo Flotante Total en Billeteras de Clientes</div>
-            <div class="kpi-val" style="color:var(--cyan)" id="kpiFlotante">$0</div>
+            <div class="kpi-val" style="color:var(--ice)" id="kpiFlotante">$0</div>
           </div>
         </div>
 
@@ -563,7 +668,7 @@
           <div class="flex-between">
             <div>
               <div class="small muted">TU CÓDIGO DE PROMOTOR</div>
-              <div style="font-size:28px;font-weight:900;font-family:'Space Grotesk',sans-serif;color:var(--cyan)" id="rrppMyCode">--</div>
+              <div style="font-size:26px;font-weight:900;font-family:'Orbitron',sans-serif;color:var(--ice)" id="rrppMyCode">--</div>
             </div>
             <span class="badge b-magenta" id="rrppMyPorc">0% COMISIÓN</span>
           </div>
@@ -584,7 +689,7 @@
           </div>
 
           <div class="gap-8 mt-14">
-            <button class="btn-3d btn-cyan" style="flex:1" onclick="copyRrppLink()">📋 Copiar mi Link de Ventas</button>
+            <button class="btn-3d btn-violet" style="flex:1" onclick="copyRrppLink()">📋 Copiar mi Link de Ventas</button>
             <button class="btn-3d btn-green" style="flex:1" onclick="shareRrppWhatsapp()">📲 Enviar por WhatsApp</button>
           </div>
         </div>
@@ -618,10 +723,9 @@
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN: PEGÁ ACÁ TU URL /exec DE GOOGLE APPS SCRIPT
+    // CONFIGURACIÓN: URL /exec DE GOOGLE APPS SCRIPT
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbwjseDWAGc6zCNS03et20VOOuFxdqH8o5HSqBRBxeiK5hEor7Zj1qxmiFl4Yfce0M5GxA/exec';
-    // URL pública de tu index.html (para armar links automáticos de RRPP)
     const CLIENT_APP_URL = window.location.origin + window.location.pathname.replace(/admin\.html$/i, 'index.html');
 
     const state = {
@@ -736,12 +840,6 @@
       }
     });
 
-    function fillDemo(email, pass) {
-      document.getElementById('loginEmail').value = email;
-      document.getElementById('loginPass').value = pass;
-      showToast('Cuenta demo cargada. Tocá Ingresar.', 'ok');
-    }
-
     async function submitStaffLogin() {
       const btn = document.getElementById('btnLogin');
       const email = document.getElementById('loginEmail').value.trim();
@@ -773,7 +871,6 @@
       document.getElementById('topAuthActions').style.display = 'flex';
       document.getElementById('topRoleBadge').textContent = `${rol} · ${state.user.nombre}`;
 
-      // Configurar visibilidad de pestañas según RBAC
       const nav = document.getElementById('bottomNav');
       nav.style.display = 'flex';
       let firstVisibleTab = null;
@@ -785,7 +882,6 @@
         if (show && !firstVisibleTab) firstVisibleTab = btn.dataset.tab;
       });
 
-      // Ajustes finos por rol
       document.getElementById('doorStatsCard').style.display = (rol === 'DUENO' || rol === 'PUERTA') ? 'block' : 'none';
       document.getElementById('ownerPricingBlock').style.display = (rol === 'DUENO') ? 'block' : 'none';
       document.getElementById('ownerDjQueueCard').style.display = (rol === 'DUENO') ? 'block' : 'none';
@@ -841,12 +937,11 @@
         state.dashboard = dash;
 
         if (dash.estadoVivo) {
-          document.getElementById('topClubName').textContent = `${dash.estadoVivo.nombreBoliche || 'OBSIDIAN'} · STAFF`;
+          document.getElementById('topClubName').textContent = `${dash.estadoVivo.nombreBoliche || 'NEXO CLUB'} · STAFF`;
           populateLiveForm(dash.estadoVivo);
         }
 
         if (dash.puerta) {
-          // Guardar snapshot offline en el dispositivo
           state.offlineSnapshot = dash.puerta.offlineSnapshot || [];
           localStorage.setItem('nc_offline_snapshot', JSON.stringify(state.offlineSnapshot));
           document.getElementById('offlineSnapBadge').textContent = `Snapshot: ${state.offlineSnapshot.length} activos`;
@@ -922,7 +1017,6 @@
       state.scanLocked = true;
       document.getElementById('manualQrInput').value = '';
 
-      // Si estamos sin señal y el rol puede controlar puerta, validar contra Snapshot Offline
       if (!navigator.onLine && ['PUERTA', 'DUENO'].includes(state.user.rol)) {
         handleOfflineDoorValidation(qrPayload);
         return;
@@ -936,7 +1030,6 @@
         pushLocalScanHistory(ok ? 'OK' : 'RECHAZADO', res.title, qrPayload.split('|')[1] || qrPayload);
         refreshDashboard(false);
       } catch (err) {
-        // Fallback automático si falló la red justo en el escaneo de puerta
         if (['PUERTA', 'DUENO'].includes(state.user.rol) && qrPayload.startsWith('TKT|')) {
           handleOfflineDoorValidation(qrPayload);
         } else {
@@ -955,7 +1048,6 @@
       }
       const ticketId = parts[1];
 
-      // 1. Control anti doble ingreso en modo offline
       if (state.offlineQueue.some(q => q.ticketId === ticketId)) {
         playBeep(false);
         showScanOverlay('red', 'YA INGRESÓ (OFFLINE)', 'Este QR ya fue escaneado en este dispositivo hace instantes.', { ticketId });
@@ -963,7 +1055,6 @@
         return;
       }
 
-      // 2. Buscar en el snapshot descargado
       const found = state.offlineSnapshot.find(t => t.ticketId === ticketId);
       if (!found) {
         playBeep(false);
@@ -972,7 +1063,6 @@
         return;
       }
 
-      // 3. Aprobar en modo offline y encolar para sincronizar
       state.offlineQueue.push({ ticketId, scannedAt: new Date().toISOString() });
       localStorage.setItem('nc_offline_queue', JSON.stringify(state.offlineQueue));
       renderOfflineQueueUI();
@@ -1079,7 +1169,7 @@
         ).join('');
         const bCls = o.estado === 'LISTO' ? 'b-green' : (o.estado === 'PREPARANDO' ? 'b-cyan' : 'b-amber');
         return `
-          <div class="card" style="background:rgba(255,255,255,0.04);margin-bottom:10px">
+          <div class="card" style="background:rgba(139,61,255,0.06);margin-bottom:10px">
             <div class="flex-between" style="margin-bottom:8px">
               <span class="badge ${bCls}">${esc(o.estado)}</span>
               <span class="small muted">${esc(o.pedidoId)} · ${fmtMoney(o.totalPagado)}</span>
@@ -1144,7 +1234,6 @@
     // CONTROL EN VIVO, PRECIOS DINÁMICOS Y CABINA DJ
     // =========================================================================
     function populateLiveForm(live) {
-      // No pisar si el usuario está escribiendo en algún input de esta vista
       if (document.activeElement && document.activeElement.closest('#view-livecontrol')) return;
       document.getElementById('cfgOcupacionNivel').value = live.ocupacionNivel || 'TRANQUI';
       document.getElementById('cfgOcupacionPct').value = live.ocupacionPorcentaje ?? 0;
@@ -1211,13 +1300,11 @@
       document.getElementById('kpiVaquitas').textContent = fmtMoney(c.ventaVaquitas);
       document.getElementById('kpiFlotante').textContent = fmtMoney(c.saldoFlotanteBilleteras);
 
-      // Datalist clientes para recarga presencial
       const dl = document.getElementById('clientsDatalist');
       dl.innerHTML = (dueno.clientesLista || []).map(u =>
         `<option value="${esc(u.userId)}">${esc(u.nombre)} (${esc(u.email)}) — Saldo ${fmtMoney(u.saldo)}</option>`
       ).join('');
 
-      // Ranking RRPP
       const rBox = document.getElementById('ownerRrppRanking');
       const rank = dueno.rankingRRPP || [];
       if (!rank.length) {
@@ -1237,7 +1324,6 @@
         `).join('');
       }
 
-      // Cola DJ para Dueño
       const djBox = document.getElementById('ownerDjQueueList');
       const cola = (dueno.musicaCola || []).sort((a, b) => (Number(b.PropinaMonto || 0) - Number(a.PropinaMonto || 0)) || (Number(b.Votos || 0) - Number(a.Votos || 0)));
       if (!cola.length) {
@@ -1257,7 +1343,6 @@
         `).join('');
       }
 
-      // Audit Log
       const aBox = document.getElementById('ownerAuditList');
       const logs = dueno.auditLog || [];
       aBox.innerHTML = logs.map(l => {
@@ -1339,7 +1424,7 @@
 
     function shareRrppWhatsapp() {
       const link = getMyRrppLink();
-      const txt = encodeURIComponent(`🔥 ¡Sacá tu entrada anticipada con mi código RRPP y entrá sin drama! ${link}`);
+      const txt = encodeURIComponent(`🔥 ¡Sacá tu entrada anticipada para NEXO CLUB con mi código RRPP y entrá sin fila! ${link}`);
       window.open(`https://wa.me/?text=${txt}`, '_blank');
     }
   </script>

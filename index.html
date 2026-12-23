@@ -3,36 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#06060A" />
+  <meta name="theme-color" content="#030208" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>OBSIDIAN CLUB | NightClub OS</title>
+  <title>NEXO CLUB | General Güemes</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 
   <style>
     :root {
-      --bg: #06060A;
-      --bg-elev: #0D0E16;
-      --glass: rgba(18, 20, 34, 0.76);
-      --glass-strong: rgba(22, 24, 42, 0.92);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-glow: rgba(139, 92, 246, 0.45);
-      --violet: #8B5CF6;
-      --violet-deep: #5B21B6;
-      --magenta: #EC4899;
-      --magenta-deep: #9D174D;
-      --cyan: #06B6D4;
-      --cyan-deep: #0E7490;
-      --green: #10B981;
+      --bg: #030208;
+      --bg-elev: #090617;
+      --glass: rgba(13, 8, 28, 0.80);
+      --glass-strong: rgba(18, 11, 38, 0.94);
+      --border: rgba(176, 132, 255, 0.16);
+      --border-glow: rgba(240, 50, 230, 0.50);
+      /* Paleta oficial NEXO CLUB */
+      --fuchsia: #F032E6;
+      --fuchsia-deep: #96148F;
+      --violet: #8B3DFF;
+      --violet-deep: #4E16B5;
+      --cobalt: #3B82F6;
+      --cobalt-deep: #1D4ED8;
+      --ice: #60EFFF;
+      --green: #10F5A0;
       --green-deep: #047857;
-      --amber: #F59E0B;
-      --red: #EF4444;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
+      --amber: #FFB020;
+      --red: #FF3B5C;
+      --text: #F8F7FF;
+      --muted: #A49CC2;
       --radius: 22px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -47,57 +49,82 @@
       min-height: 100dvh;
     }
 
-    /* Fondo ambiental nocturno animado */
+    /* Fondo cósmico NEXO con nebulosa y destellos */
     .ambient-bg {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-      background: radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.22), transparent 45%),
-                  radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.18), transparent 42%),
-                  radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.14), transparent 50%),
-                  #06060A;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(240, 50, 230, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(59, 130, 246, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 82%, rgba(139, 61, 255, 0.20), transparent 52%),
+        #030208;
+    }
+    .ambient-bg::after {
+      content: "";
+      position: absolute; inset: 0; opacity: 0.42;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 24%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.2px 1.2px at 78% 18%, rgba(240,50,230,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 32% 68%, rgba(96,239,255,0.6), transparent),
+        radial-gradient(1.2px 1.2px at 88% 62%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.4px 1.4px at 56% 42%, rgba(139,61,255,0.7), transparent),
+        radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,0.5), transparent);
     }
     .ambient-orb {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35;
+      position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.38;
       animation: floatOrb 14s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 280px; height: 280px; background: var(--violet); top: -60px; left: -60px; }
-    .orb-2 { width: 260px; height: 260px; background: var(--magenta); top: 35%; right: -80px; animation-delay: -5s; }
-    .orb-3 { width: 240px; height: 240px; background: var(--cyan); bottom: 60px; left: 10%; animation-delay: -9s; }
+    .orb-1 { width: 290px; height: 290px; background: var(--fuchsia); top: -70px; left: -70px; }
+    .orb-2 { width: 280px; height: 280px; background: var(--cobalt); top: 30%; right: -90px; animation-delay: -5s; }
+    .orb-3 { width: 260px; height: 260px; background: var(--violet); bottom: 50px; left: 8%; animation-delay: -9s; }
     @keyframes floatOrb {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(25px, -30px, 0) scale(1.12); }
+      100% { transform: translate3d(26px, -28px, 0) scale(1.14); }
     }
 
     /* Layout App */
     .app-shell {
       position: relative; z-index: 1;
       max-width: 520px; margin: 0 auto;
-      padding: 14px 16px calc(105px + var(--safe-bottom));
+      padding: 14px 16px calc(108px + var(--safe-bottom));
     }
 
-    /* Header sticky */
+    /* Header sticky NEXO */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; margin: -14px -16px 16px;
-      background: rgba(6, 6, 10, 0.82);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      padding: 11px 14px; margin: -14px -16px 16px;
+      background: rgba(5, 3, 14, 0.86);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(139, 61, 255, 0.28);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-logo {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--violet), var(--magenta));
-      display: grid; place-items: center; font-weight: 900; font-size: 18px;
-      box-shadow: 0 0 22px rgba(139, 92, 246, 0.55), inset 0 1px 1px rgba(255,255,255,0.4);
+
+    .nexo-logo-badge {
+      position: relative; width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
+      box-shadow: 0 0 18px rgba(240, 50, 230, 0.48), 0 0 24px rgba(59, 130, 246, 0.30);
+      display: grid; place-items: center;
     }
+    .nexo-logo-inner {
+      width: 100%; height: 100%; border-radius: 11px; overflow: hidden;
+      background: #030208; display: grid; place-items: center;
+    }
+    .nexo-logo-inner img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .nexo-svg-fallback { width: 76%; height: 76%; display: none; }
+
     .brand-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 16px; letter-spacing: 0.06em;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800; font-size: 15px; letter-spacing: 0.14em;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-shadow: 0 0 14px rgba(240, 50, 230, 0.45);
     }
     .brand-sub {
-      font-size: 11px; color: var(--cyan); display: flex; align-items: center; gap: 5px;
-      font-weight: 600; letter-spacing: 0.04em;
+      font-size: 10.5px; color: var(--ice); display: flex; align-items: center; gap: 5px;
+      font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
     }
     .live-dot {
       width: 7px; height: 7px; border-radius: 50%; background: var(--green);
@@ -111,23 +138,68 @@
 
     .wallet-pill {
       display: flex; align-items: center; gap: 8px;
-      background: rgba(139, 92, 246, 0.16);
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      border-radius: 999px; padding: 7px 12px; cursor: pointer;
-      font-weight: 700; font-size: 13px; color: var(--text);
-      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+      background: linear-gradient(135deg, rgba(240, 50, 230, 0.18), rgba(59, 130, 246, 0.20));
+      border: 1px solid rgba(240, 50, 230, 0.48);
+      border-radius: 999px; padding: 7px 13px; cursor: pointer;
+      font-weight: 800; font-size: 13px; color: var(--text);
+      box-shadow: 0 4px 18px rgba(139, 61, 255, 0.30);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
     .wallet-pill:active { transform: scale(0.95); }
 
+    /* Hero Strip Identidad NEXO CLUB */
+    .nexo-hero-strip {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 15px; margin-bottom: 14px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(28, 10, 54, 0.90), rgba(8, 5, 22, 0.92) 55%, rgba(12, 24, 62, 0.88));
+      border: 1px solid rgba(240, 50, 230, 0.38);
+      box-shadow: 0 14px 34px rgba(139, 61, 255, 0.22), inset 0 1px 0 rgba(255,255,255,0.14);
+      overflow: hidden;
+    }
+    .nexo-hero-strip::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 12% 50%, rgba(240,50,230,0.22), transparent 55%),
+                  radial-gradient(circle at 92% 50%, rgba(59,130,246,0.22), transparent 55%);
+    }
+    .nexo-hero-left { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .nexo-hero-logo {
+      width: 58px; height: 58px; border-radius: 16px; padding: 2px; flex-shrink: 0;
+      background: conic-gradient(from 40deg, var(--fuchsia), var(--violet), var(--cobalt), #ffffff, var(--fuchsia));
+      box-shadow: 0 0 22px rgba(240, 50, 230, 0.55), 0 0 26px rgba(59, 130, 246, 0.35);
+    }
+    .nexo-hero-logo .nexo-logo-inner { border-radius: 14px; }
+    .nexo-wordmark {
+      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 22px;
+      letter-spacing: 0.24em; line-height: 1.05;
+      background: linear-gradient(90deg, #FFFFFF 0%, #F7C6FF 55%, #B8DCFF 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(240, 50, 230, 0.45));
+    }
+    .nexo-submark {
+      font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.34em; color: var(--ice); margin-top: 4px;
+    }
+    .ig-pill {
+      position: relative; z-index: 1; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 999px; text-decoration: none;
+      font-size: 11.5px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, rgba(240, 50, 230, 0.28), rgba(139, 61, 255, 0.28));
+      border: 1px solid rgba(240, 50, 230, 0.55);
+      box-shadow: 0 0 16px rgba(240, 50, 230, 0.28);
+      transition: transform 0.15s ease;
+    }
+    .ig-pill:active { transform: scale(0.95); }
+
     /* Banner aviso configuración */
     .config-warning {
-      background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.5);
+      background: rgba(255, 59, 92, 0.16); border: 1px solid rgba(255, 59, 92, 0.5);
       color: #FCA5A5; border-radius: 16px; padding: 12px 14px; font-size: 13px;
       margin-bottom: 14px; display: none;
     }
 
-    /* Cards 3D con Tilt y brillo holográfico */
+    /* Cards 3D con Tilt y brillo holográfico NEXO */
     .card-3d {
       position: relative;
       background: var(--glass);
@@ -136,7 +208,7 @@
       padding: 18px;
       margin-bottom: 16px;
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.09);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
       overflow: hidden;
@@ -144,20 +216,20 @@
     .card-3d::before {
       content: "";
       position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.16), transparent 55%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(240, 50, 230, 0.18), transparent 56%);
       transition: opacity 0.25s ease;
     }
     .card-3d:hover::before, .card-3d.tilting::before { opacity: 1; }
 
     .card-holo {
-      background: linear-gradient(135deg, rgba(24, 18, 48, 0.92), rgba(14, 14, 28, 0.92) 55%, rgba(45, 16, 48, 0.92));
-      border: 1px solid rgba(139, 92, 246, 0.5);
-      box-shadow: 0 20px 44px rgba(139, 92, 246, 0.22), inset 0 1px 1px rgba(255,255,255,0.22);
+      background: linear-gradient(135deg, rgba(32, 11, 62, 0.92), rgba(9, 6, 24, 0.94) 52%, rgba(14, 24, 68, 0.92));
+      border: 1px solid rgba(240, 50, 230, 0.48);
+      box-shadow: 0 20px 46px rgba(139, 61, 255, 0.26), 0 0 28px rgba(240, 50, 230, 0.14), inset 0 1px 1px rgba(255,255,255,0.22);
     }
     .card-holo::after {
       content: "";
       position: absolute; inset: -100%; pointer-events: none;
-      background: linear-gradient(115deg, transparent 35%, rgba(139,92,246,0.16) 45%, rgba(6,182,212,0.18) 50%, rgba(236,72,153,0.16) 55%, transparent 65%);
+      background: linear-gradient(115deg, transparent 36%, rgba(240,50,230,0.16) 46%, rgba(139,61,255,0.20) 50%, rgba(59,130,246,0.18) 54%, transparent 64%);
       animation: holoSweep 5.5s linear infinite;
     }
     @keyframes holoSweep {
@@ -165,7 +237,7 @@
       100% { transform: translateX(35%) rotate(12deg); }
     }
 
-    /* Botones 3D táctiles con profundidad física */
+    /* Botones 3D táctiles (Paleta NEXO) */
     .btn-3d {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border: none; border-radius: 15px; padding: 13px 18px;
@@ -176,33 +248,33 @@
     }
     .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.4); }
     .btn-violet {
-      background: linear-gradient(180deg, #A78BFA 0%, var(--violet) 45%, #7C3AED 100%);
-      box-shadow: 0 5px 0 var(--violet-deep), 0 10px 24px rgba(139, 92, 246, 0.45);
+      background: linear-gradient(135deg, var(--fuchsia) 0%, var(--violet) 52%, var(--cobalt) 100%);
+      box-shadow: 0 5px 0 var(--violet-deep), 0 10px 26px rgba(139, 61, 255, 0.50);
     }
     .btn-violet:active:not(:disabled) {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--violet-deep), 0 4px 12px rgba(139, 92, 246, 0.35);
+      box-shadow: 0 1px 0 var(--violet-deep), 0 4px 12px rgba(139, 61, 255, 0.35);
     }
     .btn-magenta {
-      background: linear-gradient(180deg, #F472B6 0%, var(--magenta) 45%, #DB2777 100%);
-      box-shadow: 0 5px 0 var(--magenta-deep), 0 10px 24px rgba(236, 72, 153, 0.45);
+      background: linear-gradient(180deg, #FF66F4 0%, var(--fuchsia) 48%, #BD18B4 100%);
+      box-shadow: 0 5px 0 var(--fuchsia-deep), 0 10px 24px rgba(240, 50, 230, 0.48);
     }
     .btn-magenta:active:not(:disabled) {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--magenta-deep), 0 4px 12px rgba(236, 72, 153, 0.35);
+      box-shadow: 0 1px 0 var(--fuchsia-deep), 0 4px 12px rgba(240, 50, 230, 0.35);
     }
     .btn-cyan {
-      background: linear-gradient(180deg, #22D3EE 0%, var(--cyan) 50%, #0891B2 100%);
-      box-shadow: 0 5px 0 var(--cyan-deep), 0 10px 24px rgba(6, 182, 212, 0.4);
-      color: #03151B;
+      background: linear-gradient(180deg, #60A5FA 0%, var(--cobalt) 50%, #2563EB 100%);
+      box-shadow: 0 5px 0 var(--cobalt-deep), 0 10px 24px rgba(59, 130, 246, 0.45);
+      color: #FFFFFF;
     }
     .btn-cyan:active:not(:disabled) {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--cyan-deep), 0 4px 12px rgba(6, 182, 212, 0.3);
+      box-shadow: 0 1px 0 var(--cobalt-deep), 0 4px 12px rgba(59, 130, 246, 0.30);
     }
     .btn-green {
-      background: linear-gradient(180deg, #34D399 0%, var(--green) 50%, #059669 100%);
-      box-shadow: 0 5px 0 var(--green-deep), 0 10px 22px rgba(16, 185, 129, 0.4);
+      background: linear-gradient(180deg, #43FFB8 0%, var(--green) 50%, #059669 100%);
+      box-shadow: 0 5px 0 var(--green-deep), 0 10px 22px rgba(16, 245, 160, 0.38);
       color: #021B12;
     }
     .btn-green:active:not(:disabled) {
@@ -210,12 +282,12 @@
       box-shadow: 0 1px 0 var(--green-deep);
     }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+      background: rgba(139, 61, 255, 0.11);
+      border: 1px solid rgba(176, 132, 255, 0.25);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.6);
       color: var(--text);
     }
-    .btn-ghost:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.55); }
+    .btn-ghost:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.6); }
     .btn-sm { padding: 9px 13px; font-size: 12.5px; border-radius: 12px; }
     .btn-block { width: 100%; }
 
@@ -237,57 +309,57 @@
     }
     .badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase;
     }
-    .badge-green { background: rgba(16,185,129,0.18); color: #34D399; border: 1px solid rgba(16,185,129,0.4); }
-    .badge-amber { background: rgba(245,158,11,0.18); color: #FBBF24; border: 1px solid rgba(245,158,11,0.4); }
-    .badge-red { background: rgba(239,68,68,0.2); color: #F87171; border: 1px solid rgba(239,68,68,0.45); }
-    .badge-violet { background: rgba(139,92,246,0.22); color: #C4B5FD; border: 1px solid rgba(139,92,246,0.45); }
-    .badge-cyan { background: rgba(6,182,212,0.18); color: #67E8F9; border: 1px solid rgba(6,182,212,0.4); }
-    .badge-magenta { background: rgba(236,72,153,0.2); color: #F9A8D4; border: 1px solid rgba(236,72,153,0.45); }
+    .badge-green { background: rgba(16,245,160,0.16); color: #34FFA9; border: 1px solid rgba(16,245,160,0.45); }
+    .badge-amber { background: rgba(255,176,32,0.18); color: #FCD34D; border: 1px solid rgba(255,176,32,0.45); }
+    .badge-red { background: rgba(255,59,92,0.20); color: #FF7A91; border: 1px solid rgba(255,59,92,0.50); }
+    .badge-violet { background: rgba(139,61,255,0.22); color: #D8B4FE; border: 1px solid rgba(139,61,255,0.50); }
+    .badge-cyan { background: rgba(59,130,246,0.20); color: #93C5FD; border: 1px solid rgba(59,130,246,0.50); }
+    .badge-magenta { background: rgba(240,50,230,0.22); color: #F9A8F6; border: 1px solid rgba(240,50,230,0.52); }
 
     /* Termómetro del boliche */
     .live-alert {
-      background: linear-gradient(90deg, rgba(236,72,153,0.2), rgba(139,92,246,0.2));
-      border: 1px solid rgba(236,72,153,0.42);
+      background: linear-gradient(90deg, rgba(240,50,230,0.22), rgba(59,130,246,0.20));
+      border: 1px solid rgba(240,50,230,0.48);
       border-radius: 16px; padding: 11px 14px; margin-bottom: 14px;
       font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 8px 24px rgba(236,72,153,0.14);
+      box-shadow: 0 8px 24px rgba(240,50,230,0.18);
     }
     .gauge-wrap { display: flex; align-items: center; gap: 18px; }
     .gauge-ring {
       position: relative; width: 108px; height: 108px; flex-shrink: 0;
       border-radius: 50%; display: grid; place-items: center;
-      background: conic-gradient(var(--gauge-color, var(--green)) calc(var(--pct, 35) * 1%), rgba(255,255,255,0.08) 0);
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.28), inset 0 0 18px rgba(0,0,0,0.7);
+      background: conic-gradient(var(--gauge-color, var(--fuchsia)) calc(var(--pct, 35) * 1%), rgba(255,255,255,0.08) 0);
+      box-shadow: 0 0 30px rgba(240, 50, 230, 0.32), inset 0 0 18px rgba(0,0,0,0.75);
     }
     .gauge-ring::after {
       content: ""; position: absolute; inset: 11px; border-radius: 50%;
-      background: #0B0C14; border: 1px solid rgba(255,255,255,0.08);
+      background: #080515; border: 1px solid rgba(176,132,255,0.18);
     }
     .gauge-val {
       position: relative; z-index: 2; text-align: center;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Orbitron', sans-serif;
     }
-    .gauge-val strong { display: block; font-size: 24px; line-height: 1; }
-    .gauge-val span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .gauge-val strong { display: block; font-size: 21px; line-height: 1.05; }
+    .gauge-val span { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 
     .metrics-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px;
     }
     .metric-box {
-      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      background: rgba(139,61,255,0.07); border: 1px solid rgba(176,132,255,0.15);
       border-radius: 15px; padding: 11px 12px;
     }
-    .metric-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .metric-value { font-size: 17px; font-weight: 800; margin-top: 3px; font-family: 'Space Grotesk', sans-serif; }
 
     /* Ecualizador DJ animado */
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
     .eq-bars span {
       width: 3.5px; border-radius: 3px;
-      background: linear-gradient(180deg, var(--cyan), var(--magenta));
+      background: linear-gradient(180deg, var(--fuchsia), var(--cobalt));
       animation: eqBounce 0.9s ease-in-out infinite alternate;
     }
     .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
@@ -305,14 +377,14 @@
     }
     .chips-row::-webkit-scrollbar { display: none; }
     .chip {
-      flex-shrink: 0; border: 1px solid var(--border); background: rgba(255,255,255,0.05);
+      flex-shrink: 0; border: 1px solid var(--border); background: rgba(139,61,255,0.08);
       color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 12.5px;
       font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
     .chip.active {
-      background: linear-gradient(135deg, var(--magenta), var(--violet));
+      background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
       color: #fff; border-color: transparent;
-      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+      box-shadow: 0 4px 18px rgba(240, 50, 230, 0.42);
     }
 
     .drinks-grid {
@@ -321,13 +393,13 @@
     .drink-card {
       position: relative; background: var(--glass); border: 1px solid var(--border);
       border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.52);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .drink-card:active { transform: scale(0.98); }
     .drink-img-wrap {
       position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden;
-      background: #121322;
+      background: #100A24;
     }
     .drink-img-wrap img {
       width: 100%; height: 100%; object-fit: cover; display: block;
@@ -336,12 +408,12 @@
     .drink-card:hover .drink-img-wrap img { transform: scale(1.07); }
     .drink-img-wrap::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(6,6,10,0.92) 100%);
+      background: linear-gradient(180deg, transparent 38%, rgba(5,3,14,0.95) 100%);
     }
     .drink-price-tag {
       position: absolute; bottom: 8px; left: 10px; z-index: 2;
       font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 16px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.95);
     }
     .drink-body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
     .drink-name { font-weight: 800; font-size: 13.5px; line-height: 1.25; }
@@ -355,8 +427,8 @@
       width: calc(100% - 32px); max-width: 488px;
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 16px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(236,72,153,0.95), rgba(124,58,237,0.95));
-      box-shadow: 0 12px 34px rgba(236, 72, 153, 0.45), 0 4px 0 #701A75;
+      background: linear-gradient(135deg, rgba(240,50,230,0.96), rgba(139,61,255,0.96), rgba(59,130,246,0.96));
+      box-shadow: 0 12px 34px rgba(240, 50, 230, 0.45), 0 4px 0 #5E1278;
       cursor: pointer; animation: popUp 0.25s ease;
     }
     @keyframes popUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -368,15 +440,15 @@
     }
     .progress-fill {
       height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--magenta));
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.7);
+      background: linear-gradient(90deg, var(--fuchsia), var(--violet), var(--cobalt));
+      box-shadow: 0 0 16px rgba(240, 50, 230, 0.72);
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Listas de temas y movimientos */
     .row-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 12px 0; border-bottom: 1px solid rgba(176,132,255,0.12);
     }
     .row-item:last-child { border-bottom: none; padding-bottom: 0; }
 
@@ -387,7 +459,7 @@
     }
     .qr-white-box {
       background: #FFFFFF; padding: 16px; border-radius: 20px;
-      box-shadow: 0 0 36px rgba(6, 182, 212, 0.4), 0 14px 32px rgba(0,0,0,0.65);
+      box-shadow: 0 0 38px rgba(240, 50, 230, 0.42), 0 0 28px rgba(59, 130, 246, 0.32), 0 14px 32px rgba(0,0,0,0.7);
       display: inline-flex; align-items: center; justify-content: center;
       margin: 12px 0;
     }
@@ -396,7 +468,7 @@
       overflow: hidden; margin: 6px auto 8px;
     }
     .qr-timer-fill {
-      height: 100%; background: linear-gradient(90deg, var(--green), var(--cyan));
+      height: 100%; background: linear-gradient(90deg, var(--fuchsia), var(--cobalt));
       transition: width 0.9s linear;
     }
 
@@ -404,16 +476,16 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
     .input, select.input {
-      width: 100%; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 13px;
+      width: 100%; background: rgba(139, 61, 255, 0.08);
+      border: 1px solid rgba(176, 132, 255, 0.22); border-radius: 13px;
       color: var(--text); font-family: inherit; font-size: 14.5px;
       padding: 12px 13px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
     .input:focus {
-      border-color: var(--violet);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.24);
+      border-color: var(--fuchsia);
+      box-shadow: 0 0 0 3px rgba(240, 50, 230, 0.24);
     }
-    select.input option { background: #0D0E16; color: #fff; }
+    select.input option { background: #090617; color: #fff; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -421,9 +493,9 @@
       bottom: 0; z-index: 50; width: 100%; max-width: 520px;
       display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 8px 6px calc(10px + var(--safe-bottom));
-      background: rgba(9, 10, 18, 0.92);
+      background: rgba(6, 4, 16, 0.94);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(139, 61, 255, 0.30);
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
@@ -435,27 +507,28 @@
     .nav-btn.active { color: #fff; }
     .nav-btn.active svg {
       transform: translateY(-3px) scale(1.1);
-      filter: drop-shadow(0 0 10px var(--violet));
-      color: #C4B5FD;
+      filter: drop-shadow(0 0 10px var(--fuchsia));
+      color: #F7B8FF;
     }
     .nav-btn.active::after {
-      content: ""; position: absolute; bottom: -2px; width: 18px; height: 3px;
-      border-radius: 99px; background: linear-gradient(90deg, var(--violet), var(--magenta));
+      content: ""; position: absolute; bottom: -2px; width: 22px; height: 3px;
+      border-radius: 99px; background: linear-gradient(90deg, var(--fuchsia), var(--cobalt));
+      box-shadow: 0 0 10px var(--fuchsia);
     }
 
     /* Modales */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 80;
-      background: rgba(3, 4, 10, 0.8); backdrop-filter: blur(10px);
+      background: rgba(2, 1, 8, 0.84); backdrop-filter: blur(12px);
       display: none; align-items: flex-end; justify-content: center;
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
       width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto;
-      background: #0E101C; border: 1px solid rgba(139,92,246,0.4);
+      background: #0B071C; border: 1px solid rgba(240, 50, 230, 0.44);
       border-radius: 26px; padding: 20px 18px 22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.9), 0 0 36px rgba(139, 61, 255, 0.24);
       animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes sheetUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
@@ -465,17 +538,17 @@
     .modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
     .icon-close {
       width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06); color: #fff; font-size: 18px; cursor: pointer;
+      background: rgba(139,61,255,0.12); color: #fff; font-size: 18px; cursor: pointer;
     }
 
     /* Toast */
     .toast {
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
       z-index: 120; max-width: 92vw;
-      background: rgba(15, 17, 30, 0.96); border: 1px solid var(--violet);
+      background: rgba(12, 8, 28, 0.96); border: 1px solid var(--fuchsia);
       color: #fff; padding: 12px 18px; border-radius: 16px;
       font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.7);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.75), 0 0 20px rgba(240,50,230,0.28);
       transition: all 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -490,7 +563,7 @@
     .mt-14 { margin-top: 14px; }
     .skeleton {
       height: 110px; border-radius: 20px; margin-bottom: 12px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+      background: linear-gradient(90deg, rgba(139,61,255,0.06) 25%, rgba(240,50,230,0.14) 50%, rgba(59,130,246,0.06) 75%);
       background-size: 200% 100%; animation: shimmer 1.4s infinite;
     }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -509,10 +582,24 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo">O</div>
+        <div class="nexo-logo-badge">
+          <div class="nexo-logo-inner">
+            <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="nexoTopGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF5CF4"/>
+                  <stop offset="50%" stop-color="#8B3DFF"/>
+                  <stop offset="100%" stop-color="#3B82F6"/>
+                </linearGradient>
+              </defs>
+              <path d="M26 82V18L74 68V18" stroke="url(#nexoTopGrad)" stroke-width="11" stroke-linecap="square"/>
+            </svg>
+          </div>
+        </div>
         <div style="min-width:0">
-          <div class="brand-title" id="clubName">OBSIDIAN CLUB</div>
-          <div class="brand-sub"><span class="live-dot"></span> EN VIVO AHORA</div>
+          <div class="brand-title" id="clubName">NEXO CLUB</div>
+          <div class="brand-sub"><span class="live-dot"></span> GÜEMES · EN VIVO</div>
         </div>
       </div>
       <button class="wallet-pill" id="topWalletBtn" onclick="openAuthOrWallet()">
@@ -527,6 +614,34 @@
 
     <!-- ==================== VISTA 1: EN VIVO ==================== -->
     <section id="view-live" class="view active">
+      <!-- Identidad oficial NEXO CLUB -->
+      <div class="nexo-hero-strip">
+        <div class="nexo-hero-left">
+          <div class="nexo-hero-logo">
+            <div class="nexo-logo-inner">
+              <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="nexoHeroGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF5CF4"/>
+                    <stop offset="50%" stop-color="#8B3DFF"/>
+                    <stop offset="100%" stop-color="#3B82F6"/>
+                  </linearGradient>
+                </defs>
+                <path d="M26 82V18L74 68V18" stroke="url(#nexoHeroGrad)" stroke-width="11" stroke-linecap="square"/>
+              </svg>
+            </div>
+          </div>
+          <div style="min-width:0">
+            <div class="nexo-wordmark">NΞXO</div>
+            <div class="nexo-submark">CLUB · GÜEMES</div>
+          </div>
+        </div>
+        <a class="ig-pill" href="https://www.instagram.com/nexoclub_guemes/" target="_blank" rel="noopener">
+          <span>📸</span> @nexoclub
+        </a>
+      </div>
+
       <div id="liveAlertBox" class="live-alert" style="display:none">
         <span>⚡</span>
         <span id="liveAlertText"></span>
@@ -536,7 +651,7 @@
       <div class="card-3d card-holo tilt-card">
         <div class="flex-between" style="margin-bottom:12px">
           <div>
-            <div class="small muted" style="text-transform:uppercase;letter-spacing:0.08em;font-weight:700">Termómetro del boliche</div>
+            <div class="small muted" style="text-transform:uppercase;letter-spacing:0.1em;font-weight:700">Termómetro Nexo</div>
             <div style="font-size:20px;font-weight:900;margin-top:2px" id="liveOccLabel">Cargando estado...</div>
           </div>
           <span class="badge badge-green" id="liveOccBadge">EN VIVO</span>
@@ -592,7 +707,7 @@
             <div>
               <div class="small muted">SONANDO AHORA EN CABINA</div>
               <div style="font-weight:800;font-size:16px" id="homeDjName">--</div>
-              <div class="small" style="color:var(--cyan)" id="homeSongName">--</div>
+              <div class="small" style="color:var(--ice)" id="homeSongName">--</div>
             </div>
           </div>
           <span class="badge badge-magenta">VOTAR ›</span>
@@ -618,7 +733,7 @@
         <span class="badge badge-violet">QR DINÁMICO</span>
       </div>
 
-      <div id="rrppBanner" class="live-alert" style="display:none;border-color:rgba(139,92,246,0.55)">
+      <div id="rrppBanner" class="live-alert" style="display:none;border-color:rgba(139,61,255,0.6)">
         <span>🔥</span>
         <span>Código RRPP aplicado automáticamente: <strong id="rrppBannerCode"></strong></span>
       </div>
@@ -727,8 +842,15 @@
     <!-- ==================== VISTA 5: MI PASE QR Y BILLETERA ==================== -->
     <section id="view-pass" class="view">
       <div id="passGuestBox" class="card-3d card-holo" style="text-align:center;padding:28px 18px">
-        <div style="font-size:42px;margin-bottom:8px">⚡</div>
-        <h2 style="margin:0 0 8px">Tu Pase Nocturno</h2>
+        <div class="nexo-hero-logo" style="width:74px;height:74px;margin:0 auto 14px">
+          <div class="nexo-logo-inner">
+            <img src="logo-nexo.jpg" alt="NEXO CLUB" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <svg class="nexo-svg-fallback" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 82V18L74 68V18" stroke="#F032E6" stroke-width="11" stroke-linecap="square"/>
+            </svg>
+          </div>
+        </div>
+        <h2 style="margin:0 0 8px;font-family:'Orbitron',sans-serif;letter-spacing:0.1em">TU PASE NEXO</h2>
         <p class="small muted" style="margin:0 0 18px">Iniciá sesión para ver tus entradas con QR dinámico anti-captura, retirar tragos sin fila y usar tu billetera prepaga.</p>
         <button class="btn-3d btn-violet btn-block" onclick="openModal('modalAuth')">Ingresar o Crear Cuenta</button>
       </div>
@@ -739,13 +861,13 @@
           <div class="flex-between">
             <div>
               <div class="small muted" id="profileUserName">Usuario</div>
-              <div style="font-size:12px;color:var(--cyan)" id="profileUserEmail">--</div>
+              <div style="font-size:12px;color:var(--ice)" id="profileUserEmail">--</div>
             </div>
             <button class="btn-3d btn-ghost btn-sm" onclick="logout()">Salir</button>
           </div>
           <div style="margin:18px 0 14px">
             <div class="small muted">SALDO EN BILLETERA PREPAGA</div>
-            <div style="font-size:34px;font-weight:900;font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em" id="profileWalletBalance">$0</div>
+            <div style="font-size:32px;font-weight:900;font-family:'Orbitron',sans-serif;letter-spacing:0.02em" id="profileWalletBalance">$0</div>
           </div>
           <div class="gap-8">
             <button class="btn-3d btn-cyan" style="flex:1" onclick="openModal('modalTopup')">💳 Cargar con Mercado Pago</button>
@@ -811,7 +933,7 @@
   <div class="modal-backdrop" id="modalAuth">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="authTitle">Ingresar a NightClub OS</h3>
+        <h3 id="authTitle">Ingresar a NEXO CLUB</h3>
         <button class="icon-close" onclick="closeModal('modalAuth')">✕</button>
       </div>
       <div class="gap-8" style="margin-bottom:14px">
@@ -840,11 +962,6 @@
       </div>
 
       <button class="btn-3d btn-violet btn-block" id="btnAuthSubmit" onclick="submitAuth()">Ingresar</button>
-
-      <div class="mt-14" style="text-align:center">
-        <!-- <button class="btn-3d btn-ghost btn-sm" onclick="fillDemoClient()">⚡ Usar Cuenta Demo ($25.000 de prueba)</button> -->
-      </div>
-
     </div>
   </div>
 
@@ -961,13 +1078,13 @@
 
   <!-- Modal Visor de QR Dinámico (Alto Contraste + Anti-Captura) -->
   <div class="modal-backdrop" id="modalQR">
-    <div class="modal-sheet card-holo" style="border-color:rgba(6,182,212,0.55)">
+    <div class="modal-sheet card-holo" style="border-color:rgba(240,50,230,0.55)">
       <div class="modal-head">
         <h3 id="qrModalTitle">Pase QR Dinámico</h3>
         <button class="icon-close" onclick="closeQrModal()">✕</button>
       </div>
       <div class="qr-stage">
-        <span class="badge badge-cyan" id="qrModalBadge">ROTACIÓN ANTI-CAPTURA ACTIVA</span>
+        <span class="badge badge-magenta" id="qrModalBadge">ROTACIÓN ANTI-CAPTURA ACTIVA</span>
         <div class="qr-white-box">
           <div id="qrCanvas"></div>
         </div>
@@ -982,24 +1099,23 @@
 
   <script>
     // =========================================================================
-    // CONFIGURACIÓN: PEGÁ ACÁ TU URL /exec DE GOOGLE APPS SCRIPT
+    // CONFIGURACIÓN: URL /exec DE GOOGLE APPS SCRIPT
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbwjseDWAGc6zCNS03et20VOOuFxdqH8o5HSqBRBxeiK5hEor7Zj1qxmiFl4Yfce0M5GxA/exec';
 
-    // Estado global de la app
     const state = {
       token: localStorage.getItem('nc_token') || '',
       user: JSON.parse(localStorage.getItem('nc_user') || 'null'),
       publicData: null,
       profile: null,
       barCategory: 'ALL',
-      cart: [], // [{ productoId, nombre, precioActual, qty, nota }]
+      cart: [],
       selectedTicketLote: null,
       selectedResaleId: null,
       authMode: 'login',
       rrppFromUrl: '',
       qrInterval: null,
-      qrActiveMeta: null // { tipo, id, expiresIn, windowSec }
+      qrActiveMeta: null
     };
 
     // =========================================================================
@@ -1074,7 +1190,6 @@
 
       const params = new URLSearchParams(window.location.search);
 
-      // 1. Código RRPP en URL (?rrpp=LUCAS10)
       const rrpp = params.get('rrpp');
       if (rrpp) {
         state.rrppFromUrl = rrpp.trim().toUpperCase().slice(0, 20);
@@ -1082,15 +1197,12 @@
         document.getElementById('rrppBanner').style.display = 'flex';
       }
 
-      // 2. Cargar datos públicos en vivo
       await loadPublicData();
 
-      // 3. Cargar perfil si hay sesión
       if (state.token) {
         await loadProfile(false);
       }
 
-      // 4. Verificar retorno de Mercado Pago (?mp_status=success&payment_id=...)
       const mpStatus = params.get('mp_status');
       const paymentId = params.get('payment_id') || params.get('collection_id');
       if (mpStatus === 'success' && paymentId && state.token) {
@@ -1110,17 +1222,14 @@
         }
       }
 
-      // 5. Link compartido de Vaquita (?vaquita=VAQ-...)
       const vaqId = params.get('vaquita');
       if (vaqId) {
         openVaquitaDetail(vaqId.trim());
       }
 
-      // Auto-refresco del termómetro cada 45 segundos
       setInterval(() => loadPublicData(true), 45000);
     });
 
-    // Efecto 3D Tilt interactivo en tarjetas destacadas
     function initTiltEffect() {
       document.addEventListener('pointermove', (e) => {
         const card = e.target.closest('.tilt-card');
@@ -1193,7 +1302,7 @@
 
     function renderLiveState(live) {
       if (!live) return;
-      document.getElementById('clubName').textContent = live.nombreBoliche || 'OBSIDIAN CLUB';
+      document.getElementById('clubName').textContent = live.nombreBoliche || 'NEXO CLUB';
 
       const alertBox = document.getElementById('liveAlertBox');
       if (live.alertaEnVivo) {
@@ -1205,10 +1314,10 @@
 
       const pct = Math.min(100, Math.max(0, Number(live.ocupacionPorcentaje || 0)));
       const level = String(live.ocupacionNivel || 'TRANQUI').toUpperCase();
-      let color = '#10B981', badgeCls = 'badge-green', txt = 'Tranqui — Ideal para entrar ya';
-      if (level === 'CARGADO') { color = '#06B6D4'; badgeCls = 'badge-cyan'; txt = 'Tomando ritmo — Buen ambiente'; }
-      if (level === 'AL_LIMITE') { color = '#F59E0B'; badgeCls = 'badge-amber'; txt = 'Al límite — Quedan pocos lugares'; }
-      if (level === 'LLENO') { color = '#EF4444'; badgeCls = 'badge-red'; txt = 'Capacidad completa — Solo con QR'; }
+      let color = '#10F5A0', badgeCls = 'badge-green', txt = 'Tranqui — Ideal para entrar ya';
+      if (level === 'CARGADO') { color = '#3B82F6'; badgeCls = 'badge-cyan'; txt = 'Tomando ritmo — Buen ambiente'; }
+      if (level === 'AL_LIMITE') { color = '#F032E6'; badgeCls = 'badge-magenta'; txt = 'Al límite — Quedan pocos lugares'; }
+      if (level === 'LLENO') { color = '#FF3B5C'; badgeCls = 'badge-red'; txt = 'Capacidad completa — Solo con QR'; }
 
       const ring = document.getElementById('gaugeRing');
       ring.style.setProperty('--pct', pct);
@@ -1245,7 +1354,7 @@
                 <span class="small muted">Cierra ${esc(l.cierreHora)} hs</span>
               </div>
               <div style="font-size:19px;font-weight:900;margin-top:8px">${esc(l.nombreLote)}</div>
-              <div class="small" style="color:var(--cyan);font-weight:600">${esc(l.eventoNombre)} · ${esc(l.fechaEvento)}</div>
+              <div class="small" style="color:var(--ice);font-weight:600">${esc(l.eventoNombre)} · ${esc(l.fechaEvento)}</div>
               <div class="small muted" style="margin-top:5px">${esc(l.descripcion)}</div>
               <div class="flex-between mt-14">
                 <div>
@@ -1374,16 +1483,9 @@
       document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
       document.getElementById('tabRegBtn').classList.toggle('active', mode === 'register');
       document.getElementById('authRegisterExtra').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('authTitle').textContent = mode === 'register' ? 'Crear Cuenta Nocturna' : 'Ingresar a NightClub OS';
+      document.getElementById('authTitle').textContent = mode === 'register' ? 'Crear Cuenta en NEXO' : 'Ingresar a NEXO CLUB';
       document.getElementById('btnAuthSubmit').textContent = mode === 'register' ? 'Registrarme y Entrar' : 'Ingresar';
     }
-
-    /*function fillDemoClient() {
-      setAuthMode('login');
-      document.getElementById('authEmail').value = 'cliente@obsidianclub.com';
-      document.getElementById('authPass').value = 'Cliente2026!';
-      showToast('Credenciales demo cargadas. Tocá Ingresar.', 'ok');
-    }*/
 
     async function submitAuth() {
       const btn = document.getElementById('btnAuthSubmit');
@@ -1406,7 +1508,7 @@
         localStorage.setItem('nc_user', JSON.stringify(res.user));
         updateTopWalletUI();
         closeModal('modalAuth');
-        showToast(`¡Bienvenido, ${res.user.nombre}!`, 'ok');
+        showToast(`¡Bienvenido a Nexo, ${res.user.nombre}!`, 'ok');
         await loadProfile(false);
       } catch (err) {
         showToast(err.message, 'err');
@@ -1472,7 +1574,6 @@
       document.getElementById('profileUserEmail').textContent = u.email;
       document.getElementById('profileWalletBalance').textContent = fmtMoney(u.saldo);
 
-      // Mis Entradas
       const tBox = document.getElementById('myTicketsList');
       const entradas = state.profile.entradas || [];
       if (!entradas.length) {
@@ -1490,7 +1591,7 @@
               <div style="font-size:17px;font-weight:900;margin-top:8px">${esc(t.eventoNombre)}</div>
               <div class="small muted">Titular: ${esc(t.titularNombre)} · DNI ${esc(t.dni)}</div>
               <div class="gap-8 mt-14">
-                ${isActive ? `<button class="btn-3d btn-cyan" style="flex:1" onclick="openDynamicQR('TKT','${esc(t.ticketId)}','Entrada ${esc(t.eventoNombre)}','DNI ${esc(t.dni)}')">📱 Mostrar QR Dinámico</button>` : ''}
+                ${isActive ? `<button class="btn-3d btn-violet" style="flex:1" onclick="openDynamicQR('TKT','${esc(t.ticketId)}','Entrada ${esc(t.eventoNombre)}','DNI ${esc(t.dni)}')">📱 Mostrar QR Dinámico</button>` : ''}
                 ${isActive ? `<button class="btn-3d btn-ghost btn-sm" onclick="publishResale('${esc(t.ticketId)}', ${Number(t.precioPagado)})">Revender</button>` : ''}
                 ${isResale ? `<button class="btn-3d btn-ghost btn-sm btn-block" onclick="cancelResale('${esc(t.ticketId)}')">Cancelar Reventa (${fmtMoney(t.precioReventa)})</button>` : ''}
               </div>
@@ -1499,7 +1600,6 @@
         }).join('');
       }
 
-      // Mis Pedidos Barra
       const bBox = document.getElementById('myBarOrdersList');
       const orders = state.profile.pedidosBarra || [];
       if (!orders.length) {
@@ -1523,7 +1623,6 @@
         }).join('');
       }
 
-      // Movimientos Libro Mayor
       const mBox = document.getElementById('myLedgerList');
       const movs = state.profile.movimientos || [];
       if (!movs.length) {
@@ -1538,7 +1637,7 @@
                 <div style="font-weight:700;font-size:13.5px">${esc(m.Referencia || m.Tipo)}</div>
                 <div class="small muted">${esc(String(m.CreadoEn || '').slice(0, 16).replace('T', ' '))}</div>
               </div>
-              <div style="text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:800;color:${pos ? 'var(--green)' : '#F87171'}">
+              <div style="text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:800;color:${pos ? 'var(--green)' : '#FF7A91'}">
                 ${pos ? '+' : ''}${fmtMoney(monto)}
               </div>
             </div>
@@ -1707,7 +1806,6 @@
       const btn = document.getElementById('btnCheckoutBar');
       btn.disabled = true;
       try {
-        // Zero Trust: enviamos solo productoId, qty y nota (precios los calcula Code.gs)
         const items = state.cart.map(c => ({ productoId: c.productoId, qty: c.qty, nota: c.nota }));
         const res = await apiCall('create_bar_order_wallet', { items });
         state.cart = [];
@@ -1780,7 +1878,7 @@
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
             <div class="flex-between small">
               <strong>${fmtMoney(v.montoRecaudado)} / ${fmtMoney(v.montoObjetivo)}</strong>
-              <span style="color:var(--cyan)">${pct}%</span>
+              <span style="color:var(--ice)">${pct}%</span>
             </div>
           </div>
         `;
@@ -1798,9 +1896,8 @@
         const v = await apiCall('get_vaquita', { vaquitaId });
         const pct = Math.min(100, Math.round((v.montoRecaudado / Math.max(1, v.montoObjetivo)) * 100));
         const shareUrl = `${window.location.origin}${window.location.pathname}?vaquita=${encodeURIComponent(v.vaquitaId)}`;
-        const waText = encodeURIComponent(`🥂 ¡Sumate a la vaquita "${v.titulo}" (${v.productoNombre})! Faltan ${fmtMoney(v.faltante)}. Aportá acá: ${shareUrl}`);
+        const waText = encodeURIComponent(`🥂 ¡Sumate a la vaquita "${v.titulo}" en NEXO CLUB (${v.productoNombre})! Faltan ${fmtMoney(v.faltante)}. Aportá acá: ${shareUrl}`);
 
-        // Verificar si el usuario actual es el creador para habilitar el QR
         const myVaq = state.profile && (state.profile.vaquitas || []).find(x => x.vaquitaId === v.vaquitaId);
         const canQr = myVaq && myVaq.esCreador && v.estado === 'COMPLETA';
 
