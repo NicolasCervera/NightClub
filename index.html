@@ -103,7 +103,6 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
-    /* Contenedor centrado ópticamente para el logo de NEXO */
     .nexo-logo-badge {
       position: relative; width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
       padding: 2px;
@@ -115,14 +114,11 @@
       width: 100%; height: 100%; border-radius: 12px; overflow: hidden;
       background: #020107;
       display: flex; align-items: center; justify-content: center;
-      /* Compensa el encuadre superior/izquierdo del JPG original */
       padding: 4px 2px 2px 4px;
     }
     .nexo-logo-inner img {
       width: 100%; height: 100%;
-      object-fit: contain;
-      object-position: center center;
-      display: block;
+      object-fit: contain; object-position: center center; display: block;
     }
     .nexo-svg-fallback { width: 76%; height: 76%; display: none; }
 
@@ -157,7 +153,7 @@
     }
     .wallet-pill:active { transform: scale(0.95); }
 
-    /* Banner PWA discreto (en el flujo, nunca encima del header) */
+    /* Banner PWA discreto */
     .pwa-banner {
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       padding: 11px 14px; margin-bottom: 14px; border-radius: 16px;
@@ -166,14 +162,13 @@
       font-size: 12.5px;
     }
 
-    /* Banner aviso configuración */
     .config-warning {
       background: rgba(255, 59, 92, 0.16); border: 1px solid rgba(255, 59, 92, 0.5);
       color: #FCA5A5; border-radius: 16px; padding: 12px 14px; font-size: 13px;
       margin-bottom: 14px; display: none;
     }
 
-    /* Cards 3D con padding extra abajo para no cortar sombras de botones */
+    /* Cards 3D */
     .card-3d {
       position: relative;
       background: var(--glass);
@@ -211,12 +206,12 @@
       100% { transform: translateX(35%) rotate(12deg); }
     }
 
-    /* Botones 3D táctiles (sombras calibradas para nunca cortarse) */
+    /* Botones 3D táctiles */
     .btn-3d {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border: none; border-radius: 15px; padding: 13px 16px;
       font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: 0.02em;
-      color: #fff; cursor: pointer; user-select: none;
+      color: #fff; cursor: pointer; user-select: none; text-decoration: none;
       transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
       transform: translateY(0);
     }
@@ -274,7 +269,7 @@
     }
 
     .section-title {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin: 6px 2px 12px;
     }
     .section-title h2 {
@@ -329,7 +324,6 @@
     .metric-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .metric-value { font-size: 17px; font-weight: 800; margin-top: 3px; font-family: 'Space Grotesk', sans-serif; }
 
-    /* Pie discreto con Instagram */
     .ig-footer-link {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 16px; border-radius: 16px; text-decoration: none; color: var(--text);
@@ -355,10 +349,9 @@
       100% { height: 18px; }
     }
 
-    /* Catálogo fotográfico de tragos — FIX SOMBRAS CORTADAS EN CHIPS */
+    /* Chips horizontales sin cortes de sombra */
     .chips-row {
       display: flex; gap: 9px; overflow-x: auto;
-      /* Sangrado completo + padding vertical generoso para que el glow nunca se corte */
       padding: 14px 16px 18px;
       margin: -10px -16px 2px;
       scrollbar-width: none;
@@ -375,6 +368,7 @@
       box-shadow: 0 4px 14px rgba(240, 50, 230, 0.45);
     }
 
+    /* Catálogo fotográfico de tragos */
     .drinks-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
     }
@@ -412,12 +406,116 @@
       font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 16px;
       text-shadow: 0 2px 10px rgba(0,0,0,0.95);
     }
-    /* Padding inferior extra para que el botón 3D "+ Pedir" no corte su sombra */
     .drink-body { padding: 10px 11px 18px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
     .drink-name { font-weight: 800; font-size: 13.5px; line-height: 1.25; }
     .drink-desc { font-size: 11.5px; color: var(--muted); line-height: 1.3; flex: 1; }
     .drink-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
     .drink-actions .btn-3d { box-shadow: 0 3px 0 var(--fuchsia-deep), 0 6px 12px rgba(240, 50, 230, 0.36); }
+
+    /* ==================== NEXO MATCH UI ==================== */
+    .match-status-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px; border-radius: 16px; margin-bottom: 12px;
+      background: rgba(139, 61, 255, 0.10);
+      border: 1px solid rgba(240, 50, 230, 0.30);
+    }
+    .match-card-stage {
+      position: relative; width: 100%; max-width: 420px; margin: 0 auto 14px;
+      touch-action: pan-y;
+    }
+    .match-profile-card {
+      position: relative; border-radius: 26px; overflow: hidden;
+      background: #0D0820;
+      border: 1px solid rgba(240, 50, 230, 0.45);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), 0 0 26px rgba(139, 61, 255, 0.24);
+      user-select: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .match-photo-box {
+      position: relative; width: 100%; aspect-ratio: 4/4.6;
+      background: linear-gradient(135deg, #1E0B3E, #0B071C 55%, #101E4A);
+      overflow: hidden; display: grid; place-items: center;
+    }
+    .match-photo-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .match-avatar-fallback {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--fuchsia), var(--violet), var(--cobalt));
+      display: grid; place-items: center;
+      font-family: 'Orbitron', sans-serif; font-size: 44px; font-weight: 900;
+      box-shadow: 0 0 36px rgba(240, 50, 230, 0.5);
+    }
+    .match-photo-gradient {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(3,2,8,0.12) 0%, transparent 40%, rgba(4,2,12,0.92) 82%, #060312 100%);
+    }
+    .match-card-info {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      padding: 18px 18px 20px;
+    }
+    .match-name {
+      font-size: 25px; font-weight: 900; letter-spacing: -0.01em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+    }
+    .match-loc {
+      font-size: 13.5px; color: var(--ice); font-weight: 700; margin-top: 3px;
+    }
+    .match-clue {
+      margin-top: 10px; padding: 8px 12px; border-radius: 12px;
+      background: rgba(13, 8, 28, 0.78); border: 1px solid rgba(240, 50, 230, 0.35);
+      backdrop-filter: blur(8px); font-size: 13px; color: #F1ECFF; line-height: 1.35;
+    }
+    .swipe-stamp {
+      position: absolute; top: 22px; z-index: 5; pointer-events: none;
+      padding: 6px 14px; border-radius: 12px; font-family: 'Orbitron', sans-serif;
+      font-weight: 900; font-size: 18px; letter-spacing: 0.1em; opacity: 0;
+      transition: opacity 0.1s;
+    }
+    .swipe-stamp.like {
+      left: 18px; color: #34FFA9; border: 3px solid #34FFA9;
+      background: rgba(2, 27, 18, 0.72); transform: rotate(-12deg);
+    }
+    .swipe-stamp.pass {
+      right: 18px; color: #FF7A91; border: 3px solid #FF7A91;
+      background: rgba(45, 6, 16, 0.72); transform: rotate(12deg);
+    }
+    .match-actions-row {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px;
+      margin-top: 14px; padding-bottom: 6px;
+    }
+
+    /* Selector de foto selfie en perfil */
+    .photo-picker {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px; border-radius: 16px; margin-bottom: 14px;
+      background: rgba(139, 61, 255, 0.09);
+      border: 1px dashed rgba(240, 50, 230, 0.45);
+    }
+    .photo-thumb {
+      width: 72px; height: 72px; border-radius: 18px; flex-shrink: 0; overflow: hidden;
+      background: linear-gradient(135deg, rgba(240,50,230,0.25), rgba(59,130,246,0.25));
+      border: 1px solid rgba(240,50,230,0.45);
+      display: grid; place-items: center; font-size: 28px;
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Fila de Match en Mis Matches */
+    .match-item-card {
+      background: var(--glass); border: 1px solid rgba(240, 50, 230, 0.35);
+      border-radius: 20px; padding: 14px 14px 18px; margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+    }
+    .match-item-head {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .match-item-avatar {
+      width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0; overflow: hidden;
+      background: linear-gradient(135deg, var(--fuchsia), var(--violet));
+      display: grid; place-items: center; font-weight: 900; font-size: 20px;
+      border: 1px solid rgba(240, 50, 230, 0.55);
+    }
+    .match-item-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* Barra flotante del carrito */
     .cart-fab {
@@ -444,14 +542,14 @@
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Listas de temas y movimientos */
+    /* Listas */
     .row-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 0; border-bottom: 1px solid rgba(176,132,255,0.12);
     }
     .row-item:last-child { border-bottom: none; padding-bottom: 0; }
 
-    /* QR Dinámico - Modo Escáner de Alto Contraste */
+    /* QR Dinámico */
     .qr-stage {
       display: flex; flex-direction: column; align-items: center; text-align: center;
       padding: 10px 0 4px;
@@ -485,34 +583,41 @@
       box-shadow: 0 0 0 3px rgba(240, 50, 230, 0.24);
     }
     select.input option { background: #090617; color: #fff; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (6 pestañas compactas y alineadas) */
     .bottom-nav {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: 0; z-index: 50; width: 100%; max-width: 520px;
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 8px 6px calc(10px + var(--safe-bottom));
-      background: rgba(6, 4, 16, 0.94);
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding: 8px 4px calc(10px + var(--safe-bottom));
+      background: rgba(6, 4, 16, 0.95);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid rgba(139, 61, 255, 0.30);
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-family: inherit; font-size: 10.5px; font-weight: 700;
-      padding: 6px 2px; cursor: pointer; position: relative; transition: color 0.2s;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: inherit; font-size: 9.8px; font-weight: 700; white-space: nowrap;
+      padding: 5px 1px; cursor: pointer; position: relative; transition: color 0.2s;
     }
-    .nav-btn svg { width: 22px; height: 22px; transition: transform 0.2s ease; }
+    .nav-btn svg { width: 20px; height: 20px; transition: transform 0.2s ease; }
     .nav-btn.active { color: #fff; }
     .nav-btn.active svg {
-      transform: translateY(-3px) scale(1.1);
+      transform: translateY(-2px) scale(1.1);
       filter: drop-shadow(0 0 10px var(--fuchsia));
       color: #F7B8FF;
     }
     .nav-btn.active::after {
-      content: ""; position: absolute; bottom: -2px; width: 22px; height: 3px;
+      content: ""; position: absolute; bottom: -2px; width: 18px; height: 3px;
       border-radius: 99px; background: linear-gradient(90deg, var(--fuchsia), var(--cobalt));
       box-shadow: 0 0 10px var(--fuchsia);
+    }
+    .nav-dot {
+      position: absolute; top: 3px; right: calc(50% - 14px);
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--fuchsia); box-shadow: 0 0 8px var(--fuchsia);
+      display: none;
     }
 
     /* Modales */
@@ -607,7 +712,7 @@
       </button>
     </header>
 
-    <!-- Banner PWA discreto (solo aparece cuando se puede instalar) -->
+    <!-- Banner PWA discreto -->
     <div class="pwa-banner" id="pwaInstallBanner">
       <div>
         <strong style="display:block">📲 Instalá la App de NEXO CLUB</strong>
@@ -682,6 +787,20 @@
         </div>
       </div>
 
+      <!-- Acceso destacado a Nexo Match -->
+      <div class="card-3d card-holo" onclick="switchTab('match')" style="cursor:pointer;padding-bottom:18px">
+        <div class="flex-between">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-weight:900;font-size:16px">🔥 Nexo Match en Vivo</span>
+              <span class="badge badge-magenta">NUEVO</span>
+            </div>
+            <div class="small muted" style="margin-top:4px">Conectá con gente que está hoy en la pista. Cada bebida en Barra te suma <strong>+5 créditos</strong>.</div>
+          </div>
+          <button class="btn-3d btn-magenta btn-sm" style="flex-shrink:0">Entrar ›</button>
+        </div>
+      </div>
+
       <!-- Mini Card DJ Sonando -->
       <div class="card-3d tilt-card" onclick="switchTab('dj')" style="cursor:pointer;padding-bottom:18px">
         <div class="flex-between">
@@ -748,7 +867,7 @@
     <section id="view-bar" class="view">
       <div class="section-title">
         <h2>🍸 Barra Sin Fila</h2>
-        <span class="badge badge-magenta">CLICK & COLLECT</span>
+        <span class="badge badge-magenta">+5 CRÉDITOS MATCH</span>
       </div>
 
       <div class="chips-row" id="barCategoryChips">
@@ -762,7 +881,174 @@
       <div class="drinks-grid" id="drinksGrid"></div>
     </section>
 
-    <!-- ==================== VISTA 4: VAQUITAS + MÚSICA DJ ==================== -->
+    <!-- ==================== VISTA 4: NEXO MATCH ==================== -->
+    <section id="view-match" class="view">
+      <div class="section-title">
+        <h2>🔥 Nexo Match</h2>
+        <div class="gap-8" style="flex-wrap:nowrap">
+          <span class="badge badge-green" id="matchActiveCountBadge">0 hoy</span>
+          <span class="badge badge-magenta" id="matchCreditsBadge">⚡ 0 créd.</span>
+        </div>
+      </div>
+
+      <!-- Invitado sin sesión -->
+      <div id="matchGuestBox" class="card-3d card-holo" style="text-align:center;padding:28px 18px 26px">
+        <div style="font-size:44px;margin-bottom:8px">🔥</div>
+        <h2 style="margin:0 0 8px;font-family:'Orbitron',sans-serif;letter-spacing:0.06em">NEXO MATCH</h2>
+        <p class="small muted" style="margin:0 0 18px">
+          Solo con personas que están hoy en el boliche (se reinicia cada mañana). Iniciá sesión, activá tu perfil y sumá <strong>5 créditos con cada bebida</strong> en la barra.
+        </p>
+        <button class="btn-3d btn-magenta btn-block" onclick="openModal('modalAuth')">Ingresar para Participar</button>
+      </div>
+
+      <!-- Contenido para usuario logueado -->
+      <div id="matchAuthBox" style="display:none">
+        <!-- Sub-navegación de Match -->
+        <div class="chips-row" id="matchSubTabs">
+          <button class="chip active" data-mtab="radar" onclick="switchMatchSubTab('radar')">🔥 Radar</button>
+          <button class="chip" data-mtab="matches" onclick="switchMatchSubTab('matches')" id="matchTabMatchesBtn">💘 Mis Matches (0)</button>
+          <button class="chip" data-mtab="profile" onclick="switchMatchSubTab('profile')">👤 Mi Perfil</button>
+        </div>
+
+        <!-- SUB-VISTA A: RADAR (Activación o Tarjetas) -->
+        <div id="match-sub-radar">
+          <!-- A1: Perfil guardado pero oculto hoy -> botón "Aparecer en la Lista" -->
+          <div id="matchReactivateCard" class="card-3d card-holo" style="display:none;text-align:center">
+            <div style="display:flex;align-items:center;justify-content:center;margin-bottom:12px">
+              <div class="photo-thumb" id="reactivateAvatar" style="width:82px;height:82px;border-radius:50%">🔥</div>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:20px;font-weight:900" id="reactivateGreeting">¡Hola!</h3>
+            <p class="small muted" style="margin:0 0 14px">
+              Tu perfil quedó guardado de tu salida anterior. Tocá el botón para entrar a la lista de hoy (se reinicia sola a las 08:00 AM).
+            </p>
+            <div class="field" style="text-align:left">
+              <label>¿Cómo te ubico esta noche? (opcional)</label>
+              <input class="input" id="reactivateClueInput" placeholder="Ej: Remera negra, cerca de la barra principal" maxlength="90" />
+            </div>
+            <button class="btn-3d btn-magenta btn-block" id="btnAppearTonight" onclick="toggleMatchVisibility(true)">
+              🔥 Aparecer en la Lista de Hoy
+            </button>
+            <button class="btn-3d btn-ghost btn-sm mt-10" onclick="switchMatchSubTab('profile')">✏️ Editar foto o datos</button>
+          </div>
+
+          <!-- A2: Activo esta noche -> Stack de perfiles -->
+          <div id="matchActiveRadar" style="display:none">
+            <div class="match-status-bar">
+              <div style="min-width:0">
+                <div style="font-weight:800;font-size:13px;color:#34FFA9">🟢 Visible en la lista de hoy</div>
+                <div class="small muted" style="font-size:11.5px">Cada bebida en barra suma +5 créditos</div>
+              </div>
+              <div class="gap-8" style="flex-wrap:nowrap">
+                <button class="btn-3d btn-ghost btn-sm" style="padding:7px 10px" onclick="loadMatchState(true)" title="Refrescar">↻</button>
+                <button class="btn-3d btn-ghost btn-sm" style="padding:7px 10px" onclick="toggleMatchVisibility(false)">Ocultarme</button>
+              </div>
+            </div>
+
+            <!-- Aviso si tiene 0 créditos -->
+            <div id="matchNoCreditsBanner" class="live-alert" style="display:none;justify-content:space-between">
+              <span>🍸 Sin créditos para dar Like. ¡Cada bebida suma +5!</span>
+              <button class="btn-3d btn-magenta btn-sm" style="flex-shrink:0" onclick="switchTab('bar')">Ir a Barra</button>
+            </div>
+
+            <!-- Contenedor de la tarjeta actual -->
+            <div id="matchCardContainer"></div>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA B: MIS MATCHES DE HOY -->
+        <div id="match-sub-matches" style="display:none">
+          <div id="matchMatchesList"></div>
+        </div>
+
+        <!-- SUB-VISTA C: CREAR / EDITAR PERFIL DE MATCH -->
+        <div id="match-sub-profile" style="display:none">
+          <div class="card-3d card-holo">
+            <strong style="font-size:17px;display:block;margin-bottom:4px" id="matchProfileFormTitle">Armá tu Perfil Nexo Match</strong>
+            <div class="small muted" style="margin-bottom:14px">
+              Tu perfil se guarda para próximas salidas, pero cada noche arrancás oculto hasta tocar <strong>"Aparecer en la Lista"</strong>.
+            </div>
+
+            <!-- Foto / Selfie comprimida -->
+            <div class="photo-picker">
+              <div class="photo-thumb" id="matchPhotoPreview">🤳</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:800;font-size:13.5px">Tu foto o selfie (se comprime sola)</div>
+                <div class="small muted" id="matchPhotoStatus" style="font-size:11.5px;margin:2px 0 8px">Opcional, pero multiplica tus matches</div>
+                <div class="gap-8">
+                  <label class="btn-3d btn-violet btn-sm" style="cursor:pointer">
+                    📷 Elegir / Sacar Foto
+                    <input type="file" id="matchPhotoFile" accept="image/*" style="display:none" onchange="handleMatchPhotoSelect(event)" />
+                  </label>
+                  <button type="button" class="btn-3d btn-ghost btn-sm" id="btnClearPhoto" style="display:none" onclick="clearMatchPhoto()">Quitar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-2col">
+              <div class="field">
+                <label>Nombre o Apodo *</label>
+                <input class="input" id="mApodo" placeholder="Ej: Nico" maxlength="30" />
+              </div>
+              <div class="field">
+                <label>Edad (+18) *</label>
+                <input class="input" id="mEdad" type="number" min="18" max="99" placeholder="Ej: 24" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>¿Dónde vivís? *</label>
+              <input class="input" id="mLocalidad" placeholder="Ej: Gral. Güemes, Campo Santo, Salta..." maxlength="40" />
+            </div>
+
+            <div class="form-2col">
+              <div class="field">
+                <label>Soy *</label>
+                <select class="input" id="mGenero">
+                  <option value="">Elegir...</option>
+                  <option value="HOMBRE">Hombre</option>
+                  <option value="MUJER">Mujer</option>
+                  <option value="OTRO">Otro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Quiero ver *</label>
+                <select class="input" id="mPrefiere">
+                  <option value="">Elegir...</option>
+                  <option value="MUJERES">Mujeres</option>
+                  <option value="HOMBRES">Hombres</option>
+                  <option value="AMBOS">Ambos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>¿Cómo te ubico hoy en el boliche?</label>
+              <input class="input" id="mClue" placeholder="Ej: Remera blanca, lado derecho de la cabina" maxlength="90" />
+            </div>
+
+            <div style="padding:12px;border-radius:14px;background:rgba(16,245,160,0.08);border:1px solid rgba(16,245,160,0.32);margin-bottom:14px">
+              <div style="font-weight:800;font-size:12.5px;color:#34FFA9;margin-bottom:8px">🔒 Contacto privado (solo se revela si hacen Match)</div>
+              <div class="form-2col">
+                <div class="field" style="margin-bottom:0">
+                  <label>Instagram</label>
+                  <input class="input" id="mInstagram" placeholder="@tu_usuario" maxlength="35" />
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>WhatsApp</label>
+                  <input class="input" id="mWhatsapp" type="tel" placeholder="3875123456" maxlength="20" />
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-3d btn-magenta btn-block" id="btnSaveMatchProfile" onclick="saveMatchProfile()">
+              🔥 Guardar y Aparecer en la Lista
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 5: VAQUITAS + MÚSICA DJ ==================== -->
     <section id="view-vaquitas" class="view">
       <div class="section-title">
         <h2>🥂 Vaquitas y Mesas VIP</h2>
@@ -828,7 +1114,7 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 5: MI PASE QR Y BILLETERA ==================== -->
+    <!-- ==================== VISTA 6: MI PASE QR Y BILLETERA ==================== -->
     <section id="view-pass" class="view">
       <div id="passGuestBox" class="card-3d card-holo" style="text-align:center;padding:28px 18px 26px">
         <div class="nexo-logo-badge" style="width:76px;height:76px;border-radius:20px;margin:0 auto 14px">
@@ -887,12 +1173,12 @@
   <div class="cart-fab" id="cartFab" onclick="openCartModal()">
     <div>
       <div style="font-weight:900;font-size:15px" id="cartFabCount">0 productos</div>
-      <div style="font-size:12px;opacity:0.9">Retirá por barra express con QR</div>
+      <div style="font-size:12px;opacity:0.9">Retirá por barra + sumá créditos Match</div>
     </div>
     <div style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:17px" id="cartFabTotal">$0 ›</div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Bottom Navigation (6 pestañas) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="live" onclick="switchTab('live')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
@@ -906,6 +1192,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 22h8M12 11v11M19 3H5l7 8Z"/></svg>
       Barra
     </button>
+    <button class="nav-btn" data-tab="match" onclick="switchTab('match')">
+      <span class="nav-dot" id="matchNavDot"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.35-9.33-8.36C.8 9.42 2.2 5.5 5.8 4.4c2.1-.64 4.4.12 5.7 1.85L12 6.9l.5-.65c1.3-1.73 3.6-2.49 5.7-1.85 3.6 1.1 5 5.02 3.13 8.24C19 16.65 12 21 12 21Z"/></svg>
+      Match
+    </button>
     <button class="nav-btn" data-tab="dj" onclick="switchTab('dj')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       DJ
@@ -917,6 +1208,26 @@
   </nav>
 
   <!-- ==================== MODALES ==================== -->
+
+  <!-- Modal ¡HICIERON MATCH! -->
+  <div class="modal-backdrop" id="modalItsAMatch">
+    <div class="modal-sheet card-holo" style="text-align:center;border-color:rgba(240,50,230,0.75)">
+      <div style="font-size:44px;line-height:1;margin-bottom:6px">🔥💘⚡</div>
+      <div style="font-family:'Orbitron',sans-serif;font-weight:900;font-size:22px;letter-spacing:0.08em;background:linear-gradient(90deg,#FF66F4,#FFFFFF,#60EFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+        ¡ES UN MATCH!
+      </div>
+      <div class="small muted" style="margin:6px 0 14px" id="matchModalSubtitle">Ambos se dieron Me Gusta esta noche en NEXO CLUB</div>
+
+      <div id="matchModalAvatarWrap" style="display:flex;justify-content:center;margin-bottom:12px"></div>
+      <div style="font-size:21px;font-weight:900" id="matchModalName">--</div>
+      <div class="small" style="color:var(--ice);font-weight:700" id="matchModalLoc">--</div>
+      <div class="match-clue" id="matchModalClue" style="display:none;text-align:left;margin-bottom:14px"></div>
+
+      <div id="matchModalButtons" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"></div>
+
+      <button class="btn-3d btn-ghost btn-block mt-10" onclick="closeModal('modalItsAMatch')">Seguir viendo perfiles</button>
+    </div>
+  </div>
 
   <!-- Modal Auth (Login / Registro) -->
   <div class="modal-backdrop" id="modalAuth">
@@ -990,7 +1301,10 @@
       </div>
       <div id="cartItemsContainer"></div>
       <div class="flex-between mt-14" style="padding:12px 0;border-top:1px solid var(--border)">
-        <span class="muted">Total a pagar</span>
+        <div>
+          <span class="muted">Total a pagar</span>
+          <div class="small" style="color:#F9A8F6;font-weight:700" id="cartMatchBonusHint">🔥 +0 créditos Nexo Match</div>
+        </div>
         <strong style="font-size:22px;font-family:'Space Grotesk',sans-serif" id="cartModalTotal">$0</strong>
       </div>
       <button class="btn-3d btn-magenta btn-block" id="btnCheckoutBar" onclick="checkoutBarOrder()">⚡ Pagar y Generar QR Express</button>
@@ -1065,7 +1379,7 @@
     </div>
   </div>
 
-  <!-- Modal Visor de QR Dinámico (Alto Contraste + 0ms con caché) -->
+  <!-- Modal Visor de QR Dinámico -->
   <div class="modal-backdrop" id="modalQR">
     <div class="modal-sheet card-holo" style="border-color:rgba(240,50,230,0.55)">
       <div class="modal-head">
@@ -1090,14 +1404,19 @@
     // =========================================================================
     // CONFIGURACIÓN: URL /exec DE GOOGLE APPS SCRIPT
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxd1v2m1KQg0gTa5Ruysbhe5Ot2ZfVlTysXeIGhZwAFG68OO3FHylyrW6o5PdCn7e4Hpg/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwcTJSvt6tMj9v3DT-gy-GxlELQF93P6mqK_ZWZVJ02ju3u767sxg_TZdxu9080OT4FpQ/exec';
 
     const state = {
       token: localStorage.getItem('nc_token') || '',
       user: JSON.parse(localStorage.getItem('nc_user') || 'null'),
       publicData: JSON.parse(localStorage.getItem('nc_cache_public') || 'null'),
       profile: JSON.parse(localStorage.getItem('nc_cache_profile') || 'null'),
-      qrMemory: {}, // Caché local de QRs frescos para apertura en 0ms
+      matchData: JSON.parse(localStorage.getItem('nc_cache_match') || 'null'),
+      matchSubTab: 'radar',
+      matchPhotoDraft: null, // Base64 comprimida pendiente de guardar
+      matchPhotoCleared: false,
+      matchSwiping: false,
+      qrMemory: {},
       barCategory: 'ALL',
       cart: [],
       selectedTicketLote: null,
@@ -1109,7 +1428,7 @@
     };
 
     // =========================================================================
-    // PWA: REGISTRO DE SERVICE WORKER + INSTALACIÓN SIN TAPAR EL HEADER
+    // PWA: SERVICE WORKER + INSTALACIÓN
     // =========================================================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1164,6 +1483,12 @@
       return fallback || '';
     }
 
+    function safePhotoSrc(str) {
+      const s = String(str || '').trim();
+      if (/^data:image\/(jpeg|jpg|webp|png);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+      return '';
+    }
+
     function fmtMoney(n) {
       return '$' + Number(n || 0).toLocaleString('es-AR');
     }
@@ -1178,7 +1503,7 @@
       el.textContent = msg;
       el.className = 'toast show ' + type;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
     }
 
     function storeQrInMemory(tipo, id, qrObj) {
@@ -1197,17 +1522,13 @@
       const elapsedSec = Math.floor((Date.now() - item.savedAt) / 1000);
       const remaining = item.expiresInSec - elapsedSec;
       if (remaining > 3) {
-        return {
-          qrPayload: item.qrPayload,
-          expiresInSec: remaining,
-          windowSec: item.windowSec
-        };
+        return { qrPayload: item.qrPayload, expiresInSec: remaining, windowSec: item.windowSec };
       }
       return null;
     }
 
     // =========================================================================
-    // CLIENTE API (CORS-FRIENDLY PARA APPS SCRIPT)
+    // CLIENTE API
     // =========================================================================
     async function apiCall(action, data = {}) {
       if (!API_URL || API_URL.includes('PEGAR_AQUI')) {
@@ -1230,20 +1551,20 @@
     }
 
     // =========================================================================
-    // ARRANQUE INSTANTÁNEO (STALE-WHILE-REVALIDATE + PARALELISMO)
+    // ARRANQUE INSTANTÁNEO
     // =========================================================================
     document.addEventListener('DOMContentLoaded', async () => {
       initTiltEffect();
       updateTopWalletUI();
 
-      // 1. Pintar caché local al instante (0 ms de pantalla vacía)
-      if (state.publicData) {
-        renderAllPublic(state.publicData);
-      }
+      if (state.publicData) renderAllPublic(state.publicData);
       if (state.token && state.profile) {
         indexProfileQrs(state.profile);
         renderProfileUI();
         renderMyVaquitas(state.profile.vaquitas || []);
+      }
+      if (state.token && state.matchData) {
+        renderMatchUI();
       }
 
       if (!API_URL || API_URL.includes('PEGAR_AQUI')) {
@@ -1260,12 +1581,10 @@
         document.getElementById('rrppBanner').style.display = 'flex';
       }
 
-      // 2. Traer datos frescos en PARALELO
       const jobs = [loadPublicData(!!state.publicData)];
       if (state.token) jobs.push(loadProfile(false));
       await Promise.all(jobs);
 
-      // 3. Verificar retorno de Mercado Pago
       const mpStatus = params.get('mp_status');
       const paymentId = params.get('payment_id') || params.get('collection_id');
       if (mpStatus === 'success' && paymentId && state.token) {
@@ -1285,11 +1604,8 @@
         }
       }
 
-      // 4. Link compartido de Vaquita
       const vaqId = params.get('vaquita');
-      if (vaqId) {
-        openVaquitaDetail(vaqId.trim());
-      }
+      if (vaqId) openVaquitaDetail(vaqId.trim());
 
       setInterval(() => loadPublicData(true), 45000);
     });
@@ -1332,7 +1648,11 @@
       });
 
       if ((tab === 'pass' || tab === 'vaquitas') && state.token) {
-        loadProfile(false); // refresca en background sin bloquear la vista
+        loadProfile(false);
+      }
+      if (tab === 'match') {
+        renderMatchUI();
+        if (state.token) loadMatchState(false);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1351,7 +1671,7 @@
     }
 
     // =========================================================================
-    // CARGA DE DATOS PÚBLICOS Y RENDERIZADO
+    // DATOS PÚBLICOS
     // =========================================================================
     function renderAllPublic(data) {
       renderLiveState(data.estadoVivo);
@@ -1548,7 +1868,475 @@
     }
 
     // =========================================================================
-    // AUTENTICACIÓN Y PERFIL
+    // NEXO MATCH: COMPRESIÓN DE FOTO, PERFIL, RADAR, SWIPE Y MATCHES
+    // =========================================================================
+    async function loadMatchState(showFeedback = false) {
+      if (!state.token) { renderMatchUI(); return; }
+      try {
+        const data = await apiCall('match_get_state');
+        state.matchData = data;
+        try { localStorage.setItem('nc_cache_match', JSON.stringify(data)); } catch (e) {}
+        renderMatchUI();
+        if (showFeedback) showToast('Radar actualizado.', 'ok');
+      } catch (err) {
+        if (showFeedback) showToast(err.message, 'err');
+      }
+    }
+
+    function switchMatchSubTab(subTab) {
+      haptic(10);
+      state.matchSubTab = subTab;
+      document.querySelectorAll('#matchSubTabs .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.mtab === subTab);
+      });
+      document.getElementById('match-sub-radar').style.display = subTab === 'radar' ? 'block' : 'none';
+      document.getElementById('match-sub-matches').style.display = subTab === 'matches' ? 'block' : 'none';
+      document.getElementById('match-sub-profile').style.display = subTab === 'profile' ? 'block' : 'none';
+      if (subTab === 'profile') populateMatchProfileForm();
+    }
+
+    function renderMatchUI() {
+      const guestBox = document.getElementById('matchGuestBox');
+      const authBox = document.getElementById('matchAuthBox');
+      if (!state.token) {
+        guestBox.style.display = 'block';
+        authBox.style.display = 'none';
+        return;
+      }
+      guestBox.style.display = 'none';
+      authBox.style.display = 'block';
+
+      const md = state.matchData;
+      if (!md) {
+        document.getElementById('match-sub-radar').style.display = 'block';
+        document.getElementById('matchActiveRadar').style.display = 'block';
+        document.getElementById('matchReactivateCard').style.display = 'none';
+        document.getElementById('matchCardContainer').innerHTML = '<div class="skeleton" style="height:360px"></div>';
+        return;
+      }
+
+      const credits = Number(md.credits || 0);
+      const matches = md.matches || [];
+      document.getElementById('matchActiveCountBadge').textContent = `${Number(md.activeCount || 0)} hoy`;
+      document.getElementById('matchCreditsBadge').textContent = `⚡ ${credits} créd.`;
+      document.getElementById('matchTabMatchesBtn').textContent = `💘 Mis Matches (${matches.length})`;
+      document.getElementById('matchNavDot').style.display = matches.length > 0 ? 'block' : 'none';
+
+      // Si aún no tiene perfil creado, llevarlo directo al formulario de alta
+      if (!md.hasProfile && state.matchSubTab === 'radar') {
+        switchMatchSubTab('profile');
+      } else {
+        document.querySelectorAll('#matchSubTabs .chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.mtab === state.matchSubTab);
+        });
+        document.getElementById('match-sub-radar').style.display = state.matchSubTab === 'radar' ? 'block' : 'none';
+        document.getElementById('match-sub-matches').style.display = state.matchSubTab === 'matches' ? 'block' : 'none';
+        document.getElementById('match-sub-profile').style.display = state.matchSubTab === 'profile' ? 'block' : 'none';
+      }
+
+      // Render sub-vista Radar
+      if (md.hasProfile && !md.isVisibleTonight) {
+        document.getElementById('matchReactivateCard').style.display = 'block';
+        document.getElementById('matchActiveRadar').style.display = 'none';
+
+        const p = md.profile || {};
+        document.getElementById('reactivateGreeting').textContent = `¡Hola, ${p.apodo || 'Crack'}!`;
+        const clueEl = document.getElementById('reactivateClueInput');
+        if (document.activeElement !== clueEl) clueEl.value = p.comoUbicarme || '';
+        const av = document.getElementById('reactivateAvatar');
+        const photo = safePhotoSrc(p.fotoBase64);
+        av.innerHTML = photo ? `<img src="${photo}" alt="Mi foto" />` : esc((p.apodo || 'N').charAt(0).toUpperCase());
+      } else if (md.isVisibleTonight) {
+        document.getElementById('matchReactivateCard').style.display = 'none';
+        document.getElementById('matchActiveRadar').style.display = 'block';
+        document.getElementById('matchNoCreditsBanner').style.display = credits <= 0 ? 'flex' : 'none';
+        renderCurrentMatchCard();
+      }
+
+      // Render sub-vista Mis Matches
+      renderMatchMatchesList(matches);
+    }
+
+    function renderCurrentMatchCard() {
+      const box = document.getElementById('matchCardContainer');
+      const md = state.matchData || {};
+      const list = md.suggestions || [];
+      const credits = Number(md.credits || 0);
+
+      if (!list.length) {
+        box.innerHTML = `
+          <div class="card-3d" style="text-align:center;padding:30px 18px">
+            <div style="font-size:40px;margin-bottom:8px">🪩</div>
+            <strong style="font-size:17px">¡Ya viste a todos por ahora!</strong>
+            <div class="small muted mt-10">A medida que más gente toque "Aparecer en la Lista" esta noche, van a ir apareciendo acá.</div>
+            <div class="gap-8 mt-14" style="justify-content:center">
+              <button class="btn-3d btn-violet btn-sm" onclick="loadMatchState(true)">↻ Buscar nuevos perfiles</button>
+              <button class="btn-3d btn-magenta btn-sm" onclick="switchTab('bar')">🍸 Ir a Barra (+5 créd.)</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const u = list[0];
+      const photo = safePhotoSrc(u.fotoBase64);
+      const initial = esc((u.apodo || '?').charAt(0).toUpperCase());
+
+      box.innerHTML = `
+        <div class="match-card-stage">
+          <div class="match-profile-card" id="activeSwipeCard">
+            <div class="swipe-stamp like" id="stampLike">ME GUSTA</div>
+            <div class="swipe-stamp pass" id="stampPass">PASAR</div>
+            <div class="match-photo-box">
+              ${photo ? `<img src="${photo}" alt="${esc(u.apodo)}" draggable="false" />` : `<div class="match-avatar-fallback">${initial}</div>`}
+              <div class="match-photo-gradient"></div>
+              <div class="match-card-info">
+                <div class="match-name">${esc(u.apodo)}, ${Number(u.edad)}</div>
+                <div class="match-loc">📍 ${esc(u.localidad)}</div>
+                ${u.comoUbicarme ? `<div class="match-clue">💬 ${esc(u.comoUbicarme)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="match-actions-row">
+            <button class="btn-3d btn-ghost" id="btnSwipePass" onclick="triggerSwipe('PASS')">✕ Pasar</button>
+            <button class="btn-3d btn-magenta" id="btnSwipeLike" onclick="triggerSwipe('LIKE')">
+              ${credits > 0 ? '🔥 Me Gusta (-1)' : '🍸 Sumar Créditos'}
+            </button>
+          </div>
+          <div class="small muted" style="text-align:center;margin-top:6px">
+            Deslizá la tarjeta o tocá los botones · Quedan ${list.length} en radar
+          </div>
+        </div>
+      `;
+
+      bindSwipeGestures(document.getElementById('activeSwipeCard'));
+    }
+
+    function bindSwipeGestures(card) {
+      if (!card) return;
+      let startX = 0, currentX = 0, dragging = false;
+      const likeStamp = document.getElementById('stampLike');
+      const passStamp = document.getElementById('stampPass');
+
+      card.addEventListener('pointerdown', (e) => {
+        if (state.matchSwiping) return;
+        dragging = true;
+        startX = e.clientX;
+        currentX = 0;
+        card.style.transition = 'none';
+        card.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        const rot = currentX * 0.05;
+        card.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+        if (likeStamp) likeStamp.style.opacity = currentX > 25 ? Math.min(1, currentX / 90) : 0;
+        if (passStamp) passStamp.style.opacity = currentX < -25 ? Math.min(1, -currentX / 90) : 0;
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+        if (currentX > 90) {
+          triggerSwipe('LIKE');
+        } else if (currentX < -90) {
+          triggerSwipe('PASS');
+        } else {
+          card.style.transform = '';
+          if (likeStamp) likeStamp.style.opacity = 0;
+          if (passStamp) passStamp.style.opacity = 0;
+        }
+      };
+
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+    }
+
+    async function triggerSwipe(tipo) {
+      if (state.matchSwiping || !state.matchData) return;
+      const list = state.matchData.suggestions || [];
+      if (!list.length) return;
+
+      if (tipo === 'LIKE' && Number(state.matchData.credits || 0) < 1) {
+        showToast('Sin créditos: comprá una bebida en la Barra para sumar +5 créditos.', 'err');
+        switchTab('bar');
+        return;
+      }
+
+      const target = list[0];
+      state.matchSwiping = true;
+      haptic(tipo === 'LIKE' ? 30 : 12);
+
+      // Animación inmediata de salida de tarjeta
+      const card = document.getElementById('activeSwipeCard');
+      if (card) {
+        card.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+        card.style.transform = `translateX(${tipo === 'LIKE' ? 360 : -360}px) rotate(${tipo === 'LIKE' ? 18 : -18}deg)`;
+        card.style.opacity = '0';
+      }
+
+      const btnL = document.getElementById('btnSwipeLike');
+      const btnP = document.getElementById('btnSwipePass');
+      if (btnL) btnL.disabled = true;
+      if (btnP) btnP.disabled = true;
+
+      try {
+        const res = await apiCall('match_swipe', { targetUserId: target.userId, tipo });
+        state.matchData.suggestions.shift();
+        state.matchData.credits = Number(res.creditsLeft);
+
+        if (res.matched && res.matchedUser) {
+          state.matchData.matches = [res.matchedUser, ...(state.matchData.matches || [])];
+          openMatchCelebrationModal(res.matchedUser);
+        } else if (tipo === 'LIKE') {
+          showToast(`Like enviado a ${target.apodo} 🔥`, 'ok');
+        }
+
+        try { localStorage.setItem('nc_cache_match', JSON.stringify(state.matchData)); } catch (e) {}
+        renderMatchUI();
+      } catch (err) {
+        showToast(err.message, 'err');
+        if (card) { card.style.transform = ''; card.style.opacity = '1'; }
+      } finally {
+        state.matchSwiping = false;
+      }
+    }
+
+    function openMatchCelebrationModal(m) {
+      haptic(60);
+      const photo = safePhotoSrc(m.fotoBase64);
+      const initial = esc((m.apodo || 'N').charAt(0).toUpperCase());
+      document.getElementById('matchModalAvatarWrap').innerHTML = `
+        <div class="photo-thumb" style="width:104px;height:104px;border-radius:50%;border:2px solid var(--fuchsia);box-shadow:0 0 28px rgba(240,50,230,0.65);font-size:38px;font-weight:900">
+          ${photo ? `<img src="${photo}" alt="${esc(m.apodo)}" />` : initial}
+        </div>
+      `;
+      document.getElementById('matchModalName').textContent = `${m.apodo}, ${Number(m.edad)}`;
+      document.getElementById('matchModalLoc').textContent = `📍 ${m.localidad}`;
+
+      const clueBox = document.getElementById('matchModalClue');
+      if (m.comoUbicarme) {
+        clueBox.textContent = '💬 ' + m.comoUbicarme;
+        clueBox.style.display = 'block';
+      } else {
+        clueBox.style.display = 'none';
+      }
+
+      const ig = String(m.instagram || '').replace(/[^a-zA-Z0-9._]/g, '');
+      const wa = String(m.whatsapp || '').replace(/\D/g, '');
+      const waMsg = encodeURIComponent(`¡Hola ${m.apodo}! Hicimos Match en NEXO CLUB 🔥 ¿Por dónde andás?`);
+
+      let btnsHtml = '';
+      if (wa) {
+        btnsHtml += `<a class="btn-3d btn-green btn-block" href="https://wa.me/${esc(wa)}?text=${waMsg}" target="_blank" rel="noopener">📲 Escribirle por WhatsApp</a>`;
+      }
+      if (ig) {
+        btnsHtml += `<a class="btn-3d btn-magenta btn-block" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">📸 Abrir Instagram (@${esc(ig)})</a>`;
+      }
+      document.getElementById('matchModalButtons').innerHTML = btnsHtml;
+      openModal('modalItsAMatch');
+    }
+
+    function renderMatchMatchesList(matches = []) {
+      const box = document.getElementById('matchMatchesList');
+      if (!matches.length) {
+        box.innerHTML = `
+          <div class="card-3d" style="text-align:center;padding:26px 18px">
+            <div style="font-size:36px;margin-bottom:6px">💘</div>
+            <strong>Todavía no tenés matches hoy</strong>
+            <div class="small muted mt-10">Cuando alguien a quien le diste Me Gusta también te dé Like, va a aparecer acá con su Instagram y WhatsApp.</div>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = matches.map(m => {
+        const photo = safePhotoSrc(m.fotoBase64);
+        const initial = esc((m.apodo || 'N').charAt(0).toUpperCase());
+        const ig = String(m.instagram || '').replace(/[^a-zA-Z0-9._]/g, '');
+        const wa = String(m.whatsapp || '').replace(/\D/g, '');
+        const waMsg = encodeURIComponent(`¡Hola ${m.apodo}! Hicimos Match en NEXO CLUB 🔥 ¿Por dónde andás?`);
+        return `
+          <div class="match-item-card">
+            <div class="match-item-head">
+              <div class="match-item-avatar">
+                ${photo ? `<img src="${photo}" alt="${esc(m.apodo)}" />` : initial}
+              </div>
+              <div style="min-width:0;flex:1">
+                <div style="font-weight:900;font-size:16px">${esc(m.apodo)}, ${Number(m.edad)}</div>
+                <div class="small" style="color:var(--ice);font-weight:600">📍 ${esc(m.localidad)}</div>
+                ${m.comoUbicarme ? `<div class="small muted" style="margin-top:2px">💬 ${esc(m.comoUbicarme)}</div>` : ''}
+              </div>
+            </div>
+            <div class="gap-8 mt-10">
+              ${wa ? `<a class="btn-3d btn-green btn-sm" style="flex:1" href="https://wa.me/${esc(wa)}?text=${waMsg}" target="_blank" rel="noopener">📲 WhatsApp</a>` : ''}
+              ${ig ? `<a class="btn-3d btn-magenta btn-sm" style="flex:1" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">📸 @${esc(ig)}</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateMatchProfileForm() {
+      const p = (state.matchData && state.matchData.profile) ? state.matchData.profile : null;
+      document.getElementById('matchProfileFormTitle').textContent = p ? 'Editar mi Perfil Nexo Match' : 'Armá tu Perfil Nexo Match';
+      document.getElementById('mApodo').value = p ? p.apodo : (state.user ? state.user.nombre.split(' ')[0] : '');
+      document.getElementById('mEdad').value = p && p.edad ? p.edad : '';
+      document.getElementById('mLocalidad').value = p ? p.localidad : '';
+      document.getElementById('mGenero').value = p ? p.genero : '';
+      document.getElementById('mPrefiere').value = p ? p.prefiere : '';
+      document.getElementById('mClue').value = p ? p.comoUbicarme : '';
+      document.getElementById('mInstagram').value = p && p.instagram ? '@' + p.instagram : '';
+      document.getElementById('mWhatsapp').value = p ? p.whatsapp : '';
+
+      state.matchPhotoDraft = null;
+      state.matchPhotoCleared = false;
+      const photo = p ? safePhotoSrc(p.fotoBase64) : '';
+      const prev = document.getElementById('matchPhotoPreview');
+      if (photo) {
+        prev.innerHTML = `<img src="${photo}" alt="Selfie" />`;
+        document.getElementById('matchPhotoStatus').textContent = 'Foto cargada (podés cambiarla cuando quieras)';
+        document.getElementById('btnClearPhoto').style.display = 'inline-flex';
+      } else {
+        prev.innerHTML = '🤳';
+        document.getElementById('matchPhotoStatus').textContent = 'Opcional, pero multiplica tus matches';
+        document.getElementById('btnClearPhoto').style.display = 'none';
+      }
+    }
+
+    // Compresor inteligente de selfie (recorte cuadrado 360px + calidad adaptativa < 42KB)
+    function handleMatchPhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      document.getElementById('matchPhotoStatus').textContent = 'Comprimiendo foto...';
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 360;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          // Recorte cuadrado centrado (aspect-fill)
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+          let quality = 0.74;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          while (dataUrl.length > 42000 && quality > 0.30) {
+            quality -= 0.08;
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+
+          if (dataUrl.length > 44000) {
+            // Fallback a 280px si la foto tiene muchísimo ruido visual
+            canvas.width = 280;
+            canvas.height = 280;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 280, 280);
+            dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          }
+
+          state.matchPhotoDraft = dataUrl;
+          state.matchPhotoCleared = false;
+          document.getElementById('matchPhotoPreview').innerHTML = `<img src="${dataUrl}" alt="Selfie" />`;
+          document.getElementById('matchPhotoStatus').textContent = `Foto lista y optimizada (${Math.round(dataUrl.length / 1024)} KB)`;
+          document.getElementById('btnClearPhoto').style.display = 'inline-flex';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearMatchPhoto() {
+      state.matchPhotoDraft = '';
+      state.matchPhotoCleared = true;
+      document.getElementById('matchPhotoFile').value = '';
+      document.getElementById('matchPhotoPreview').innerHTML = '🤳';
+      document.getElementById('matchPhotoStatus').textContent = 'Foto quitada (guardá para aplicar)';
+      document.getElementById('btnClearPhoto').style.display = 'none';
+    }
+
+    async function saveMatchProfile() {
+      const btn = document.getElementById('btnSaveMatchProfile');
+      const payload = {
+        apodo: document.getElementById('mApodo').value.trim(),
+        edad: Number(document.getElementById('mEdad').value || 0),
+        localidad: document.getElementById('mLocalidad').value.trim(),
+        genero: document.getElementById('mGenero').value,
+        prefiere: document.getElementById('mPrefiere').value,
+        comoUbicarme: document.getElementById('mClue').value.trim(),
+        instagram: document.getElementById('mInstagram').value.trim(),
+        whatsapp: document.getElementById('mWhatsapp').value.trim(),
+        activateTonight: true
+      };
+      if (state.matchPhotoDraft !== null) payload.fotoBase64 = state.matchPhotoDraft;
+      if (state.matchPhotoCleared) payload.clearPhoto = true;
+
+      btn.disabled = true;
+      btn.textContent = 'Guardando perfil...';
+      try {
+        const res = await apiCall('match_save_profile', payload);
+        state.matchData = res;
+        state.matchPhotoDraft = null;
+        state.matchPhotoCleared = false;
+        try { localStorage.setItem('nc_cache_match', JSON.stringify(res)); } catch (e) {}
+        haptic(30);
+        showToast(
+          res.bonusGranted > 0
+            ? `¡Ya estás en la lista de hoy! Te regalamos +${res.bonusGranted} créditos 🔥`
+            : 'Perfil actualizado y activo esta noche.',
+          'ok'
+        );
+        switchMatchSubTab('radar');
+        renderMatchUI();
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔥 Guardar y Aparecer en la Lista';
+      }
+    }
+
+    async function toggleMatchVisibility(visible) {
+      const btn = document.getElementById('btnAppearTonight');
+      if (visible && btn) { btn.disabled = true; btn.textContent = 'Activando...'; }
+      try {
+        const payload = { visible };
+        if (visible) {
+          payload.comoUbicarme = document.getElementById('reactivateClueInput').value.trim();
+        }
+        const res = await apiCall('match_toggle_visibility', payload);
+        state.matchData = res;
+        try { localStorage.setItem('nc_cache_match', JSON.stringify(res)); } catch (e) {}
+        haptic(25);
+        if (visible) {
+          showToast(
+            res.bonusGranted > 0
+              ? `¡Apareciste en la lista! +${res.bonusGranted} créditos de bienvenida 🔥`
+              : '¡Ya estás visible en la lista de hoy!',
+            'ok'
+          );
+        } else {
+          showToast('Te ocultaste de la lista. Podés volver cuando quieras.');
+        }
+        renderMatchUI();
+      } catch (err) {
+        showToast(err.message, 'err');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔥 Aparecer en la Lista de Hoy'; }
+      }
+    }
+
+    // =========================================================================
+    // AUTENTICACIÓN Y PERFIL PRINCIPAL
     // =========================================================================
     function setAuthMode(mode) {
       state.authMode = mode;
@@ -1582,7 +2370,7 @@
         updateTopWalletUI();
         closeModal('modalAuth');
         showToast(`¡Bienvenido a Nexo, ${res.user.nombre}!`, 'ok');
-        await loadProfile(false);
+        await Promise.all([loadProfile(false), loadMatchState(false)]);
       } catch (err) {
         showToast(err.message, 'err');
       } finally {
@@ -1595,12 +2383,15 @@
       state.token = '';
       state.user = null;
       state.profile = null;
+      state.matchData = null;
       state.qrMemory = {};
       localStorage.removeItem('nc_token');
       localStorage.removeItem('nc_user');
       localStorage.removeItem('nc_cache_profile');
+      localStorage.removeItem('nc_cache_match');
       updateTopWalletUI();
       renderProfileUI();
+      renderMatchUI();
     }
 
     function logout() {
@@ -1611,11 +2402,7 @@
 
     function updateTopWalletUI() {
       const txt = document.getElementById('topWalletText');
-      if (state.user) {
-        txt.textContent = fmtMoney(state.user.saldo || 0);
-      } else {
-        txt.textContent = 'Ingresar';
-      }
+      txt.textContent = state.user ? fmtMoney(state.user.saldo || 0) : 'Ingresar';
     }
 
     function indexProfileQrs(prof) {
@@ -1820,7 +2607,7 @@
     }
 
     // =========================================================================
-    // BARRA EXPRESS (CARRITO Y CHECKOUT EN 1 SOLO VIAJE)
+    // BARRA EXPRESS (CARRITO CORREGIDO + CRÉDITOS MATCH AUTOMÁTICOS)
     // =========================================================================
     function addToCart(productoId) {
       haptic(15);
@@ -1873,10 +2660,13 @@
       openModal('modalCart');
     }
 
- function renderCartModal() {
+    function renderCartModal() {
       const box = document.getElementById('cartItemsContainer');
       const total = state.cart.reduce((a, c) => a + c.qty * c.precioActual, 0);
+      const totalDrinks = state.cart.reduce((a, c) => a + c.qty, 0);
       document.getElementById('cartModalTotal').textContent = fmtMoney(total);
+      document.getElementById('cartMatchBonusHint').textContent = `🔥 Sumás +${totalDrinks * 5} créditos en Nexo Match`;
+
       box.innerHTML = state.cart.map(c => `
         <div class="card-3d" style="padding:12px 12px 14px;margin-bottom:10px">
           <div class="flex-between" style="align-items:center">
@@ -1894,6 +2684,7 @@
         </div>
       `).join('');
     }
+
     async function checkoutBarOrder() {
       if (!state.cart.length) return;
       const btn = document.getElementById('btnCheckoutBar');
@@ -1903,21 +2694,29 @@
         const items = state.cart.map(c => ({ productoId: c.productoId, qty: c.qty, nota: c.nota }));
         const res = await apiCall('create_bar_order_wallet', { items });
 
-        // Actualización inmediata en memoria + QR en 0ms sin esperar recarga extra
         if (res.qr) storeQrInMemory('BAR', res.pedidoId, res.qr);
         if (typeof res.nuevoSaldo === 'number' && state.user) {
           state.user.saldo = res.nuevoSaldo;
           localStorage.setItem('nc_user', JSON.stringify(state.user));
           updateTopWalletUI();
         }
+        const earned = Number(res.matchCreditsEarned || 0);
+        if (earned > 0 && state.matchData) {
+          state.matchData.credits = Number(state.matchData.credits || 0) + earned;
+        }
+
         state.cart = [];
         updateCartFab();
         renderBarCatalog();
         closeModal('modalCart');
         haptic(40);
-        showToast('¡Pedido pagado! Mostrá este QR en barra express.', 'ok');
+        showToast(
+          earned > 0
+            ? `¡Pedido pagado! Ganaste +${earned} créditos en Nexo Match 🔥`
+            : '¡Pedido pagado! Mostrá este QR en barra express.',
+          'ok'
+        );
 
-        // Abre QR al instante usando res.qr y refresca perfil en segundo plano
         openDynamicQR('BAR', res.pedidoId, 'Retiro Barra Express', `Total pagado: ${fmtMoney(res.totalPagado)}`, res.qr);
         loadProfile(false);
         loadPublicData(true);
@@ -2076,7 +2875,7 @@
     }
 
     // =========================================================================
-    // MÚSICA / DJ (PEDIDOS Y VOTOS)
+    // MÚSICA / DJ
     // =========================================================================
     async function submitSongRequest() {
       if (!state.token) { openModal('modalAuth'); return; }
@@ -2152,7 +2951,7 @@
     }
 
     // =========================================================================
-    // VISOR DE QR DINÁMICO TOTP (APERTURA EN 0ms + RENOVACIÓN AUTOMÁTICA 30s)
+    // VISOR DE QR DINÁMICO TOTP (0ms CON CACHÉ)
     // =========================================================================
     function renderQrCanvasAndTimer(tipo, id, qrData) {
       clearInterval(state.qrInterval);
@@ -2194,14 +2993,12 @@
       document.getElementById('qrModalSub').textContent = subtitle;
       openModal('modalQR');
 
-      // 1. Si tenemos un QR recién generado o fresco en memoria (>3s), mostrar en 0ms
       const instantQr = directQrObj || getFreshQrFromMemory(tipo, id);
       if (instantQr && instantQr.qrPayload) {
         renderQrCanvasAndTimer(tipo, id, instantQr);
         return;
       }
 
-      // 2. Si venció el caché local, pedir renovación rápida (CacheService en Code.gs)
       document.getElementById('qrCanvas').innerHTML = '<div style="width:210px;height:210px;display:grid;place-items:center;color:#111;font-weight:700">Generando QR...</div>';
       await fetchAndRenderQR(tipo, id);
     }
